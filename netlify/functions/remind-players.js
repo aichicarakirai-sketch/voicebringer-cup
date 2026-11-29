@@ -4,7 +4,7 @@ async function getFirebaseAuth() {
   const apiKey = process.env.FIREBASE_API_KEY;
   const projectId = process.env.FIREBASE_PROJECT_ID;
   const authRes = await fetch(
-    https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${apiKey},
+    `https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${apiKey}`,
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -12,7 +12,7 @@ async function getFirebaseAuth() {
     }
   );
   const authData = await authRes.json();
-  const baseUrl = https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/artifacts/${APP_ID}/public/data;
+  const baseUrl = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/artifacts/${APP_ID}/public/data`;
   return { token: authData.idToken, baseUrl };
 }
 
@@ -34,13 +34,13 @@ exports.handler = async () => {
 
     const { token, baseUrl } = await getFirebaseAuth();
     const headers = {
-      Authorization: Bearer ${token},
+      Authorization: `Bearer ${token}`,
       "Content-Type": "application/json",
     };
 
     const [tRes, pRes] = await Promise.all([
-      fetch(${baseUrl}/tournaments?pageSize=50, { headers }),
-      fetch(${baseUrl}/participants?pageSize=300, { headers }),
+      fetch(`${baseUrl}/tournaments?pageSize=50`, { headers }),
+      fetch(`${baseUrl}/participants?pageSize=300`, { headers }),
     ]);
 
     const tournaments = ((await tRes.json()).documents || []).map(parseDoc);
@@ -66,12 +66,12 @@ exports.handler = async () => {
 
         for (const p of targets) {
           const text =
-            ⏰ <b>Привет, ${p.nickname}! Ты там про турик не забыл?</b>\n\n +
-            Турнир <b>«${t.title}»</b> стартует уже через <b>${minsLeft} мин.</b>!\n +
-            Заходи в Magic Chess: Go Go и будь готов к приглашению в лобби. +
-            ${p.lobby && p.lobby !== "Ожидает" ? \nТвоё лобби: <b>${p.lobby}</b> : ""};
+            `⏰ <b>Привет, ${p.nickname}! Ты там про турик не забыл?</b>\n\n` +
+            `Турнир <b>«${t.title}»</b> стартует уже через <b>${minsLeft} мин.</b>!\n` +
+            `Заходи в Magic Chess: Go Go и будь готов к приглашению в лобби.` +
+            `${p.lobby && p.lobby !== "Ожидает" ? `\nТвоё лобби: <b>${p.lobby}</b>` : ""}`;
 
-          await fetch(https://api.telegram.org/bot${botToken}/sendMessage, {
+          await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
@@ -83,7 +83,7 @@ exports.handler = async () => {
 
           // Помечаем, что напоминание отправлено, чтобы не дублировать
           await fetch(
-            ${baseUrl}/participants/${p.id}?updateMask.fieldPaths=reminded,
+            `${baseUrl}/participants/${p.id}?updateMask.fieldPaths=reminded`,
             {
               method: "PATCH",
               headers,

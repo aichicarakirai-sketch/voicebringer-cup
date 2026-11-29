@@ -2484,16 +2484,34 @@
       }
     };
 
-    window.adminUpdateLobby = async (participantId, newLobby) => {
-      if (!isCurrentUserAdmin()) return;
-      try {
-        const ref = doc(db, 'artifacts', appId, 'public', 'data', 'participants', participantId);
-        await updateDoc(ref, { lobby: newLobby });
-        showToast(`Игрок переведен в: ${newLobby}`, "info");
-      } catch (err) {
-        console.error(err);
-      }
-    };
+   window.adminUpdateLobby = async (participantId, newLobby) => {
+  if (!isCurrentUserAdmin()) return;
+  try {
+    const ref = doc(db, 'artifacts', appId, 'public', 'data', 'participants', participantId);
+    await updateDoc(ref, { lobby: newLobby });
+    showToast(`Игрок переведен в: ${newLobby}`, "info");
+
+    const player = allParticipants.find((p) => p.id === participantId);
+    if (player && player.tgChatId && newLobby && newLobby !== "Ожидает" && !newLobby.startsWith("Выбыл")) {
+      const tourney = (typeof allTournaments !== "undefined" ? allTournaments : []).find(
+        (t) => t.id === player.tournamentId
+      );
+      fetch("/.netlify/functions/telegram-bot", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "notify_lobby",
+          chatId: player.tgChatId,
+          nickname: player.nickname,
+          lobby: newLobby,
+          tournamentTitle: tourney ? tourney.title : "Турнир Voicebringer",
+        }),
+      }).catch((e) => console.error("TG notify error:", e));
+    }
+  } catch (err) {
+    console.error(err);
+  }
+};
 
     window.adminAddMatchPoints = async (participantId, currentPts, currentMatches, addPts) => {
       if (!isCurrentUserAdmin()) return;

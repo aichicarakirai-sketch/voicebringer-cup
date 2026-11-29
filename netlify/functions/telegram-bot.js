@@ -29,7 +29,7 @@ function parseDoc(doc) {
 
 async function sendTg(method, payload) {
   const botToken = process.env.BOT_TOKEN;
-  const res = await fetch(https://api.telegram.org/bot${botToken}/${method}, {
+  const res = await fetch(`https://api.telegram.org/bot${botToken}/${method}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
@@ -46,7 +46,7 @@ exports.handler = async (event) => {
     const update = JSON.parse(event.body || "{}");
     const { token, baseUrl } = await getFirebaseAuth();
     const headers = {
-      Authorization: Bearer ${token},
+      Authorization: `Bearer ${token}`,
       "Content-Type": "application/json",
     };
 
@@ -61,8 +61,8 @@ exports.handler = async (event) => {
         const startParam = text.split(" ")[1] || "";
 
         const [pRes, tRes] = await Promise.all([
-          fetch(${baseUrl}/participants?pageSize=300, { headers }),
-          fetch(${baseUrl}/tournaments?pageSize=50, { headers }),
+          fetch(`${baseUrl}/participants?pageSize=300`, { headers }),
+          fetch(`${baseUrl}/tournaments?pageSize=50`, { headers }),
         ]);
         const pJson = await pRes.json();
         const tJson = await tRes.json();
@@ -85,17 +85,17 @@ exports.handler = async (event) => {
                 .trim();
               return cleanContact === username;
             })
-            .sort((a, b) => (b.createdAt  0) - (a.createdAt  0))[0];
+            .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))[0];
         }
 
         if (!matched) {
           await sendTg("sendMessage", {
             chat_id: chatId,
             text:
-              Привет${username ? ", @" + username : ""}! 👋\n\n +
-              Я не нашёл активную заявку на твой Telegram.\n +
-              1. Убедись, что ты подал заявку на сайте и указал свой точный <b>@${username || "username"}</b>.\n +
-              2. После отправки формы на сайте нажми кнопку <b>«Подтвердить в Telegram-боте»</b>.,
+              `Привет${username ? ", @" + username : ""}! 👋\n\n` +
+              `Я не нашёл активную заявку на твой Telegram.\n` +
+              `1. Убедись, что ты подал заявку на сайте и указал свой точный <b>@${username || "username"}</b>.\n` +
+              `2. После отправки формы на сайте нажми кнопку <b>«Подтвердить в Telegram-боте»</b>.`,
             parse_mode: "HTML",
           });
           return { statusCode: 200, body: "OK" };
@@ -104,33 +104,34 @@ exports.handler = async (event) => {
         const tourney = tournaments.find((t) => t.id === matched.tournamentId);
         const tourneyTitle = tourney ? tourney.title : "Турнир Voicebringer";
         const tourneyDate = tourney ? tourney.date : "";
-await sendTg("sendMessage", {
+
+        await sendTg("sendMessage", {
           chat_id: chatId,
           text:
-            🔥 <b>Найдена заявка с сайта!</b>\n\n +
-            • <b>Ник в игре:</b> ${matched.nickname}\n +
-            • <b>Game ID:</b> <code>${matched.gameId}</code>\n +
-            • <b>Турнир:</b> ${tourneyTitle} (${tourneyDate})\n\n +
-            Вы <b>${matched.nickname}</b> и выбрали этот турнир — всё верно?,
+            `🔥 <b>Найдена заявка с сайта!</b>\n\n` +
+            `• <b>Ник в игре:</b> ${matched.nickname}\n` +
+            `• <b>Game ID:</b> <code>${matched.gameId}</code>\n` +
+            `• <b>Турнир:</b> ${tourneyTitle} (${tourneyDate})\n\n` +
+            `Вы <b>${matched.nickname}</b> и выбрали этот турнир — всё верно?`,
           parse_mode: "HTML",
           reply_markup: {
             inline_keyboard: [
               [
                 {
                   text: "✅ Подтвердить заявку на участие",
-                  callback_data: confirm_main:${matched.id},
+                  callback_data: `confirm_main:${matched.id}`,
                 },
               ],
               [
                 {
                   text: "⏳ Заявка в резерв",
-                  callback_data: confirm_reserve:${matched.id},
+                  callback_data: `confirm_reserve:${matched.id}`,
                 },
               ],
               [
                 {
                   text: "❌ Ошибка в данных",
-                  callback_data: wrong_data:${matched.id},
+                  callback_data: `wrong_data:${matched.id}`,
                 },
               ],
             ],
@@ -144,12 +145,12 @@ await sendTg("sendMessage", {
       const cb = update.callback_query;
       const chatId = cb.message.chat.id;
       const messageId = cb.message.message_id;
-      const username = cb.from.username ? @${cb.from.username} : ID:${cb.from.id};
+      const username = cb.from.username ? `@${cb.from.username}` : `ID:${cb.from.id}`;
       const [action, participantId] = (cb.data || "").split(":");
 
       await sendTg("answerCallbackQuery", { callback_query_id: cb.id });
 
-      const docUrl = ${baseUrl}/participants/${participantId};
+      const docUrl = `${baseUrl}/participants/${participantId}`;
       const pRes = await fetch(docUrl, { headers });
       if (!pRes.ok) {
         await sendTg("sendMessage", {
@@ -160,7 +161,7 @@ await sendTg("sendMessage", {
       }
 
       const player = parseDoc(await pRes.json());
-      const tRes = await fetch(${baseUrl}/tournaments/${player.tournamentId}, { headers });
+      const tRes = await fetch(`${baseUrl}/tournaments/${player.tournamentId}`, { headers });
       const tourney = tRes.ok ? parseDoc(await tRes.json()) : { title: "Турнир" };
 
       if (action === "wrong_data") {
@@ -168,8 +169,8 @@ await sendTg("sendMessage", {
           chat_id: chatId,
           message_id: messageId,
           text:
-            ❌ <b>Подтверждение отменено.</b>\n\n +
-            Если в нике, Game ID или выборе турнира допущена ошибка — подай заявку на сайте заново с верными данными и снова нажми /start.,
+            `❌ <b>Подтверждение отменено.</b>\n\n` +
+            `Если в нике, Game ID или выборе турнира допущена ошибка — подай заявку на сайте заново с верными данными и снова нажми /start.`,
           parse_mode: "HTML",
         });
         return { statusCode: 200, body: "OK" };
@@ -187,10 +188,10 @@ await sendTg("sendMessage", {
         "tgVerifiedUser",
         "reminded",
       ]
-        .map((f) => updateMask.fieldPaths=${f})
+        .map((f) => `updateMask.fieldPaths=${f}`)
         .join("&");
 
-      await fetch(${docUrl}?${updateMask}, {
+      await fetch(`${docUrl}?${updateMask}`, {
         method: "PATCH",
         headers,
         body: JSON.stringify({
@@ -208,24 +209,25 @@ await sendTg("sendMessage", {
         chat_id: chatId,
         message_id: messageId,
         text:
-          ${isReserve ? "⏳" : "✅"} <b>Участие подтверждено (${statusLabel})!</b>\n\n +
-          Игрок: <b>${player.nickname}</b> (<code>${player.gameId}</code>)\n +
-          Турнир: <b>${tourney.title}</b>\n\n +
-          Статус передан организатору <b>Voicebringer</b>. Я напомню тебе в этот чат за <b>45 минут</b> до старта игр!,
+          `${isReserve ? "⏳" : "✅"} <b>Участие подтверждено (${statusLabel})!</b>\n\n` +
+          `Игрок: <b>${player.nickname}</b> (<code>${player.gameId}</code>)\n` +
+          `Турнир: <b>${tourney.title}</b>\n\n` +
+          `Статус передан организатору <b>Voicebringer</b>. Я напомню тебе в этот чат за <b>45 минут</b> до старта игр!`,
         parse_mode: "HTML",
       });
-// Отправляем уведомление тебе в личку (ADMIN_CHAT_ID)
+
+      // Отправляем уведомление тебе в личку (ADMIN_CHAT_ID)
       const adminChatId = process.env.ADMIN_CHAT_ID;
       if (adminChatId) {
         await sendTg("sendMessage", {
           chat_id: adminChatId,
           text:
-            🔔 <b>Новая подтверждённая заявка!</b>\n\n +
-            • <b>Турнир:</b> ${tourney.title}\n +
-            • <b>Игрок:</b> ${player.nickname} (<code>${player.gameId}</code>)\n +
-            • <b>Telegram:</b> ${username}\n +
-            • <b>Формат:</b> ${statusLabel}\n\n +
-            Зайди в админку на сайте, чтобы одобрить игрока и распределить в лобби.,
+            `🔔 <b>Новая подтверждённая заявка!</b>\n\n` +
+            `• <b>Турнир:</b> ${tourney.title}\n` +
+            `• <b>Игрок:</b> ${player.nickname} (<code>${player.gameId}</code>)\n` +
+            `• <b>Telegram:</b> ${username}\n` +
+            `• <b>Формат:</b> ${statusLabel}\n\n` +
+            `Зайди в админку на сайте, чтобы одобрить игрока и распределить в лобби.`,
           parse_mode: "HTML",
         });
       }

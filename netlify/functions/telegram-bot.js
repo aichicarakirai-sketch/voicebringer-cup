@@ -4,7 +4,7 @@ async function getFirebaseAuth() {
   const apiKey = process.env.FIREBASE_API_KEY;
   const projectId = process.env.FIREBASE_PROJECT_ID;
   const authRes = await fetch(
-    https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${apiKey},
+    `https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${apiKey}`,
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -12,7 +12,7 @@ async function getFirebaseAuth() {
     }
   );
   const authData = await authRes.json();
-  const baseUrl = https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/artifacts/${APP_ID}/public/data;
+  const baseUrl = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/artifacts/${APP_ID}/public/data`;
   return { token: authData.idToken, baseUrl };
 }
 

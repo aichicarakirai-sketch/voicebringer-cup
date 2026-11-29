@@ -1,0 +1,2 @@
+[functions."remind-players"]
+  schedule = "*/5 * * * *"

@@ -23,9 +23,19 @@ function parseDoc(doc) {
   for (const [k, v] of Object.entries(fields)) {
     if ("stringValue" in v) obj[k] = v.stringValue;
     else if ("integerValue" in v) obj[k] = Number(v.integerValue);
+    else if ("doubleValue" in v) obj[k] = Number(v.doubleValue);
     else if ("booleanValue" in v) obj[k] = v.booleanValue;
   }
   return obj;
+}
+
+function normalizeHandle(raw) {
+  return String(raw || "")
+    .toLowerCase()
+    .replace(/^https?:\/\/(www\.)?t\.me\//i, "")
+    .replace(/^@+/, "")
+    .split(/[/?#\s]/)[0]
+    .trim();
 }
 
 async function sendTg(method, payload) {
@@ -60,7 +70,7 @@ exports.handler = async (event) => {
           `Игрок: <b>${nickname || "Участник"}</b>\n` +
           `Турнир: <b>${tournamentTitle || "Турнир Voicebringer"}</b>\n` +
           `Твоё лобби: <b>${lobby}</b>\n\n` +
-          `Если хочешь увидеть подробнее турнирную сетку и актуальную информацию — зайди на сайт: ${SITE_URL}`,
+          `Посмотреть сетку и актуальное расписание можно на сайте: ${SITE_URL}`,
         parse_mode: "HTML",
       });
 
@@ -86,7 +96,7 @@ exports.handler = async (event) => {
     if (update.message && update.message.text) {
       const msg = update.message;
       const chatId = msg.chat.id;
-      const username = (msg.from.username || "").toLowerCase();
+      const username = normalizeHandle(msg.from && msg.from.username);
       const rawText = msg.text.trim();
       const lowerText = rawText.toLowerCase();
 
@@ -96,6 +106,17 @@ exports.handler = async (event) => {
         ["старт", "start", "привет", "ку", "хай", "заявка", "турнир"].includes(lowerText);
 
       if (isStartCommand || isSimpleGreetingOrStart) {
+        if (!username) {
+          await sendTg("sendMessage", {
+            chat_id: chatId,
+            text:
+              `Привет! 👋\n\n` +
+              `У тебя в Telegram не задан <b>@username</b>. Пожалуйста, укажи юзернейм в настройках Telegram и в заявке на сайте (${SITE_URL}), иначе бот не сможет привязать профиль к турниру.`,
+            parse_mode: "HTML",
+          });
+          return { statusCode: 200, body: "OK" };
+        }
+
         const startParam = isStartCommand ? (rawText.split(" ")[1] || "") : "";
 
         const [pRes, tRes] = await Promise.all([
@@ -108,19 +129,25 @@ exports.handler = async (event) => {
         const participants = (pJson.documents || []).map(parseDoc);
         const tournaments = (tJson.documents || []).map(parseDoc);
 
+        // Допускаем заявки только на открытые турниры (игнорируем завершённые/прошедшие)
+        const isEligibleTournament = (tourneyId) => {
+          const t = tournaments.find((item) => item.id === tourneyId);
+          if (!t) return false;
+          if (t.status && t.status !== "open") return false;
+          if (t.startTimestamp && Number(t.startTimestamp) < Date.now() - 3600 * 1000) return false;
+          return true;
+        };
+
         let matched = startParam
-          ? participants.find((p) => p.id === startParam)
+          ? participants.find((p) => p.id === startParam && isEligibleTournament(p.tournamentId))
           : null;
 
-        if (!matched && username) {
+        if (!matched) {
           matched = participants
             .filter((p) => {
-              const cleanContact = (p.contact || "")
-                .toLowerCase()
-                .replace(/^@/, "")
-                .replace("https://t.me/", "")
-                .trim();
-              return cleanContact === username;
+              if (!isEligibleTournament(p.tournamentId)) return false;
+              const cleanContact = normalizeHandle(p.contact || p.tgUsername);
+              return cleanContact && cleanContact === username;
             })
             .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))[0];
         }
@@ -129,10 +156,10 @@ exports.handler = async (event) => {
           await sendTg("sendMessage", {
             chat_id: chatId,
             text:
-              `Привет${username ? ", @" + username : ""}! 👋\n\n` +
-              `Я не нашёл активную заявку на твой Telegram.\n` +
-              `1. Убедись, что ты подал заявку на сайте (${SITE_URL}) и указал свой точный <b>@${username || "username"}</b>.\n` +
-              `2. После отправки формы на сайте нажми кнопку <b>«Подтвердить в Telegram-боте»</b>.`,
+              `Привет, @${username}! 👋\n\n` +
+              `Сейчас нет активной заявки на открытый турнир для твоего Telegram.\n` +
+              `1. Убедись, что турнир ещё не начался/не завершён и ты подал заявку на сайте (${SITE_URL}) с указанием <b>@${username}</b>.\n` +
+              `2. После подачи заявки нажми кнопку <b>«Подтвердить в Telegram-боте»</b>.`,
             parse_mode: "HTML",
           });
           return { statusCode: 200, body: "OK" };
@@ -148,6 +175,7 @@ exports.handler = async (event) => {
             `🔥 <b>Найдена заявка с сайта!</b>\n\n` +
             `• <b>Ник в игре:</b> ${matched.nickname}\n` +
             `• <b>Game ID:</b> <code>${matched.gameId}</code>\n` +
+            `• <b>Telegram:</b> @${username}\n` +
             `• <b>Турнир:</b> ${tourneyTitle} (${tourneyDate})\n\n` +
             `Вы <b>${matched.nickname}</b> и выбрали этот турнир — всё верно?`,
           parse_mode: "HTML",
@@ -182,7 +210,7 @@ exports.handler = async (event) => {
       const cb = update.callback_query;
       const chatId = cb.message.chat.id;
       const messageId = cb.message.message_id;
-      const username = cb.from.username ? `@${cb.from.username}` : `ID:${cb.from.id}`;
+      const username = cb.from.username ? `@${cb.from.username.toLowerCase()}` : "";
       const [action, participantId] = (cb.data || "").split(":");
 
       await sendTg("answerCallbackQuery", { callback_query_id: cb.id });
@@ -199,7 +227,16 @@ exports.handler = async (event) => {
 
       const player = parseDoc(await pRes.json());
       const tRes = await fetch(`${baseUrl}/tournaments/${player.tournamentId}`, { headers });
-      const tourney = tRes.ok ? parseDoc(await tRes.json()) : { title: "Турнир" };
+      const tourney = tRes.ok ? parseDoc(await tRes.json()) : null;
+
+      if (!tourney || (tourney.status && tourney.status !== "open")) {
+        await sendTg("editMessageText", {
+          chat_id: chatId,
+          message_id: messageId,
+          text: "⚠️ Регистрация на этот турнир уже закрыта или турнир завершён.",
+        });
+        return { statusCode: 200, body: "OK" };
+      }
 
       if (action === "wrong_data") {
         await sendTg("editMessageText", {
@@ -235,7 +272,7 @@ exports.handler = async (event) => {
             confirmed: { booleanValue: true },
             tgStatus: { stringValue: tgStatus },
             tgChatId: { stringValue: String(chatId) },
-            tgVerifiedUser: { stringValue: username },
+            tgVerifiedUser: { stringValue: username || `ID:${cb.from.id}` },
             reminded: { booleanValue: false },
           },
         }),
@@ -248,7 +285,7 @@ exports.handler = async (event) => {
           `${isReserve ? "⏳" : "✅"} <b>Участие подтверждено (${statusLabel})!</b>\n\n` +
           `Игрок: <b>${player.nickname}</b> (<code>${player.gameId}</code>)\n` +
           `Турнир: <b>${tourney.title}</b>\n\n` +
-          `Заявка передана организатору <b>Voicebringer</b>. Когда тебя распределят в лобби, я напишу сюда, а подробную сетку можно глянуть на сайте: ${SITE_URL}`,
+          `Заявка передана организатору <b>Voicebringer</b>. За 45 минут до старта я пришлю напоминание сюда, а сетку можно смотреть на сайте: ${SITE_URL}`,
         parse_mode: "HTML",
       });
 
@@ -257,10 +294,10 @@ exports.handler = async (event) => {
         await sendTg("sendMessage", {
           chat_id: adminChatId,
           text:
-            `🔔 <b>У вас новая подтверждённая заявка!</b>\n\n` +
+            `🔔 <b>Новая подтверждённая заявка!</b>\n\n` +
             `• <b>Турнир:</b> ${tourney.title}\n` +
             `• <b>Игрок:</b> ${player.nickname} (<code>${player.gameId}</code>)\n` +
-            `• <b>Telegram:</b> ${username}\n` +
+            `• <b>Telegram:</b> ${username || `ID:${cb.from.id}`}\n` +
             `• <b>Формат:</b> ${statusLabel}\n\n` +
             `Загляни в админку на сайте, чтобы одобрить игрока и распределить в лобби.`,
           parse_mode: "HTML",

@@ -1,6 +1,10 @@
 const APP_ID = "voicebringer-mcgg-prod";
 const SITE_URL = "https://voicebringer-cup.netlify.app";
 
+// Окно напоминания: от 46 до 40 минут до старта матча (чтобы не пропустить тик планировщика)
+const REMIND_WINDOW_MIN_MS = 40 * 60 * 1000;
+const REMIND_WINDOW_MAX_MS = 46 * 60 * 1000;
+
 async function getFirebaseAuth() {
   const apiKey = process.env.FIREBASE_API_KEY;
   const projectId = process.env.FIREBASE_PROJECT_ID;
@@ -23,6 +27,7 @@ function parseDoc(doc) {
   for (const [k, v] of Object.entries(fields)) {
     if ("stringValue" in v) obj[k] = v.stringValue;
     else if ("integerValue" in v) obj[k] = Number(v.integerValue);
+    else if ("doubleValue" in v) obj[k] = Number(v.doubleValue);
     else if ("booleanValue" in v) obj[k] = v.booleanValue;
   }
   return obj;
@@ -38,232 +43,91 @@ async function sendTg(method, payload) {
   return res.json();
 }
 
-exports.handler = async (event) => {
-  if (event.httpMethod !== "POST") {
-    return { statusCode: 200, body: "Voicebringer Bot Active" };
+async function runFortyFiveMinuteReminder() {
+  const { token, baseUrl } = await getFirebaseAuth();
+  const headers = {
+    Authorization: `Bearer ${token}`,
+    "Content-Type": "application/json",
+  };
+
+  const [tRes, pRes] = await Promise.all([
+    fetch(`${baseUrl}/tournaments?pageSize=50`, { headers }),
+    fetch(`${baseUrl}/participants?pageSize=400`, { headers }),
+  ]);
+
+  const tJson = await tRes.json();
+  const pJson = await pRes.json();
+
+  const tournaments = (tJson.documents || []).map(parseDoc);
+  const participants = (pJson.documents || []).map(parseDoc);
+
+  const nowMs = Date.now();
+  let sentCount = 0;
+
+  for (const tourney of tournaments) {
+    // Игнорируем завершённые турниры
+    if (tourney.status === "finished") continue;
+
+    const startMs = Number(tourney.startTimestamp || 0);
+    if (!startMs || Number.isNaN(startMs)) continue;
+
+    const diffMs = startMs - nowMs;
+    if (diffMs < REMIND_WINDOW_MIN_MS || diffMs > REMIND_WINDOW_MAX_MS) {
+      continue;
+    }
+
+    const tourneyParticipants = participants.filter(
+      (p) =>
+        p.tournamentId === tourney.id &&
+        p.tgChatId &&
+        !p.reminded &&
+        !String(p.lobby || "").startsWith("Выбыл")
+    );
+
+    for (const player of tourneyParticipants) {
+      const minsLeft = Math.max(1, Math.round(diffMs / 60000));
+      const tgRes = await sendTg("sendMessage", {
+        chat_id: String(player.tgChatId),
+        text:
+          `⏰ <b>Напоминание о старте матча!</b>\n\n` +
+          `До начала турнира <b>${tourney.title}</b> осталось примерно <b>${minsLeft} мин</b>.\n` +
+          `• <b>Игрок:</b> ${player.nickname} (<code>${player.gameId}</code>)\n` +
+          `• <b>Лобби / статус:</b> ${player.lobby || "Ожидает рассадки"}\n\n` +
+          `Проверь готовность в игре и загляни на сайт: ${SITE_URL}`,
+        parse_mode: "HTML",
+      });
+
+      if (tgRes && tgRes.ok) {
+        sentCount++;
+        await fetch(`${baseUrl}/participants/${player.id}?updateMask.fieldPaths=reminded`, {
+          method: "PATCH",
+          headers,
+          body: JSON.stringify({
+            fields: {
+              reminded: { booleanValue: true },
+            },
+          }),
+        });
+      }
+    }
   }
 
+  return sentCount;
+}
+
+exports.handler = async (event) => {
   try {
-    const body = JSON.parse(event.body || "{}");
-
-    // 0. ВЫЗОВ С САЙТА / АДМИНКИ: УВЕДОМИТЬ ИГРОКА О ПОПАДАНИИ В ЛОББИ
-    if (body.action === "notify_lobby") {
-      const { chatId, nickname, lobby, tournamentTitle } = body;
-      if (!chatId || !lobby) {
-        return { statusCode: 400, body: "Missing chatId or lobby" };
-      }
-
-      await sendTg("sendMessage", {
-        chat_id: chatId,
-        text:
-          `🎮 <b>Ты распределён в лобби!</b>\n\n` +
-          `Игрок: <b>${nickname || "Участник"}</b>\n` +
-          `Турнир: <b>${tournamentTitle || "Турнир Voicebringer"}</b>\n` +
-          `Твоё лобби: <b>${lobby}</b>\n\n` +
-          `Если хочешь увидеть подробнее турнирную сетку и актуальную информацию — зайди на сайт: ${SITE_URL}`,
-        parse_mode: "HTML",
-      });
-
-      return { statusCode: 200, body: "Lobby notification sent" };
-    }
-
-    const update = body;
-    const { token, baseUrl } = await getFirebaseAuth();
-    const headers = {
-      Authorization: `Bearer ${token}`,
-      "Content-Type": "application/json",
+    // Поддерживаем вызов из Netlify Scheduled Functions / Cron / HTTP POST/GET
+    const sentCount = await runFortyFiveMinuteReminder();
+    return {
+      statusCode: 200,
+      body: JSON.stringify({ ok: true, remindedSent: sentCount }),
     };
-
-    // 1. ОБРАБОТКА /start И ПРОСТЫХ СЛОВ В ЛИЧКЕ
-    if (update.message && update.message.text) {
-      const msg = update.message;
-      const chatId = msg.chat.id;
-      const username = (msg.from.username || "").toLowerCase();
-      const rawText = msg.text.trim();
-      const lowerText = rawText.toLowerCase();
-
-      const isStartCommand = rawText.startsWith("/start");
-      const isSimpleGreetingOrStart =
-        msg.chat.type === "private" &&
-        ["старт", "start", "привет", "ку", "хай", "заявка", "турнир"].includes(lowerText);
-
-      if (isStartCommand || isSimpleGreetingOrStart) {
-        const startParam = isStartCommand ? (rawText.split(" ")[1] || "") : "";
-
-        const [pRes, tRes] = await Promise.all([
-          fetch(`${baseUrl}/participants?pageSize=300`, { headers }),
-          fetch(`${baseUrl}/tournaments?pageSize=50`, { headers }),
-        ]);
-        const pJson = await pRes.json();
-        const tJson = await tRes.json();
-
-        const participants = (pJson.documents || []).map(parseDoc);
-        const tournaments = (tJson.documents || []).map(parseDoc);
-
-        let matched = startParam
-          ? participants.find((p) => p.id === startParam)
-          : null;
-
-        if (!matched && username) {
-          matched = participants
-            .filter((p) => {
-              const cleanContact = (p.contact || "")
-                .toLowerCase()
-                .replace(/^@/, "")
-                .replace("https://t.me/", "")
-                .trim();
-              return cleanContact === username;
-            })
-            .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))[0];
-        }
-
-        if (!matched) {
-          await sendTg("sendMessage", {
-            chat_id: chatId,
-            text:
-              `Привет${username ? ", @" + username : ""}! 👋\n\n` +
-              `Я не нашёл активную заявку на твой Telegram.\n` +
-              `1. Убедись, что ты подал заявку на сайте (${SITE_URL}) и указал свой точный <b>@${username || "username"}</b>.\n` +
-              `2. После отправки формы на сайте нажми кнопку <b>«Подтвердить в Telegram-боте»</b>.`,
-            parse_mode: "HTML",
-          });
-          return { statusCode: 200, body: "OK" };
-        }
-
-        const tourney = tournaments.find((t) => t.id === matched.tournamentId);
-        const tourneyTitle = tourney ? tourney.title : "Турнир Voicebringer";
-        const tourneyDate = tourney ? tourney.date : "";
-
-        await sendTg("sendMessage", {
-          chat_id: chatId,
-          text:
-            `🔥 <b>Найдена заявка с сайта!</b>\n\n` +
-            `• <b>Ник в игре:</b> ${matched.nickname}\n` +
-            `• <b>Game ID:</b> <code>${matched.gameId}</code>\n` +
-            `• <b>Турнир:</b> ${tourneyTitle} (${tourneyDate})\n\n` +
-            `Вы <b>${matched.nickname}</b> и выбрали этот турнир — всё верно?`,
-          parse_mode: "HTML",
-          reply_markup: {
-            inline_keyboard: [
-              [
-                {
-                  text: "✅ Подтвердить заявку на участие",
-                  callback_data: `confirm_main:${matched.id}`,
-                },
-              ],
-              [
-                {
-                  text: "⏳ Заявка в резерв",
-                  callback_data: `confirm_reserve:${matched.id}`,
-                },
-              ],
-              [
-                {
-                  text: "❌ Ошибка в данных",
-                  callback_data: `wrong_data:${matched.id}`,
-                },
-              ],
-            ],
-          },
-        });
-      }
-    }
-
-    // 2. ОБРАБОТКА НАЖАТИЙ НА КНОПКИ
-    if (update.callback_query) {
-      const cb = update.callback_query;
-      const chatId = cb.message.chat.id;
-      const messageId = cb.message.message_id;
-      const username = cb.from.username ? `@${cb.from.username}` : `ID:${cb.from.id}`;
-      const [action, participantId] = (cb.data || "").split(":");
-
-      await sendTg("answerCallbackQuery", { callback_query_id: cb.id });
-
-      const docUrl = `${baseUrl}/participants/${participantId}`;
-      const pRes = await fetch(docUrl, { headers });
-      if (!pRes.ok) {
-        await sendTg("sendMessage", {
-          chat_id: chatId,
-          text: "⚠️ Заявка не найдена или уже была удалена организатором.",
-        });
-        return { statusCode: 200, body: "OK" };
-      }
-
-      const player = parseDoc(await pRes.json());
-      const tRes = await fetch(`${baseUrl}/tournaments/${player.tournamentId}`, { headers });
-      const tourney = tRes.ok ? parseDoc(await tRes.json()) : { title: "Турнир" };
-
-      if (action === "wrong_data") {
-        await sendTg("editMessageText", {
-          chat_id: chatId,
-          message_id: messageId,
-          text:
-            `❌ <b>Подтверждение отменено.</b>\n\n` +
-            `Если в нике, Game ID или выборе турнира допущена ошибка — подай заявку на сайте заново с верными данными и снова напиши боту.`,
-          parse_mode: "HTML",
-        });
-        return { statusCode: 200, body: "OK" };
-      }
-
-      const isReserve = action === "confirm_reserve";
-      const tgStatus = isReserve ? "reserve" : "main";
-      const statusLabel = isReserve ? "⏳ Резерв" : "✅ Основной состав";
-
-      const updateMask = [
-        "confirmed",
-        "tgStatus",
-        "tgChatId",
-        "tgVerifiedUser",
-        "reminded",
-      ]
-        .map((f) => `updateMask.fieldPaths=${f}`)
-        .join("&");
-
-      await fetch(`${docUrl}?${updateMask}`, {
-        method: "PATCH",
-        headers,
-        body: JSON.stringify({
-          fields: {
-            confirmed: { booleanValue: true },
-            tgStatus: { stringValue: tgStatus },
-            tgChatId: { stringValue: String(chatId) },
-            tgVerifiedUser: { stringValue: username },
-            reminded: { booleanValue: false },
-          },
-        }),
-      });
-
-      await sendTg("editMessageText", {
-        chat_id: chatId,
-        message_id: messageId,
-        text:
-          `${isReserve ? "⏳" : "✅"} <b>Участие подтверждено (${statusLabel})!</b>\n\n` +
-          `Игрок: <b>${player.nickname}</b> (<code>${player.gameId}</code>)\n` +
-          `Турнир: <b>${tourney.title}</b>\n\n` +
-          `Заявка передана организатору <b>Voicebringer</b>. Когда тебя распределят в лобби, я напишу сюда, а подробную сетку можно глянуть на сайте: ${SITE_URL}`,
-        parse_mode: "HTML",
-      });
-
-      // Уведомление тебе в личку (ADMIN_CHAT_ID)
-      const adminChatId = process.env.ADMIN_CHAT_ID;
-      if (adminChatId) {
-        await sendTg("sendMessage", {
-          chat_id: adminChatId,
-          text:
-            `🔔 <b>У вас новая подтверждённая заявка!</b>\n\n` +
-            `• <b>Турнир:</b> ${tourney.title}\n` +
-            `• <b>Игрок:</b> ${player.nickname} (<code>${player.gameId}</code>)\n` +
-            `• <b>Telegram:</b> ${username}\n` +
-            `• <b>Формат:</b> ${statusLabel}\n\n` +
-            `Загляни в админку на сайте, чтобы одобрить игрока и распределить в лобби.`,
-          parse_mode: "HTML",
-        });
-      }
-    }
-
-    return { statusCode: 200, body: "OK" };
   } catch (err) {
-    console.error("Bot error:", err);
-    return { statusCode: 200, body: "Handled error" };
+    console.error("Remind error:", err);
+    return {
+      statusCode: 200,
+      body: JSON.stringify({ ok: false, error: err.message }),
+    };
   }
 };

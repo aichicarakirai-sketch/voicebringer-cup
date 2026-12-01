@@ -7,7 +7,7 @@
   <!-- Фирменная иконка (Favicon) в стиле Exorcist -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23A855F7'/%3E%3Cstop offset='100%25' stop-color='%23F59E0B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23120D24' stroke='url(%23g)' stroke-width='4'/%3E%3Cpath d='M22 46h20v4H22zm2-6h16l-2-12 5-5-4-7-5 2-4-4-4 4-5-2-4 7 5 5-2 12z' fill='%23FBBF24'/%3E%3C/svg%3E" />
   <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=UAxs7CpmTld_kMABiU9Q9rFbPUMHaV6VPWymw7TqHdH4MCXqVx_QjyAvfY7k9UD7byJ0nMcu-RgsuXhV6Nmj8RTDInnOFUFQCi7iBX4SEVLoyLf3FPpk0hrV8sL0Ap2TG7LhpEClNTRA5i24h-Z4vbRtIPIkmUyvP-OiNL-kYU31KDDFO6BWGG3iWrt0-wR6_300KLFLTneihE1FxtTKn9DFTUiWXfVWagY45vRx7TkD8QdGtsQHjfJpp-vsQHLLZMqs999-Zuo6mQ_CvVKvf-VoeW0Hord-LElapAPoRAIGPL-3Pd8tbR4VrLvltzY5" charset="UTF-8"></script><script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter & Rajdhani -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -102,7 +102,6 @@
       box-shadow: 0 0 45px rgba(147, 51, 234, 0.18), inset 0 0 30px rgba(249, 115, 22, 0.06);
     }
 
-    /* Боковые персонажи по краям экрана (с мягкой маской растворения к центру и низу) */
     .side-character-left {
       mask-image: linear-gradient(to right, rgba(0,0,0,0.95) 45%, rgba(0,0,0,0) 100%),
                   linear-gradient(to bottom, rgba(0,0,0,1) 65%, rgba(0,0,0,0) 100%);
@@ -121,7 +120,6 @@
       -webkit-mask-composite: source-in;
     }
 
-    /* Орнаментальная рамка таймера в стиле Exorcist */
     .exorcist-timer-box {
       position: relative;
       background: linear-gradient(180deg, rgba(16, 10, 32, 0.94) 0%, rgba(10, 6, 22, 0.97) 100%);
@@ -144,7 +142,6 @@
     .exorcist-timer-box::before { left: -8px; }
     .exorcist-timer-box::after { right: -8px; }
 
-    /* Парящие искры талисманов на главном экране */
     @keyframes floatEmber {
       0% { transform: translateY(0) rotate(0deg); opacity: 0; }
       25% { opacity: 0.75; }
@@ -182,7 +179,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Коннекторы блок-схемы сетки */
     .bracket-connector-right {
       position: relative;
     }
@@ -197,22 +193,42 @@
         background: linear-gradient(90deg, rgba(168, 85, 247, 0.75), rgba(251, 191, 36, 0.75));
       }
     }
+
+    /* Стили ачивок Зала почёта */
+    .ach-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 0.75rem;
+      border: 1px solid rgba(192, 132, 252, 0.25);
+      background: linear-gradient(135deg, rgba(24, 16, 48, 0.92), rgba(12, 8, 26, 0.96));
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .ach-pill:hover {
+      transform: translateY(-1px);
+      border-color: rgba(251, 191, 36, 0.6);
+      box-shadow: 0 4px 16px rgba(168, 85, 247, 0.25);
+    }
+    .ach-secret-terminator {
+      border-color: rgba(245, 158, 11, 0.7) !important;
+      background: linear-gradient(135deg, rgba(120, 53, 15, 0.38), rgba(88, 28, 135, 0.38), rgba(15, 10, 30, 0.96)) !important;
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.22);
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-[#9333EA] selection:text-white relative">
 
-  <!-- БОКОВЫЕ ПЕРСОНАЖИ ПО КРАЯМ ЭКРАНА (СКРЫТЫ НА ТЕЛЕФОНАХ, ВИДНЫ НА НОУТБУКАХ И ПК) -->
+  <!-- БОКОВЫЕ ПЕРСОНАЖИ ПО КРАЯМ ЭКРАНА -->
   <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden hidden lg:block">
-    <!-- Левый персонаж (Кагура Экзорцист) -->
     <img id="side-char-left-img" src="kagura.png" alt="" class="side-character-left fixed left-0 top-16 h-[78vh] max-w-[24vw] object-contain object-left-top opacity-75 select-none drop-shadow-[0_0_35px_rgba(147,51,234,0.45)] transition-opacity duration-500" onerror="this.classList.add('hidden')" />
-    <!-- Правый персонаж (Ю Чжунг Экзорцист) -->
     <img id="side-char-right-img" src="chong.png" alt="" class="side-character-right fixed right-0 top-16 h-[78vh] max-w-[24vw] object-contain object-right-top opacity-75 select-none drop-shadow-[0_0_35px_rgba(249,115,22,0.4)] transition-opacity duration-500" onerror="this.classList.add('hidden')" />
   </div>
 
   <!-- ВЕРХНЯЯ ПАНЕЛЬ НАВИГАЦИИ -->
   <header class="sticky top-0 z-40 border-b theme-border bg-[#070510]/90 backdrop-blur-md">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-      <!-- Логотип -->
       <div class="flex items-center gap-3 cursor-pointer shrink-0" onclick="switchView('overview')">
         <div class="w-9 h-9 rounded-lg theme-accent-bg border border-amber-400/50 flex items-center justify-center shadow-lg shadow-purple-600/30">
           <i class="fa-solid fa-dragon text-amber-200 text-base"></i>
@@ -226,33 +242,35 @@
       </div>
 
       <!-- Навигационные вкладки (Desktop) -->
-      <nav class="hidden md:flex items-center gap-1">
-        <button onclick="switchView('overview')" data-view="overview" class="nav-btn active px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white border border-transparent transition cursor-pointer">
-          <i class="fa-solid fa-house mr-1.5 text-xs"></i>Обзор
+      <nav class="hidden lg:flex items-center gap-1">
+        <button onclick="switchView('overview')" data-view="overview" class="nav-btn active px-2.5 py-2 rounded-lg text-xs xl:text-sm font-medium text-slate-300 hover:text-white border border-transparent transition cursor-pointer">
+          <i class="fa-solid fa-house mr-1 text-xs"></i>Обзор
         </button>
-        <button onclick="switchView('tournaments')" data-view="tournaments" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white border border-transparent transition cursor-pointer">
-          <i class="fa-solid fa-trophy mr-1.5 text-xs"></i>Турниры
+        <button onclick="switchView('tournaments')" data-view="tournaments" class="nav-btn px-2.5 py-2 rounded-lg text-xs xl:text-sm font-medium text-slate-300 hover:text-white border border-transparent transition cursor-pointer">
+          <i class="fa-solid fa-trophy mr-1 text-xs"></i>Турниры
         </button>
-        <button onclick="switchView('bracket')" data-view="bracket" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white border border-transparent transition cursor-pointer">
-          <i class="fa-solid fa-diagram-project mr-1.5 text-xs"></i>Сетка / Лобби
+        <button onclick="switchView('bracket')" data-view="bracket" class="nav-btn px-2.5 py-2 rounded-lg text-xs xl:text-sm font-medium text-slate-300 hover:text-white border border-transparent transition cursor-pointer">
+          <i class="fa-solid fa-diagram-project mr-1 text-xs"></i>Сетка
         </button>
-        <button onclick="switchView('standings')" data-view="standings" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white border border-transparent transition cursor-pointer">
-          <i class="fa-solid fa-ranking-star mr-1.5 text-xs"></i>Таблица
+        <button onclick="switchView('standings')" data-view="standings" class="nav-btn px-2.5 py-2 rounded-lg text-xs xl:text-sm font-medium text-slate-300 hover:text-white border border-transparent transition cursor-pointer">
+          <i class="fa-solid fa-ranking-star mr-1 text-xs"></i>Таблица
         </button>
-        <button onclick="switchView('rules')" data-view="rules" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white border border-transparent transition cursor-pointer">
-          <i class="fa-solid fa-book mr-1.5 text-xs"></i>Правила
+        <button onclick="switchView('hall')" data-view="hall" class="nav-btn px-2.5 py-2 rounded-lg text-xs xl:text-sm font-medium text-amber-200/90 hover:text-amber-200 border border-transparent transition cursor-pointer">
+          <i class="fa-solid fa-medal mr-1 text-xs text-amber-400"></i>Зал почёта
         </button>
-        <button id="nav-admin-btn" onclick="switchView('admin')" data-view="admin" class="nav-btn hidden px-3 py-2 rounded-lg text-sm font-medium text-amber-300 hover:text-amber-200 border border-amber-500/40 bg-amber-500/10 transition cursor-pointer">
-          <i class="fa-solid fa-shield-halved mr-1.5 text-xs"></i>Админ
+        <button onclick="switchView('rules')" data-view="rules" class="nav-btn px-2.5 py-2 rounded-lg text-xs xl:text-sm font-medium text-slate-300 hover:text-white border border-transparent transition cursor-pointer">
+          <i class="fa-solid fa-book mr-1 text-xs"></i>Правила
+        </button>
+        <button id="nav-admin-btn" onclick="switchView('admin')" data-view="admin" class="nav-btn hidden px-2.5 py-2 rounded-lg text-xs xl:text-sm font-medium text-amber-300 hover:text-amber-200 border border-amber-500/40 bg-amber-500/10 transition cursor-pointer">
+          <i class="fa-solid fa-shield-halved mr-1 text-xs"></i>Админ
         </button>
       </nav>
 
       <!-- Правая часть: Соцсети + Статус пользователя / Вход -->
       <div class="flex items-center gap-2">
-        <!-- Иконки ссылок сообщества (рендерятся динамически из настроек админа) -->
         <div id="header-social-links" class="hidden sm:flex items-center gap-1.5"></div>
 
-        <div id="user-badge" class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-lg theme-surface text-xs text-slate-300">
+        <div id="user-badge" class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-lg theme-surface text-xs text-slate-300">
           <span class="w-2 h-2 rounded-full bg-amber-400"></span>
           <span id="user-display-name">Гость</span>
         </div>
@@ -261,23 +279,23 @@
           <i class="fa-solid fa-user-astronaut mr-1.5"></i>Профиль
         </button>
 
-        <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg theme-surface text-slate-300 hover:text-white">
+        <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg theme-surface text-slate-300 hover:text-white">
           <i class="fa-solid fa-bars"></i>
         </button>
       </div>
     </div>
 
     <!-- Мобильное выпадающее меню -->
-    <div id="mobile-menu" class="hidden md:hidden border-t theme-border bg-[#110C21] px-4 py-3 space-y-2">
+    <div id="mobile-menu" class="hidden lg:hidden border-t theme-border bg-[#110C21] px-4 py-3 space-y-2">
       <div class="space-y-1">
         <button onclick="switchView('overview'); toggleMobileMenu()" data-view="overview" class="nav-btn active w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-300">Обзор</button>
-        <button onclick="switchView('tournaments'); toggleMobileMenu()" data-view="tournaments" class="nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-300">Турниры</button>
+        <button onclick="switchView('tournaments'); toggleMobileMenu()" data-view="tournaments" class="nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-300">Турниры и История</button>
         <button onclick="switchView('bracket'); toggleMobileMenu()" data-view="bracket" class="nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-300">Сетка / Лобби</button>
         <button onclick="switchView('standings'); toggleMobileMenu()" data-view="standings" class="nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-300">Таблица</button>
+        <button onclick="switchView('hall'); toggleMobileMenu()" data-view="hall" class="nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-amber-300">Зал почёта и Кланы</button>
         <button onclick="switchView('rules'); toggleMobileMenu()" data-view="rules" class="nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-300">Правила</button>
         <button id="mobile-admin-btn" onclick="switchView('admin'); toggleMobileMenu()" data-view="admin" class="nav-btn hidden w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-amber-300">Админ-панель</button>
       </div>
-      <!-- Ссылки сообщества для мобильного меню -->
       <div id="mobile-social-links" class="hidden pt-2 border-t theme-border flex flex-wrap gap-2"></div>
     </div>
   </header>
@@ -288,12 +306,9 @@
     <!-- ==================== 1. ВКЛАДКА: ОБЗОР ==================== -->
     <section id="view-overview" class="tab-panel active space-y-6">
       <div id="hero-banner-card" class="rounded-2xl hero-glow p-6 sm:p-8 relative overflow-hidden">
-        <!-- Центральный фоновый арт (например, чистый фон Экзорциста без персонажей) -->
         <div id="hero-bg-image" class="absolute inset-0 bg-cover bg-center opacity-40 transition-opacity duration-500 pointer-events-none" style="background-image: url('bg-exorcist.png');"></div>
-        <!-- Градиентная вуаль, чтобы текст и таймер всегда читались идеально -->
         <div class="absolute inset-0 bg-gradient-to-r from-[#090616]/92 via-[#0F0922]/78 to-[#090616]/72 pointer-events-none"></div>
 
-        <!-- Декоративные огненные искры талисманов -->
         <span class="ember-particle" style="left: 12%; bottom: 14%; animation-delay: 0s;"></span>
         <span class="ember-particle" style="left: 34%; bottom: 18%; animation-delay: 1.4s;"></span>
         <span class="ember-particle" style="left: 58%; bottom: 10%; animation-delay: 2.7s;"></span>
@@ -314,7 +329,7 @@
             </h1>
 
             <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
-              Творческая турнирная серия от <span class="text-amber-300 font-semibold">Voicebringer</span>. Сражайтесь в классических лобби на 8 тактиков, проходите отборочные этапы и забирайте кубок в Гранд-Финале.
+              Творческая турнирная серия от <span class="text-amber-300 font-semibold">Voicebringer</span>. Сражайтесь в классических лобби на 8 тактиков, проходите отборочные этапы, собирайте ачивки и забирайте кубок в Гранд-Финале.
             </p>
 
             <div class="pt-2 flex flex-wrap items-center gap-6">
@@ -339,15 +354,15 @@
                 <i class="fa-solid fa-fire"></i> Подать заявку
               </button>
               <button onclick="switchView('bracket')" class="px-5 py-2.5 rounded-xl font-semibold text-sm bg-[#160F2B]/90 border border-purple-400/30 hover:border-amber-400/50 text-slate-100 transition cursor-pointer flex items-center gap-2">
-                <i class="fa-solid fa-diagram-project text-amber-400"></i> Открыть сетку лобби
+                <i class="fa-solid fa-diagram-project text-amber-400"></i> Сетка лобби
               </button>
-              <button onclick="switchView('tournaments')" class="px-4 py-2.5 rounded-xl font-medium text-sm text-purple-200/80 hover:text-amber-300 transition cursor-pointer">
-                Все турниры →
+              <button onclick="switchView('hall')" class="px-4 py-2.5 rounded-xl font-semibold text-sm bg-amber-500/10 border border-amber-400/30 hover:border-amber-400/60 text-amber-200 transition cursor-pointer flex items-center gap-1.5">
+                <i class="fa-solid fa-medal text-amber-400"></i> Зал почёта
               </button>
             </div>
           </div>
 
-          <!-- Орнаментальный блок таймера в стиле Exorcist -->
+          <!-- Орнаментальный блок таймера -->
           <div class="exorcist-timer-box rounded-2xl p-5 lg:w-80 shrink-0 space-y-3.5">
             <div class="flex items-center justify-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-amber-300">
               <span>❖</span>
@@ -438,17 +453,18 @@
       </div>
     </section>
 
-    <!-- ==================== 2. ВКЛАДКА: ТУРНИРЫ ==================== -->
+    <!-- ==================== 2. ВКЛАДКА: ТУРНИРЫ И ИСТОРИЯ ==================== -->
     <section id="view-tournaments" class="tab-panel space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase">Расписание турниров</h2>
-          <p class="text-sm text-slate-400">Выберите активный турнир для подачи заявки или просмотра сетки</p>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase">Турниры и Архив кубков</h2>
+          <p class="text-sm text-slate-400">Актуальные регистрации, текущие матчи и история завершённых турниров</p>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
           <button onclick="filterTournaments('all')" id="filter-t-all" class="px-3 py-1.5 rounded-lg text-xs font-medium theme-accent-bg text-white cursor-pointer">Все</button>
           <button onclick="filterTournaments('open')" id="filter-t-open" class="px-3 py-1.5 rounded-lg text-xs font-medium theme-surface text-slate-300 hover:text-white cursor-pointer">Открыта рег.</button>
           <button onclick="filterTournaments('live')" id="filter-t-live" class="px-3 py-1.5 rounded-lg text-xs font-medium theme-surface text-slate-300 hover:text-white cursor-pointer">Идут сейчас</button>
+          <button onclick="filterTournaments('finished')" id="filter-t-finished" class="px-3 py-1.5 rounded-lg text-xs font-medium theme-surface text-amber-300 hover:text-white cursor-pointer"><i class="fa-solid fa-box-archive mr-1"></i>История</button>
         </div>
       </div>
 
@@ -475,7 +491,6 @@
         </div>
       </div>
 
-      <!-- Панель быстрых действий судьи прямо над сеткой (видна только админу) -->
       <div id="bracket-admin-toolbar" class="hidden theme-surface rounded-2xl p-4 border-amber-500/35 bg-amber-500/[0.04] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="text-xs text-slate-300">
           <strong class="text-amber-400">Быстрое управление лобби:</strong> начисляйте очки (+8..+1) прямо в карточках ниже по скриншоту матча, затем нажмите «Продвинуть Топ-4» — история лобби сохранится, а очки финалистов обнулятся.
@@ -490,13 +505,8 @@
         </div>
       </div>
 
-      <!-- Вкладки фильтрации этапов -->
-      <div id="stage-tabs" class="flex flex-wrap items-center gap-2">
-      </div>
-
-      <!-- Визуальная блок-схема этапов -->
-      <div id="lobbies-container" class="space-y-8">
-      </div>
+      <div id="stage-tabs" class="flex flex-wrap items-center gap-2"></div>
+      <div id="lobbies-container" class="space-y-8"></div>
     </section>
 
     <!-- ==================== 4. ВКЛАДКА: ТАБЛИЦА ЛИДЕРОВ ==================== -->
@@ -540,7 +550,49 @@
       </div>
     </section>
 
-    <!-- ==================== 5. ВКЛАДКА: ПРАВИЛА ==================== -->
+    <!-- ==================== 5. ВКЛАДКА: ЗАЛ ПОЧЁТА (ИГРОКИ, АЧИВКИ И КЛАНЫ) ==================== -->
+    <section id="view-hall" class="tab-panel space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 text-xs font-semibold text-amber-400 uppercase tracking-wider mb-1">
+            <i class="fa-solid fa-crown"></i> Летопись серии Voicebringer
+          </div>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase">Зал почёта и Кланы</h2>
+          <p class="text-sm text-slate-400">Картотека тактиков, коллекция турнирных и памятных ачивок, а также рейтинг кланов</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="switchHallSubtab('players')" id="hall-tab-players" class="px-4 py-2 rounded-xl text-xs font-bold theme-accent-bg text-white cursor-pointer flex items-center gap-1.5">
+            <i class="fa-solid fa-user-shield"></i> Игроки и Ачивки
+          </button>
+          <button onclick="switchHallSubtab('clans')" id="hall-tab-clans" class="px-4 py-2 rounded-xl text-xs font-bold theme-surface text-slate-300 hover:text-white cursor-pointer flex items-center gap-1.5">
+            <i class="fa-solid fa-shield-cat text-amber-400"></i> Кланы
+          </button>
+        </div>
+      </div>
+
+      <!-- Подвкладка Зала почёта: Игроки -->
+      <div id="hall-panel-players" class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="relative flex-1 max-w-md">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+            <input type="text" id="hall-search" oninput="renderHallOfFame()" placeholder="Поиск по нику, Game ID, тегу клана или ачивке..." class="w-full pl-9 pr-4 py-2.5 rounded-xl theme-surface border text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-400" />
+          </div>
+          <div id="hall-players-count" class="text-xs text-slate-400">Профилей в базе: 0</div>
+        </div>
+
+        <div id="hall-players-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        </div>
+      </div>
+
+      <!-- Подвкладка Зала почёта: Кланы -->
+      <div id="hall-panel-clans" class="hidden space-y-4">
+        <div id="hall-clans-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. ВКЛАДКА: ПРАВИЛА ==================== -->
     <section id="view-rules" class="tab-panel space-y-6">
       <div>
         <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase">Регламент и правила проведения</h2>
@@ -567,8 +619,8 @@
             <span>Регистрация и Check-in</span>
           </div>
           <ul class="text-sm text-slate-300 space-y-2 leading-relaxed list-disc pl-5">
-            <li>При регистрации необходимо указать точный внутриигровой никнейм и <strong>Game ID (Server ID)</strong>.</li>
-            <li>За <strong>45 минут</strong> до начала матчей открывается подтверждение участия (Check-in) в Telegram-боте или канале турнира.</li>
+            <li>При регистрации необходимо указать точный внутриигровой никнейм, <strong>Game ID (Server ID)</strong> и <strong>Telegram @username</strong>.</li>
+            <li>За <strong>45 минут</strong> до начала матчей открывается подтверждение участия (Check-in) и приходит уведомление в Telegram-боте.</li>
             <li>Опоздание в созданное судьей лобби более чем на <strong>5 минут</strong> приравнивается к техническому поражению (0 очков за раунд) и замене игроком из резерва.</li>
           </ul>
         </div>
@@ -598,7 +650,7 @@
       </div>
     </section>
 
-    <!-- ==================== 6. ВКЛАДКА: АДМИН-ПАНЕЛЬ ОРГАНИЗАТОРА ==================== -->
+    <!-- ==================== 7. ВКЛАДКА: АДМИН-ПАНЕЛЬ ОРГАНИЗАТОРА ==================== -->
     <section id="view-admin" class="tab-panel space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b theme-border pb-4">
         <div>
@@ -613,7 +665,10 @@
             Участники и сетка
           </button>
           <button onclick="switchAdminSubtab('tournaments')" id="admin-sub-tournaments" class="px-3.5 py-2 rounded-lg text-xs font-semibold theme-surface text-slate-300 cursor-pointer">
-            Управление турнирами
+            Турниры и Итоги
+          </button>
+          <button onclick="switchAdminSubtab('hall')" id="admin-sub-hall" class="px-3.5 py-2 rounded-lg text-xs font-semibold theme-surface text-amber-300 cursor-pointer">
+            Зал почёта, Ачивки и Кланы
           </button>
           <button onclick="switchAdminSubtab('stream')" id="admin-sub-stream" class="px-3.5 py-2 rounded-lg text-xs font-semibold theme-surface text-slate-300 cursor-pointer">
             Эфир, Соцсети и Арты
@@ -635,13 +690,13 @@
 
           <div class="flex flex-wrap items-center gap-2">
             <button type="button" onclick="selectTournamentAndGoBracket(adminSelectedTournamentId)" class="px-3.5 py-2 rounded-lg bg-purple-500/20 hover:bg-purple-500/30 border border-purple-400/50 text-white text-xs font-semibold cursor-pointer flex items-center gap-1.5">
-              <i class="fa-solid fa-diagram-project text-amber-400"></i> Открыть сетку (начислять по лобби)
+              <i class="fa-solid fa-diagram-project text-amber-400"></i> Открыть сетку
             </button>
             <button type="button" onclick="adminAutoSeedWaiting()" class="px-3.5 py-2 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-300 text-xs font-semibold cursor-pointer flex items-center gap-1.5">
               <i class="fa-solid fa-shuffle"></i> Авто-рассадка
             </button>
             <button type="button" onclick="adminAdvanceTop4()" class="px-3.5 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-400 text-xs font-semibold cursor-pointer flex items-center gap-1.5">
-              <i class="fa-solid fa-angles-up"></i> Топ-4 дальше (сброс очков)
+              <i class="fa-solid fa-angles-up"></i> Топ-4 дальше
             </button>
             <button type="button" onclick="adminClearAllParticipants()" class="px-3 py-2 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-400 text-xs font-semibold cursor-pointer flex items-center gap-1.5" title="Удалить всех участников выбранного турнира">
               <i class="fa-solid fa-broom"></i> Очистить
@@ -650,8 +705,7 @@
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div id="admin-lobby-filter-bar" class="flex flex-wrap items-center gap-1.5">
-          </div>
+          <div id="admin-lobby-filter-bar" class="flex flex-wrap items-center gap-1.5"></div>
           <span id="admin-count-badge" class="text-xs text-slate-400">Показано: 0</span>
         </div>
 
@@ -660,7 +714,7 @@
             <table class="w-full text-left border-collapse">
               <thead>
                 <tr class="border-b theme-border text-[11px] uppercase tracking-wider text-purple-200/75 bg-purple-950/30">
-                  <th class="py-3 px-4">Игрок / ID / Контакт</th>
+                  <th class="py-3 px-4">Игрок / ID / Telegram</th>
                   <th class="py-3 px-4">Статус</th>
                   <th class="py-3 px-4">Текущее лобби</th>
                   <th class="py-3 px-4">Очки этапа</th>
@@ -675,7 +729,7 @@
         </div>
       </div>
 
-      <!-- Подвкладка 2: Создание и редактирование турниров -->
+      <!-- Подвкладка 2: Создание и завершение турниров -->
       <div id="admin-panel-tournaments" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
         <form onsubmit="handleCreateTournament(event)" class="lg:col-span-5 theme-surface rounded-2xl p-5 space-y-4">
           <h3 class="font-semibold text-base text-white">Создать новый турнир</h3>
@@ -703,7 +757,7 @@
               <input type="text" id="new-t-date" required placeholder="30 Ноября, 18:00 МСК" class="w-full px-3 py-2 rounded-lg bg-[#080512] border theme-border text-xs text-white" />
             </div>
             <div>
-              <label class="block text-[11px] uppercase text-slate-400 mb-1">Точное время для таймера</label>
+              <label class="block text-[11px] uppercase text-slate-400 mb-1">Точное время для таймера и бота</label>
               <input type="datetime-local" id="new-t-timestamp" class="w-full px-3 py-2 rounded-lg bg-[#080512] border theme-border text-xs text-white" />
             </div>
             <div class="grid grid-cols-2 gap-3">
@@ -727,20 +781,120 @@
         </form>
 
         <div class="lg:col-span-7 theme-surface rounded-2xl p-5 space-y-3">
-          <h3 class="font-semibold text-base text-white">Список созданных турниров</h3>
-          <div id="admin-tournaments-list" class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold text-base text-white">Список созданных турниров</h3>
+            <span class="text-[11px] text-slate-400">Кнопка «Завершить в Зал» фиксирует места, ивентовую ачивку и архив</span>
+          </div>
+          <div id="admin-tournaments-list" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- Подвкладка 3: Управление Залом почёта, Ачивками и Кланами -->
+      <div id="admin-panel-hall" class="hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Левая колонка: Настройка секретной ачивки друга + Управление кланами -->
+          <div class="lg:col-span-5 space-y-6">
+            <!-- Секретная ачивка друга -->
+            <form onsubmit="handleSaveTerminatorId(event)" class="theme-surface rounded-2xl p-5 space-y-3 border-amber-500/35">
+              <div class="flex items-center gap-2 text-amber-300 font-semibold text-sm">
+                <i class="fa-solid fa-robot"></i>
+                <span>Секретная первая ачивка «Пожилой терминатор»</span>
+              </div>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Укажите Game ID игрока, для которого эта ачивка будет отображаться на <strong>самом первом месте</strong> в Зале почёта. Для всех остальных она скрыта.
+              </p>
+              <div class="flex gap-2">
+                <input type="text" id="admin-terminator-gameid" placeholder="Например: 123456789 (1234)" class="flex-1 px-3 py-2 rounded-lg bg-[#080512] border theme-border text-xs text-white font-mono" />
+                <button type="submit" class="px-4 py-2 rounded-lg theme-flame-btn text-white font-bold text-xs cursor-pointer shrink-0">
+                  Сохранить ID
+                </button>
+              </div>
+            </form>
+
+            <!-- Создание и редактирование кланов -->
+            <form onsubmit="handleSaveClan(event)" class="theme-surface rounded-2xl p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="font-semibold text-base text-white" id="clan-form-title">Создать / Редактировать клан</h3>
+                <button type="button" onclick="resetClanForm()" class="text-[11px] text-slate-400 hover:text-white cursor-pointer">Сбросить форму</button>
+              </div>
+              <input type="hidden" id="edit-clan-id" value="" />
+              <div class="grid grid-cols-3 gap-2.5">
+                <div class="col-span-2">
+                  <label class="block text-[11px] uppercase text-slate-400 mb-1">Название клана *</label>
+                  <input type="text" id="clan-name" required placeholder="Exorcist Order" class="w-full px-3 py-2 rounded-lg bg-[#080512] border theme-border text-xs text-white" />
+                </div>
+                <div>
+                  <label class="block text-[11px] uppercase text-slate-400 mb-1">Тег *</label>
+                  <input type="text" id="clan-tag" required maxlength="8" placeholder="EXO" class="w-full px-3 py-2 rounded-lg bg-[#080512] border theme-border text-xs text-amber-300 font-mono uppercase" />
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[11px] uppercase text-slate-400 mb-1">Бонусные очки клана</label>
+                  <input type="number" id="clan-bonus-points" value="0" class="w-full px-3 py-2 rounded-lg bg-[#080512] border theme-border text-xs text-white" />
+                </div>
+                <div>
+                  <label class="block text-[11px] uppercase text-slate-400 mb-1">Побед (кубков)</label>
+                  <input type="number" id="clan-wins" value="0" min="0" class="w-full px-3 py-2 rounded-lg bg-[#080512] border theme-border text-xs text-white" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-[11px] uppercase text-slate-400 mb-1">Девиз / Описание клана</label>
+                <input type="text" id="clan-desc" placeholder="Краткое описание или девиз" class="w-full px-3 py-2 rounded-lg bg-[#080512] border theme-border text-xs text-white" />
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl font-bold text-xs theme-accent-bg text-white cursor-pointer">
+                Сохранить клан
+              </button>
+            </form>
+
+            <!-- Список существующих кланов -->
+            <div class="theme-surface rounded-2xl p-5 space-y-3">
+              <h4 class="font-semibold text-sm text-white">Созданные кланы</h4>
+              <div id="admin-clans-list" class="space-y-2"></div>
+            </div>
+          </div>
+
+          <!-- Правая колонка: Профили игроков Зала почёта (выдача ачивок, счётчики ×2/×3, привязка клана) -->
+          <div class="lg:col-span-7 theme-surface rounded-2xl p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 class="font-semibold text-base text-white">Картотека игроков, ачивки и счётчики</h3>
+                <p class="text-xs text-slate-400">Выдавайте ачивки, крутите счётчики (×2, ×3) и меняйте клан игрока</p>
+              </div>
+              <button type="button" onclick="syncParticipantsToHall()" class="px-3 py-1.5 rounded-lg bg-purple-500/20 hover:bg-purple-500/30 border border-purple-400/40 text-purple-200 text-xs font-semibold cursor-pointer shrink-0">
+                <i class="fa-solid fa-arrows-rotate mr-1"></i>Подтянуть из заявок
+              </button>
+            </div>
+
+            <!-- Быстрое добавление игрока в Зал почёта вручную -->
+            <form onsubmit="handleAddHallPlayer(event)" class="p-3 rounded-xl bg-[#080512] border theme-border grid grid-cols-1 sm:grid-cols-4 gap-2">
+              <input type="text" id="hall-add-nick" required placeholder="Ник игрока" class="px-2.5 py-1.5 rounded-lg bg-[#110C21] border theme-border text-xs text-white" />
+              <input type="text" id="hall-add-gameid" required placeholder="Game ID" class="px-2.5 py-1.5 rounded-lg bg-[#110C21] border theme-border text-xs text-white font-mono" />
+              <select id="hall-add-clan" class="px-2.5 py-1.5 rounded-lg bg-[#110C21] border theme-border text-xs text-white">
+                <option value="">Без клана</option>
+              </select>
+              <button type="submit" class="py-1.5 px-3 rounded-lg theme-flame-btn text-white text-xs font-bold cursor-pointer">
+                + Профиль
+              </button>
+            </form>
+
+            <div class="relative">
+              <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+              <input type="text" id="admin-hall-search" oninput="renderAdminHallPlayers()" placeholder="Фильтр игроков по нику или Game ID..." class="w-full pl-8 pr-3 py-2 rounded-lg bg-[#080512] border theme-border text-xs text-white" />
+            </div>
+
+            <div id="admin-hall-players-list" class="space-y-3 max-h-[640px] overflow-y-auto pr-1"></div>
           </div>
         </div>
       </div>
 
-      <!-- Подвкладка 3: Настройка трансляции, Ссылок сообщества и Артов -->
+      <!-- Подвкладка 4: Настройка трансляции, Ссылок сообщества и Артов -->
       <div id="admin-panel-stream" class="hidden max-w-2xl theme-surface rounded-2xl p-6 space-y-4">
         <h3 class="font-semibold text-base text-white">Оформление, соцсети сообщества, эфир и Telegram-бот</h3>
         <form onsubmit="handleSaveStreamConfig(event)" class="space-y-4">
-          <!-- Блок 1: Ссылки на Telegram-канал, Бот, Twitch и доп. соцсеть -->
           <div class="p-4 rounded-xl bg-[#080512] border theme-border space-y-3">
             <div class="text-xs font-semibold text-sky-400 uppercase tracking-wider">
-              <i class="fa-solid fa-share-nodes mr-1.5"></i>Ссылки сообщества (отображаются в шапке, под плеером и в подвале)
+              <i class="fa-solid fa-share-nodes mr-1.5"></i>Ссылки сообщества
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
@@ -760,18 +914,14 @@
                 <input type="url" id="extra-social-url" placeholder="https://youtube.com/@..." class="w-full px-3 py-2 rounded-lg bg-[#110C21] border theme-border text-xs text-white" />
               </div>
             </div>
-            <p class="text-[11px] text-slate-400">
-              Пустые поля автоматически скрываются — на сайте отображаются только заполненные вами ссылки.
-            </p>
           </div>
 
-          <!-- Блок 2: Визуал Exorcist -->
           <div class="p-4 rounded-xl bg-[#080512] border theme-border space-y-3">
             <div class="text-xs font-semibold text-amber-300 uppercase tracking-wider">
               <i class="fa-solid fa-palette mr-1.5"></i>Визуал в стиле Exorcist
             </div>
             <div>
-              <label class="block text-[11px] uppercase text-slate-400 mb-1">1. Центральный фон главного баннера (URL или имя файла)</label>
+              <label class="block text-[11px] uppercase text-slate-400 mb-1">1. Центральный фон главного баннера</label>
               <input type="text" id="hero-banner-url" placeholder="bg-exorcist.png" class="w-full px-3 py-2 rounded-lg bg-[#110C21] border theme-border text-xs text-white" />
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -786,7 +936,6 @@
             </div>
           </div>
 
-          <!-- Блок 3: Плеер эфира -->
           <div class="p-4 rounded-xl bg-[#080512] border theme-border space-y-3">
             <div class="text-xs font-semibold text-orange-400 uppercase tracking-wider">
               <i class="fa-solid fa-tv mr-1.5"></i>Встроенный плеер прямой трансляции
@@ -835,7 +984,7 @@
       <div class="flex items-center justify-between">
         <div>
           <h3 class="font-display font-bold text-xl text-white uppercase">Регистрация участника</h3>
-          <p class="text-xs text-slate-400">Можно зарегистрировать себя или тиммейта (без входа по почте)</p>
+          <p class="text-xs text-slate-400">Укажите точный Telegram @username для уведомлений от бота</p>
         </div>
         <button onclick="closeRegistrationModal()" class="text-slate-400 hover:text-white p-1.5 cursor-pointer">
           <i class="fa-solid fa-xmark text-lg"></i>
@@ -849,9 +998,17 @@
           </select>
         </div>
 
-        <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1">Никнейм в игре *</label>
-          <input type="text" id="reg-nickname" required placeholder="Например: ShadowTactician" class="w-full px-3.5 py-2.5 rounded-xl bg-[#080512] border theme-border text-sm text-white focus:outline-none focus:border-amber-400" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Никнейм в игре *</label>
+            <input type="text" id="reg-nickname" required placeholder="ShadowTactician" class="w-full px-3.5 py-2.5 rounded-xl bg-[#080512] border theme-border text-sm text-white focus:outline-none focus:border-amber-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Клан (необязательно)</label>
+            <select id="reg-clan-select" class="w-full px-3.5 py-2.5 rounded-xl bg-[#080512] border theme-border text-sm text-white focus:outline-none focus:border-amber-400">
+              <option value="">Без клана</option>
+            </select>
+          </div>
         </div>
 
         <div>
@@ -860,8 +1017,9 @@
         </div>
 
         <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1">Контакт игрока для связи (Telegram / Discord) *</label>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Telegram @username *</label>
           <input type="text" id="reg-contact" required placeholder="@telegram_nick" class="w-full px-3.5 py-2.5 rounded-xl bg-[#080512] border theme-border text-sm text-white focus:outline-none focus:border-amber-400" />
+          <p class="text-[11px] text-slate-400 mt-1">Обязательно: без Telegram-ника бот не сможет привязать заявку и прислать оповещение о матче.</p>
         </div>
 
         <div class="pt-2 flex items-center gap-3">
@@ -886,7 +1044,7 @@
           <a id="reg-tg-link" href="#" target="_blank" rel="noopener" class="w-full py-2.5 px-4 rounded-xl bg-[#229ED9] hover:opacity-90 text-white text-xs font-semibold flex items-center justify-center gap-2 transition">
             <i class="fa-brands fa-telegram text-base"></i> Подтвердить в Telegram-боте
           </a>
-          <p class="text-[11px] text-slate-400">Если вы регистрировали друга — просто перешлите ему эту ссылку для подтверждения.</p>
+          <p class="text-[11px] text-slate-400">Если вы регистрировали друга — перешлите ему эту ссылку для подтверждения в боте.</p>
         </div>
         <div id="reg-channel-action" class="hidden">
           <a id="reg-channel-link" href="#" target="_blank" rel="noopener" class="w-full py-2 px-4 rounded-xl bg-white/10 hover:bg-white/15 border theme-border text-sky-300 text-xs font-semibold flex items-center justify-center gap-2 transition">
@@ -901,6 +1059,25 @@
             Готово
           </button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== МОДАЛЬНОЕ ОКНО: КАРТОЧКА ПРОШЕДШЕГО ТУРНИРА (ИСТОРИЯ) ==================== -->
+  <div id="history-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="theme-surface rounded-2xl max-w-2xl w-full p-6 space-y-5 shadow-2xl border-amber-400/35 max-h-[88vh] flex flex-col">
+      <div class="flex items-start justify-between gap-3 border-b theme-border pb-3">
+        <div>
+          <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30 uppercase">Архив турнира</span>
+          <h3 id="history-modal-title" class="font-display font-bold text-2xl text-white uppercase mt-1">—</h3>
+          <p id="history-modal-meta" class="text-xs text-slate-400">—</p>
+        </div>
+        <button onclick="closeHistoryModal()" class="text-slate-400 hover:text-white p-1.5 cursor-pointer">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <div id="history-modal-body" class="overflow-y-auto space-y-4 pr-1 flex-1">
       </div>
     </div>
   </div>
@@ -977,13 +1154,12 @@
 
     // 1. КОНФИГУРАЦИЯ FIREBASE
     const fallbackConfig = {
-      apiKey : "AIzaSyAizqYfg9aORoAkoO4e-W_Bs-b6P02bqok" , 
-  authDomain : "voicebringer-mcgg.firebaseapp.com" , 
-  projectId : "voicebringer-mcgg" , 
-  storageBucket : "voicebringer-mcgg.firebasestorage.app" , 
-  messagingSenderId : "820334701746" , 
-  appId : "1:820334701746:web:acccfd9c5642a261be2dab"
-
+      apiKey: "AIzaSyAizqYfg9aORoAkoO4e-W_Bs-b6P02bqok",
+      authDomain: "voicebringer-mcgg.firebaseapp.com",
+      projectId: "voicebringer-mcgg",
+      storageBucket: "voicebringer-mcgg.firebasestorage.app",
+      messagingSenderId: "820334701746",
+      appId: "1:820334701746:web:acccfd9c5642a261be2dab"
     };
 
     const firebaseConfig = typeof __firebase_config !== 'undefined'
@@ -996,8 +1172,68 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    // 2. СОСТОЯНИЕ ПРИЛОЖЕНИЯ (С МГНОВЕННЫМ ВОССТАНОВЛЕНИЕМ ИЗ ЛОКАЛЬНОГО КЕША)
-    const CACHE_KEY = `vb_mcgg_cache_${appId}`;
+    // 2. ВСТРОЕННАЯ БИБЛИОТЕКА SVG-ИКОНОК И КАТАЛОГ АЧИВОК
+    const ACHIEVEMENT_CATALOG = {
+      elder_terminator: {
+        id: 'elder_terminator',
+        title: 'Пожилой терминатор',
+        desc: 'Секретная именная награда ветерана лобби. Всегда на первом месте.',
+        stackable: false,
+        secret: true,
+        svg: `<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none"><circle cx="12" cy="12" r="9.5" stroke="#F59E0B" stroke-width="1.8" fill="#1F1209"/><circle cx="9" cy="10.5" r="1.6" fill="#EF4444"/><circle cx="15" cy="10.5" r="1.6" fill="#FBBF24"/><path d="M8.5 15.5h7" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round"/><path d="M12 2.5v2M5 5l1.5 1.5M19 5l-1.5 1.5" stroke="#FBBF24" stroke-width="1.5" stroke-linecap="round"/></svg>`
+      },
+      champion: {
+        id: 'champion',
+        title: 'Чемпион Кубка',
+        desc: '1-е место в Гранд-Финале турнира серии Voicebringer.',
+        stackable: true,
+        svg: `<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none"><path d="M7 4h10v5a5 5 0 0 1-10 0V4z" fill="#FBBF24" stroke="#F59E0B" stroke-width="1.5"/><path d="M7 6H4.5a1.5 1.5 0 0 0 0 3H7M17 6h2.5a1.5 1.5 0 0 1 0 3H17" stroke="#F59E0B" stroke-width="1.5"/><path d="M12 14v4M8.5 20h7" stroke="#FDE68A" stroke-width="1.8" stroke-linecap="round"/></svg>`
+      },
+      podium_top3: {
+        id: 'podium_top3',
+        title: 'Призёр Финала',
+        desc: 'Попадание в Топ-3 Гранд-Финала.',
+        stackable: true,
+        svg: `<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none"><circle cx="12" cy="14" r="6" fill="#A855F7" stroke="#FBBF24" stroke-width="1.6"/><path d="M9 3l3 5 3-5" stroke="#FBBF24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 11.2l.8 1.6 1.8.3-1.3 1.2.3 1.8-1.6-.8-1.6.8.3-1.8-1.3-1.2 1.8-.3.8-1.6z" fill="#FDE047"/></svg>`
+      },
+      t3_gold: {
+        id: 't3_gold',
+        title: 'Повелитель Т3 Золота',
+        desc: 'Сбор легендарного героя 3-го уровня в турнирной партии.',
+        stackable: true,
+        svg: `<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none"><polygon points="12,2 15,8.5 22,9.3 17,14 18.3,21 12,17.6 5.7,21 7,14 2,9.3 9,8.5" fill="#F59E0B" stroke="#FEF08A" stroke-width="1.3"/></svg>`
+      },
+      blazed_up: {
+        id: 'blazed_up',
+        title: 'Я аж воспылал!',
+        desc: 'За невероятный камбэк на 1 HP или серию побед в огне.',
+        stackable: true,
+        svg: `<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none"><path d="M12 2.5c1.5 3.5 5 5.2 5 9.5a5 5 0 0 1-10 0c0-1.8.8-3.4 2-4.6-.2 1.6.8 2.6 1.8 2.6-.5-2.6.2-5.2 1.2-7.5z" fill="#F97316" stroke="#FDE047" stroke-width="1.3"/></svg>`
+      },
+      old_guard: {
+        id: 'old_guard',
+        title: 'Олд',
+        desc: 'Участник самых первых турниров сообщества Voicebringer.',
+        stackable: false,
+        svg: `<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z" fill="#3B0764" stroke="#C084FC" stroke-width="1.6"/><path d="M9.5 12l1.8 1.8 3.5-3.8" stroke="#FBBF24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+      },
+      lobby_dominator: {
+        id: 'lobby_dominator',
+        title: 'Доминатор лобби',
+        desc: 'Уверенный выход с 1-го места отборочного этапа.',
+        stackable: true,
+        svg: `<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none"><path d="M4 17l3-9 5 4 5-4 3 9H4z" fill="#EC4899" stroke="#FBBF24" stroke-width="1.5" stroke-linejoin="round"/><line x1="4" y1="20" x2="20" y2="20" stroke="#FBBF24" stroke-width="1.8" stroke-linecap="round"/></svg>`
+      }
+    };
+
+    function renderAchievementSvg(achKey) {
+      if (ACHIEVEMENT_CATALOG[achKey]) return ACHIEVEMENT_CATALOG[achKey].svg;
+      // Автоматически генерируемый SVG-кубок для ивентовых ачивок конкретных турниров (event_...)
+      return `<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" fill="#1E1035" stroke="#A855F7" stroke-width="1.5"/><path d="M8 9h8l-1 5H9L8 9z" fill="#FBBF24"/><path d="M12 14v3M9.5 17.5h5" stroke="#FDE68A" stroke-width="1.5" stroke-linecap="round"/></svg>`;
+    }
+
+    // 3. СОСТОЯНИЕ ПРИЛОЖЕНИЯ
+    const CACHE_KEY = `vb_mcgg_cache_v2_${appId}`;
     let cachedState = {};
     try {
       cachedState = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}');
@@ -1008,6 +1244,8 @@
     let isSettingsLoaded = false;
     let allTournaments = Array.isArray(cachedState.tournaments) ? cachedState.tournaments : [];
     let allParticipants = Array.isArray(cachedState.participants) ? cachedState.participants : [];
+    let allHallPlayers = Array.isArray(cachedState.hallPlayers) ? cachedState.hallPlayers : [];
+    let allClans = Array.isArray(cachedState.clans) ? cachedState.clans : [];
     let lobbyArchives = cachedState.archives || {};
     let streamConfig = cachedState.streamConfig || {
       platform: 'offline',
@@ -1018,7 +1256,8 @@
       extraSocialUrl: '',
       heroBannerUrl: 'bg-exorcist.png',
       sideLeftUrl: 'kagura.png',
-      sideRightUrl: 'chong.png'
+      sideRightUrl: 'chong.png',
+      terminatorGameId: ''
     };
     let isInitialSyncDone = allTournaments.length > 0;
     let tournamentFilter = 'all';
@@ -1033,10 +1272,28 @@
         localStorage.setItem(CACHE_KEY, JSON.stringify({
           tournaments: allTournaments,
           participants: allParticipants,
+          hallPlayers: allHallPlayers,
+          clans: allClans,
           archives: lobbyArchives,
           streamConfig
         }));
       } catch (_) {}
+    }
+
+    function normalizeGameId(raw) {
+      return String(raw || '').trim().replace(/\s+/g, ' ');
+    }
+
+    function normalizeTelegramHandle(raw) {
+      let s = String(raw || '').trim();
+      s = s.replace(/^https?:\/\/(www\.)?t\.me\//i, '');
+      s = s.replace(/^@+/, '');
+      s = s.split(/[/?#\s]/)[0] || '';
+      return s ? '@' + s.toLowerCase() : '';
+    }
+
+    function makePlayerDocKey(gameId) {
+      return normalizeGameId(gameId).toLowerCase().replace(/[^a-z0-9_-]/g, '_');
     }
 
     function isCurrentUserAdmin() {
@@ -1078,7 +1335,6 @@
       }
     }
 
-    // РЕНДЕР КНОПОК СОЦСЕТЕЙ (ШАПКА, МОБИЛЬНОЕ МЕНЮ, ПОД ПЛЕЕРОМ, ПОДВАЛ)
     function renderSocialLinksUI() {
       const items = [];
       const tgChan = (streamConfig.tgChannelUrl || '').trim();
@@ -1183,19 +1439,14 @@
       }
     }
 
-    // 3. ГЕНЕРАТОР ДИНАМИЧЕСКОЙ ТУРНИРНОЙ СЕТКИ (ПО 8 ИГРОКОВ НА ЛОББИ)
+    // 4. ГЕНЕРАТОР ДИНАМИЧЕСКОЙ ТУРНИРНОЙ СЕТКИ
     function buildTournamentStructure(maxSlots = 32) {
       const slots = Math.max(8, parseInt(maxSlots, 10) || 32);
       const stages = [];
       let currentLobbyCount = Math.ceil(slots / 8);
 
       if (currentLobbyCount <= 1) {
-        stages.push({
-          id: 'final',
-          title: 'Финал',
-          rank: 100,
-          lobbies: ['Финал']
-        });
+        stages.push({ id: 'final', title: 'Финал', rank: 100, lobbies: ['Финал'] });
         return stages;
       }
 
@@ -1235,12 +1486,7 @@
           }
         }
 
-        stages.push({
-          id: `stage_${idx + 1}`,
-          title: stageTitle,
-          rank: (idx + 1) * 10,
-          lobbies
-        });
+        stages.push({ id: `stage_${idx + 1}`, title: stageTitle, rank: (idx + 1) * 10, lobbies });
       });
 
       return stages;
@@ -1248,11 +1494,8 @@
 
     function resolvePlayerLobbyAndRank(player, stages) {
       let lobby = player.lobby || 'Ожидает';
-      if (lobby === 'Лобби A' && stages[0] && stages[0].lobbies[0]) {
-        lobby = stages[0].lobbies[0];
-      } else if (lobby === 'Лобби B' && stages[0] && stages[0].lobbies[1]) {
-        lobby = stages[0].lobbies[1];
-      }
+      if (lobby === 'Лобби A' && stages[0] && stages[0].lobbies[0]) lobby = stages[0].lobbies[0];
+      else if (lobby === 'Лобби B' && stages[0] && stages[0].lobbies[1]) lobby = stages[0].lobbies[1];
 
       if (lobby === 'Ожидает') {
         return { lobby: 'Ожидает', stageTitle: 'Лист ожидания', rank: 0 };
@@ -1270,7 +1513,7 @@
       return { lobby, stageTitle: lobby, rank: 5 };
     }
 
-    // 4. ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК
+    // 5. ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК
     window.switchView = (viewName) => {
       document.querySelectorAll('.tab-panel').forEach(el => el.classList.remove('active'));
       document.querySelectorAll('.nav-btn').forEach(btn => {
@@ -1299,7 +1542,7 @@
       window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 4200);
     };
 
-    // 5. АУТЕНТИФИКАЦИЯ FIREBASE
+    // 6. АУТЕНТИФИКАЦИЯ FIREBASE
     async function initAuth() {
       try {
         if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
@@ -1372,7 +1615,7 @@
       renderBracketView();
     }
 
-    // 6. ПАРСЕР ДАТЫ ДЛЯ ЖИВОГО ТАЙМЕРА
+    // 7. ПАРСЕР ДАТЫ ДЛЯ ЖИВОГО ТАЙМЕРА
     function resolveTournamentTargetTime(tourney) {
       if (!tourney) return null;
       if (tourney.startTimestamp) {
@@ -1388,10 +1631,7 @@
       const timeMatch = dateStr.match(/(\d{1,2}):(\d{2})/);
       let monthIdx = -1;
       for (const [key, idx] of Object.entries(months)) {
-        if (dateStr.includes(key)) {
-          monthIdx = idx;
-          break;
-        }
+        if (dateStr.includes(key)) { monthIdx = idx; break; }
       }
       if (dayMatch && monthIdx !== -1) {
         const now = new Date();
@@ -1407,11 +1647,13 @@
       return null;
     }
 
-    // 7. ПОДПИСКА В РЕАЛЬНОМ ВРЕМЕНИ
+    // 8. ПОДПИСКА В РЕАЛЬНОМ ВРЕМЕНИ
     function subscribeToRealtimeData() {
       const tournamentsCol = collection(db, 'artifacts', appId, 'public', 'data', 'tournaments');
       const participantsCol = collection(db, 'artifacts', appId, 'public', 'data', 'participants');
       const archivesCol = collection(db, 'artifacts', appId, 'public', 'data', 'lobby_archives');
+      const hallPlayersCol = collection(db, 'artifacts', appId, 'public', 'data', 'hall_players');
+      const clansCol = collection(db, 'artifacts', appId, 'public', 'data', 'clans');
       const settingsDoc = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'config');
 
       onSnapshot(settingsDoc, (snap) => {
@@ -1428,7 +1670,8 @@
             extraSocialUrl: data.extraSocialUrl || '',
             heroBannerUrl: (data.heroBannerUrl && data.heroBannerUrl !== '32772.png') ? data.heroBannerUrl : 'bg-exorcist.png',
             sideLeftUrl: data.sideLeftUrl || 'kagura.png',
-            sideRightUrl: data.sideRightUrl || 'chong.png'
+            sideRightUrl: data.sideRightUrl || 'chong.png',
+            terminatorGameId: data.terminatorGameId || ''
           };
         } else {
           adminUid = null;
@@ -1438,6 +1681,9 @@
         renderSocialLinksUI();
         updateAuthUI();
         renderStreamPlayer();
+        renderHallOfFame();
+        renderAdminHallPlayers();
+
         document.getElementById('stream-platform').value = streamConfig.platform;
         document.getElementById('stream-channel').value = streamConfig.channel;
         document.getElementById('tg-bot-username').value = streamConfig.botUsername;
@@ -1447,6 +1693,8 @@
         document.getElementById('hero-banner-url').value = streamConfig.heroBannerUrl;
         document.getElementById('side-left-url').value = streamConfig.sideLeftUrl;
         document.getElementById('side-right-url').value = streamConfig.sideRightUrl;
+        const termInp = document.getElementById('admin-terminator-gameid');
+        if (termInp) termInp.value = streamConfig.terminatorGameId || '';
       }, (err) => console.error("Settings listener error:", err));
 
       onSnapshot(tournamentsCol, (snap) => {
@@ -1470,16 +1718,51 @@
 
       onSnapshot(archivesCol, (snap) => {
         const nextArchives = {};
-        snap.docs.forEach(d => {
-          nextArchives[d.id] = d.data();
-        });
+        snap.docs.forEach(d => { nextArchives[d.id] = d.data(); });
         lobbyArchives = nextArchives;
         persistLocalCache();
         renderBracketView();
       }, (err) => console.error("Archives listener error:", err));
+
+      onSnapshot(hallPlayersCol, (snap) => {
+        allHallPlayers = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        persistLocalCache();
+        renderHallOfFame();
+        renderAdminHallPlayers();
+      }, (err) => console.error("Hall players listener error:", err));
+
+      onSnapshot(clansCol, (snap) => {
+        allClans = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        persistLocalCache();
+        syncClanSelectors();
+        renderHallOfFame();
+        renderAdminClansList();
+        renderAdminHallPlayers();
+      }, (err) => console.error("Clans listener error:", err));
     }
 
-    // 8. ОБНОВЛЕНИЕ ВСЕХ ПРЕДСТАВЛЕНИЙ UI
+    function syncClanSelectors() {
+      const optionsHtml = `<option value="">Без клана</option>` + allClans
+        .sort((a, b) => (a.tag || '').localeCompare(b.tag || ''))
+        .map(c => `<option value="${c.id}">[${escapeHtml(c.tag)}] ${escapeHtml(c.name)}</option>`)
+        .join('');
+
+      const regClanSel = document.getElementById('reg-clan-select');
+      if (regClanSel) {
+        const prev = regClanSel.value;
+        regClanSel.innerHTML = optionsHtml;
+        if (prev) regClanSel.value = prev;
+      }
+
+      const addHallClanSel = document.getElementById('hall-add-clan');
+      if (addHallClanSel) {
+        const prev = addHallClanSel.value;
+        addHallClanSel.innerHTML = optionsHtml;
+        if (prev) addHallClanSel.value = prev;
+      }
+    }
+
+    // 9. ОБНОВЛЕНИЕ ВСЕХ ПРЕДСТАВЛЕНИЙ UI
     function renderAllViews() {
       renderHeroSection();
       renderOverviewTopPlayers();
@@ -1488,6 +1771,8 @@
       renderStandingsTable();
       renderAdminParticipants();
       renderAdminTournamentsList();
+      renderHallOfFame();
+      renderAdminHallPlayers();
     }
 
     function syncTournamentSelectors() {
@@ -1501,7 +1786,7 @@
         if (!sel) return;
         const prev = sel.value;
         sel.innerHTML = allTournaments.length === 0
-          ? '<option value="">Нет активных турниров</option>'
+          ? '<option value="">Нет турниров</option>'
           : allTournaments.map(t => `<option value="${t.id}">${escapeHtml(t.title)} (${t.maxSlots || 32} слотов)</option>`).join('');
         if (prev && allTournaments.some(t => t.id === prev)) {
           sel.value = prev;
@@ -1524,12 +1809,13 @@
     function getStatusInfo(status) {
       if (status === 'open') return { label: 'Регистрация открыта', cls: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/35' };
       if (status === 'live') return { label: 'Идет сейчас • LIVE', cls: 'bg-orange-500/20 text-amber-300 border-amber-500/45' };
-      return { label: 'Завершен', cls: 'bg-slate-500/15 text-slate-400 border-slate-500/30' };
+      return { label: 'Завершен • Архив', cls: 'bg-purple-500/15 text-purple-200 border-purple-400/35' };
     }
 
     function renderHeroSection() {
       const badge = document.getElementById('hero-status-badge');
-      if (allTournaments.length === 0) {
+      const featured = allTournaments.find(t => t.status === 'open') || allTournaments.find(t => t.status === 'live') || allTournaments[0];
+      if (!featured) {
         if (!isInitialSyncDone) {
           document.getElementById('hero-title').textContent = "ЗАГРУЗКА ТУРНИРА...";
           document.getElementById('hero-date').innerHTML = `<i class="fa-regular fa-calendar mr-1"></i> —`;
@@ -1548,7 +1834,6 @@
         activeCountdownTargetMs = null;
         return;
       }
-      const featured = allTournaments.find(t => t.status === 'open') || allTournaments[0];
       const count = allParticipants.filter(p => p.tournamentId === featured.id).length;
       const st = getStatusInfo(featured.status);
 
@@ -1557,7 +1842,7 @@
       document.getElementById('hero-prize').textContent = featured.prize;
       document.getElementById('hero-slots').textContent = `${count} / ${featured.maxSlots}`;
 
-      activeCountdownTargetMs = resolveTournamentTargetTime(featured);
+      activeCountdownTargetMs = featured.status === 'finished' ? null : resolveTournamentTargetTime(featured);
 
       badge.className = `px-2.5 py-1 rounded-md text-xs font-semibold border ${st.cls}`;
       badge.textContent = st.label;
@@ -1565,7 +1850,7 @@
 
     function renderOverviewTopPlayers() {
       const container = document.getElementById('overview-top-players');
-      const featured = allTournaments.find(t => t.status === 'open') || allTournaments[0];
+      const featured = allTournaments.find(t => t.status === 'open') || allTournaments.find(t => t.status === 'live') || allTournaments[0];
       if (!featured) {
         container.innerHTML = `<div class="text-xs text-slate-400 py-8 text-center">Список участников пока пуст</div>`;
         return;
@@ -1646,10 +1931,10 @@
       }
     }
 
-    // 9. ВКЛАДКА ТУРНИРОВ
+    // 10. ВКЛАДКА ТУРНИРОВ И ИСТОРИИ
     window.filterTournaments = (status) => {
       tournamentFilter = status;
-      ['all', 'open', 'live'].forEach(key => {
+      ['all', 'open', 'live', 'finished'].forEach(key => {
         const btn = document.getElementById(`filter-t-${key}`);
         if (btn) {
           btn.className = key === status
@@ -1673,10 +1958,23 @@
 
       grid.innerHTML = list.map(t => {
         const st = getStatusInfo(t.status);
-        const count = allParticipants.filter(p => p.tournamentId === t.id).length;
+        const tPlayers = allParticipants.filter(p => p.tournamentId === t.id);
+        const count = tPlayers.length;
         const pct = Math.min(100, Math.round((count / (t.maxSlots || 32)) * 100));
         const stages = buildTournamentStructure(t.maxSlots);
         const totalLobbies = stages.reduce((acc, s) => acc + s.lobbies.length, 0);
+
+        const podiumHtml = (t.status === 'finished' && Array.isArray(t.podium) && t.podium.length > 0)
+          ? `<div class="p-2.5 rounded-xl bg-[#080512] border border-amber-500/25 space-y-1 text-xs">
+              <div class="text-[10px] uppercase tracking-wider text-amber-400 font-semibold">Призёры кубка</div>
+              ${t.podium.slice(0, 3).map((w, idx) => `
+                <div class="flex justify-between">
+                  <span class="text-slate-200">${idx === 0 ? '🥇' : idx === 1 ? '🥈' : '🥉'} ${escapeHtml(w.nickname)}</span>
+                  <span class="text-amber-300 font-mono">${w.points || 0} pts</span>
+                </div>
+              `).join('')}
+            </div>`
+          : '';
 
         return `
           <div class="theme-surface rounded-2xl p-5 flex flex-col justify-between space-y-4 hover:border-amber-400/35 transition">
@@ -1690,6 +1988,7 @@
                 <span><i class="fa-regular fa-calendar text-amber-400 mr-1.5"></i>${escapeHtml(t.date)}</span>
                 <span class="text-[11px] text-purple-300/70">${stages.length} этап. / ${totalLobbies} лобби</span>
               </div>
+              ${podiumHtml}
             </div>
 
             <div class="space-y-3 pt-2 border-t theme-border">
@@ -1705,7 +2004,9 @@
               <div class="flex items-center gap-2 pt-1">
                 ${t.status === 'open'
                   ? `<button onclick="openRegistrationModal('${t.id}')" class="flex-1 py-2 rounded-xl text-xs font-bold theme-flame-btn text-white cursor-pointer">Участвовать</button>`
-                  : `<button onclick="selectTournamentAndGoBracket('${t.id}')" class="flex-1 py-2 rounded-xl text-xs font-semibold bg-purple-500/20 hover:bg-purple-500/30 border border-purple-400/30 text-white cursor-pointer">Смотреть сетку</button>`
+                  : t.status === 'finished'
+                    ? `<button onclick="openHistoryModal('${t.id}')" class="flex-1 py-2 rounded-xl text-xs font-bold bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 cursor-pointer"><i class="fa-solid fa-scroll mr-1"></i>Итоги турнира</button>`
+                    : `<button onclick="selectTournamentAndGoBracket('${t.id}')" class="flex-1 py-2 rounded-xl text-xs font-semibold bg-purple-500/20 hover:bg-purple-500/30 border border-purple-400/30 text-white cursor-pointer">Смотреть сетку</button>`
                 }
                 <button onclick="selectTournamentAndGoStandings('${t.id}')" class="px-3 py-2 rounded-xl text-xs font-medium bg-[#080512] border theme-border text-slate-300 hover:text-amber-300 cursor-pointer" title="Таблица очков">
                   <i class="fa-solid fa-list-ol"></i>
@@ -1716,6 +2017,81 @@
         `;
       }).join('');
     }
+
+    window.openHistoryModal = (tId) => {
+      const tourney = allTournaments.find(t => t.id === tId);
+      if (!tourney) return;
+      document.getElementById('history-modal-title').textContent = tourney.title;
+      document.getElementById('history-modal-meta').textContent = `${tourney.date} • Формат: ${tourney.format} • Призовой фонд: ${tourney.prize}`;
+
+      const stages = buildTournamentStructure(tourney.maxSlots);
+      const tPlayers = allParticipants
+        .filter(p => p.tournamentId === tId)
+        .map(p => ({ ...p, _resolved: resolvePlayerLobbyAndRank(p, stages) }))
+        .sort((a, b) => {
+          if (b._resolved.rank !== a._resolved.rank) return b._resolved.rank - a._resolved.rank;
+          return (b.points || 0) - (a.points || 0);
+        });
+
+      const archiveKeys = Object.keys(lobbyArchives).filter(k => k.startsWith(`${tId}__`));
+
+      let html = `
+        <div class="space-y-2">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-amber-300">Итоговая классификация участников (${tPlayers.length})</h4>
+          <div class="rounded-xl bg-[#080512] border theme-border divide-y divide-purple-400/10">
+            ${tPlayers.length === 0
+              ? `<div class="p-4 text-xs text-slate-400 text-center">Записи об участниках отсутствуют</div>`
+              : tPlayers.map((p, idx) => `
+                <div class="flex items-center justify-between px-3.5 py-2.5 text-xs">
+                  <div class="flex items-center gap-2.5">
+                    <span class="font-display font-bold text-sm ${idx === 0 ? 'text-amber-400' : idx <= 2 ? 'text-purple-200' : 'text-slate-500'}">#${idx + 1}</span>
+                    <div>
+                      <div class="font-semibold text-white">${escapeHtml(p.nickname)}</div>
+                      <div class="text-[11px] text-slate-400">${escapeHtml(p.historyNote || p._resolved.lobby)}</div>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <div class="font-display font-bold text-sm text-amber-400">${p.points || 0} pts</div>
+                    <div class="text-[10px] text-slate-500">${p.matches || 0} раунд.</div>
+                  </div>
+                </div>
+              `).join('')
+            }
+          </div>
+        </div>
+      `;
+
+      if (archiveKeys.length > 0) {
+        html += `
+          <div class="space-y-2">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-purple-300">Протоколы сыгранных лобби</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${archiveKeys.map(k => {
+                const arch = lobbyArchives[k];
+                return `
+                  <div class="p-3 rounded-xl bg-[#080512] border theme-border space-y-1.5">
+                    <div class="text-xs font-bold text-amber-300">${escapeHtml(arch.lobbyName)}</div>
+                    ${(arch.standings || []).map((row, rIdx) => `
+                      <div class="flex justify-between text-[11px] text-slate-300">
+                        <span>#${rIdx + 1} ${escapeHtml(row.nickname)}</span>
+                        <span class="font-mono text-amber-400">${row.points} pts</span>
+                      </div>
+                    `).join('')}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      document.getElementById('history-modal-body').innerHTML = html;
+      document.getElementById('history-modal').classList.remove('hidden');
+    };
+
+    window.closeHistoryModal = () => {
+      document.getElementById('history-modal').classList.add('hidden');
+    };
 
     window.selectTournamentAndGoBracket = (tId) => {
       document.getElementById('bracket-tournament-select').value = tId;
@@ -1731,7 +2107,7 @@
       switchView('standings');
     };
 
-    // 10. ВКЛАДКА ВИЗУАЛЬНОЙ БЛОК-СХЕМЫ СЕТКИ И ПРЯМОГО СУДЕЙСТВА В ЛОББИ
+    // 11. ВКЛАДКА ВИЗУАЛЬНОЙ БЛОК-СХЕМЫ СЕТКИ
     window.selectStageFilter = (stageKey) => {
       window.selectedStageFilter = stageKey;
       renderBracketView();
@@ -1778,7 +2154,6 @@
       `).join('');
 
       let htmlBlocks = [];
-
       const visibleStages = stages.filter(s => window.selectedStageFilter === 'all' || window.selectedStageFilter === s.id);
 
       if (visibleStages.length > 0) {
@@ -1799,7 +2174,6 @@
 
             return `
               <div class="relative rounded-2xl border p-4 space-y-3 transition ${isFinalStage ? 'border-amber-400/55 bg-gradient-to-b from-amber-500/[0.10] to-[#110C21] shadow-lg shadow-amber-500/10' : isArchivedView ? 'border-emerald-500/30 bg-[#110C21]/85' : 'theme-surface'} ${hasNextStage ? 'bracket-connector-right' : ''}">
-                <!-- Шапка лобби -->
                 <div class="flex items-center justify-between gap-2 border-b theme-border pb-2.5">
                   <div class="flex items-center gap-2 min-w-0">
                     <i class="fa-solid ${isFinalStage ? 'fa-crown text-amber-400' : isArchivedView ? 'fa-box-archive text-emerald-400' : 'fa-fire text-orange-400'}"></i>
@@ -1813,7 +2187,6 @@
                   </div>
                 </div>
 
-                <!-- Список игроков в лобби (живой или архивный) -->
                 <div class="space-y-2">
                   ${displayRows.length === 0
                     ? `<div class="text-xs text-slate-500 py-6 text-center">Ожидает участников этапа</div>`
@@ -1891,10 +2264,7 @@
                 </div>
                 <span class="text-[11px] text-purple-300/70">${stage.lobbies.length} лобби</span>
               </div>
-
-              <div class="space-y-5">
-                ${cardsHtml}
-              </div>
+              <div class="space-y-5">${cardsHtml}</div>
             </div>
           `;
         }).join(`
@@ -1914,7 +2284,6 @@
         `);
       }
 
-      // Блок Листа ожидания
       if (window.selectedStageFilter === 'all' || window.selectedStageFilter === 'waiting') {
         const waitingPlayers = players
           .filter(p => p._resolved.lobby === 'Ожидает')
@@ -1968,7 +2337,7 @@
       container.innerHTML = htmlBlocks.join('');
     };
 
-    // 11. ВКЛАДКА ТАБЛИЦЫ ЛИДЕРОВ
+    // 12. ВКЛАДКА ТАБЛИЦЫ ЛИДЕРОВ
     window.toggleStandingsSort = () => {
       standingsSortDesc = !standingsSortDesc;
       renderStandingsTable();
@@ -1994,13 +2363,9 @@
 
       list.sort((a, b) => {
         if (b._resolved.rank !== a._resolved.rank) {
-          return standingsSortDesc
-            ? b._resolved.rank - a._resolved.rank
-            : a._resolved.rank - b._resolved.rank;
+          return standingsSortDesc ? b._resolved.rank - a._resolved.rank : a._resolved.rank - b._resolved.rank;
         }
-        return standingsSortDesc
-          ? (b.points || 0) - (a.points || 0)
-          : (a.points || 0) - (b.points || 0);
+        return standingsSortDesc ? (b.points || 0) - (a.points || 0) : (a.points || 0) - (b.points || 0);
       });
 
       if (list.length === 0) {
@@ -2026,9 +2391,7 @@
                 ${escapeHtml(p._resolved.lobby)}
               </span>
             </td>
-            <td class="py-3.5 px-4 text-xs text-slate-400">
-              ${escapeHtml(p.historyNote || p._resolved.stageTitle)}
-            </td>
+            <td class="py-3.5 px-4 text-xs text-slate-400">${escapeHtml(p.historyNote || p._resolved.stageTitle)}</td>
             <td class="py-3.5 px-4 text-center text-xs text-slate-400">${p.matches || 0}</td>
             <td class="py-3.5 px-4 text-right font-display font-bold text-base text-amber-400">${p.points || 0} pts</td>
           </tr>
@@ -2036,9 +2399,219 @@
       }).join('');
     };
 
-    // 12. РЕГИСТРАЦИЯ ИГРОКА НА ТУРНИР
+    // 13. ЗАЛ ПОЧЁТА (ИГРОКИ, АЧИВКИ СО СЧЁТЧИКАМИ, СЕКРЕТНЫЙ ТЕРМИНАТОР И КЛАНЫ)
+    window.switchHallSubtab = (tab) => {
+      document.getElementById('hall-panel-players').classList.toggle('hidden', tab !== 'players');
+      document.getElementById('hall-panel-clans').classList.toggle('hidden', tab !== 'clans');
+      document.getElementById('hall-tab-players').className = tab === 'players'
+        ? 'px-4 py-2 rounded-xl text-xs font-bold theme-accent-bg text-white cursor-pointer flex items-center gap-1.5'
+        : 'px-4 py-2 rounded-xl text-xs font-bold theme-surface text-slate-300 hover:text-white cursor-pointer flex items-center gap-1.5';
+      document.getElementById('hall-tab-clans').className = tab === 'clans'
+        ? 'px-4 py-2 rounded-xl text-xs font-bold theme-accent-bg text-white cursor-pointer flex items-center gap-1.5'
+        : 'px-4 py-2 rounded-xl text-xs font-bold theme-surface text-slate-300 hover:text-white cursor-pointer flex items-center gap-1.5';
+    };
+
+    function getClanById(clanId) {
+      if (!clanId) return null;
+      return allClans.find(c => c.id === clanId) || null;
+    }
+
+    function buildPlayerAchievementsList(player) {
+      const result = [];
+      const termId = normalizeGameId(streamConfig.terminatorGameId || '').toLowerCase();
+      const playerIdNorm = normalizeGameId(player.gameId || '').toLowerCase();
+
+      // Секретная первая ачивка «Пожилой терминатор» строго по Game ID друга
+      if (termId && playerIdNorm && termId === playerIdNorm) {
+        result.push({
+          key: 'elder_terminator',
+          title: ACHIEVEMENT_CATALOG.elder_terminator.title,
+          desc: ACHIEVEMENT_CATALOG.elder_terminator.desc,
+          count: 1,
+          secret: true
+        });
+      }
+
+      const rawMap = player.achievements || {};
+      for (const [key, val] of Object.entries(rawMap)) {
+        if (key === 'elder_terminator') continue;
+        const count = typeof val === 'object' ? (val.count || 0) : Number(val || 0);
+        if (count <= 0) continue;
+
+        if (ACHIEVEMENT_CATALOG[key]) {
+          result.push({
+            key,
+            title: ACHIEVEMENT_CATALOG[key].title,
+            desc: ACHIEVEMENT_CATALOG[key].desc,
+            count,
+            secret: false
+          });
+        } else if (typeof val === 'object' && val.title) {
+          result.push({
+            key,
+            title: val.title,
+            desc: val.desc || 'Памятная турнирная награда',
+            count,
+            secret: false
+          });
+        }
+      }
+      return result;
+    }
+
+    window.renderHallOfFame = () => {
+      const playersGrid = document.getElementById('hall-players-grid');
+      const clansGrid = document.getElementById('hall-clans-grid');
+      const countLabel = document.getElementById('hall-players-count');
+      if (!playersGrid || !clansGrid) return;
+
+      const query = (document.getElementById('hall-search')?.value || '').toLowerCase().trim();
+
+      let list = [...allHallPlayers].map(hp => {
+        const clan = getClanById(hp.clanId);
+        const achs = buildPlayerAchievementsList(hp);
+        return { ...hp, _clan: clan, _achs: achs };
+      });
+
+      if (query) {
+        list = list.filter(p =>
+          (p.nickname || '').toLowerCase().includes(query) ||
+          (p.gameId || '').toLowerCase().includes(query) ||
+          (p._clan && (`${p._clan.tag} ${p._clan.name}`).toLowerCase().includes(query)) ||
+          p._achs.some(a => a.title.toLowerCase().includes(query))
+        );
+      }
+
+      list.sort((a, b) => {
+        const aTerm = a._achs.some(x => x.secret) ? 1 : 0;
+        const bTerm = b._achs.some(x => x.secret) ? 1 : 0;
+        if (bTerm !== aTerm) return bTerm - aTerm;
+        if ((b.wins || 0) !== (a.wins || 0)) return (b.wins || 0) - (a.wins || 0);
+        if ((b.top3 || 0) !== (a.top3 || 0)) return (b.top3 || 0) - (a.top3 || 0);
+        return (b.totalPoints || 0) - (a.totalPoints || 0);
+      });
+
+      if (countLabel) countLabel.textContent = `Профилей в базе: ${list.length}`;
+
+      if (list.length === 0) {
+        playersGrid.innerHTML = `<div class="col-span-full theme-surface rounded-2xl p-10 text-center text-sm text-slate-400">В Зале почёта пока нет записей. Профили появятся после завершения турниров или добавления организатором.</div>`;
+      } else {
+        playersGrid.innerHTML = list.map(p => {
+          const clanBadge = p._clan
+            ? `<span class="px-2 py-0.5 rounded bg-purple-500/20 border border-purple-400/35 text-purple-200 font-mono text-xs">[${escapeHtml(p._clan.tag)}]</span>`
+            : '';
+
+          const achsHtml = p._achs.length === 0
+            ? `<span class="text-xs text-slate-500">Ачивки пока не получены</span>`
+            : p._achs.map(a => `
+              <div class="ach-pill ${a.secret ? 'ach-secret-terminator' : ''}" title="${escapeHtml(a.desc)}">
+                ${renderAchievementSvg(a.key)}
+                <span class="text-xs font-semibold ${a.secret ? 'text-amber-300' : 'text-slate-100'}">${escapeHtml(a.title)}</span>
+                ${a.count > 1 ? `<span class="px-1.5 py-0.2 rounded-md bg-amber-500/25 border border-amber-400/50 text-[10px] font-bold text-amber-300">×${a.count}</span>` : ''}
+              </div>
+            `).join('');
+
+          return `
+            <div class="theme-surface rounded-2xl p-5 flex flex-col justify-between space-y-4 hover:border-amber-400/35 transition">
+              <div class="space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                      ${clanBadge}
+                      <h3 class="font-display font-bold text-xl text-white tracking-wide">${escapeHtml(p.nickname)}</h3>
+                    </div>
+                    <div class="text-xs text-slate-400 font-mono mt-0.5">Game ID: ${escapeHtml(p.gameId)}</div>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <div class="font-display font-bold text-lg text-amber-400">${p.totalPoints || 0} pts</div>
+                    <div class="text-[10px] text-slate-500 uppercase">Всего очков</div>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 text-center bg-[#080512] rounded-xl p-2.5 border theme-border">
+                  <div>
+                    <div class="font-display font-bold text-base text-white">${p.tournamentsPlayed || 0}</div>
+                    <div class="text-[10px] text-slate-400 uppercase">Турниров</div>
+                  </div>
+                  <div>
+                    <div class="font-display font-bold text-base text-amber-400">${p.wins || 0}</div>
+                    <div class="text-[10px] text-slate-400 uppercase">Побед</div>
+                  </div>
+                  <div>
+                    <div class="font-display font-bold text-base text-purple-300">${p.top3 || 0}</div>
+                    <div class="text-[10px] text-slate-400 uppercase">Топ-3</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-2 pt-2 border-t theme-border">
+                <div class="text-[10px] uppercase tracking-wider text-purple-300/75 font-semibold">Витрина ачивок</div>
+                <div class="flex flex-wrap gap-2">${achsHtml}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Рендер вкладки Кланы
+      if (allClans.length === 0) {
+        clansGrid.innerHTML = `<div class="col-span-full theme-surface rounded-2xl p-10 text-center text-sm text-slate-400">Кланы пока не созданы организатором.</div>`;
+      } else {
+        const enrichedClans = allClans.map(c => {
+          const members = allHallPlayers.filter(hp => hp.clanId === c.id);
+          const membersPts = members.reduce((sum, m) => sum + (Number(m.totalPoints) || 0), 0);
+          const totalScore = (Number(c.bonusPoints) || 0) + membersPts;
+          return { ...c, _members: members, _totalScore: totalScore };
+        }).sort((a, b) => {
+          if ((b.wins || 0) !== (a.wins || 0)) return (b.wins || 0) - (a.wins || 0);
+          return b._totalScore - a._totalScore;
+        });
+
+        clansGrid.innerHTML = enrichedClans.map((c, idx) => `
+          <div class="theme-surface rounded-2xl p-5 flex flex-col justify-between space-y-4 hover:border-amber-400/35 transition">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-purple-500/20 border border-purple-400/40 font-mono text-xs font-bold text-amber-300">[${escapeHtml(c.tag)}]</span>
+                <span class="text-xs font-display font-bold text-slate-400">#${idx + 1} в рейтинге</span>
+              </div>
+              <h3 class="font-display font-bold text-2xl text-white uppercase">${escapeHtml(c.name)}</h3>
+              ${c.desc ? `<p class="text-xs text-slate-400 leading-relaxed">${escapeHtml(c.desc)}</p>` : ''}
+            </div>
+
+            <div class="space-y-3 pt-2 border-t theme-border">
+              <div class="grid grid-cols-3 gap-2 text-center bg-[#080512] rounded-xl p-2.5 border theme-border">
+                <div>
+                  <div class="font-display font-bold text-base text-amber-400">${c.wins || 0}</div>
+                  <div class="text-[10px] text-slate-400 uppercase">Побед</div>
+                </div>
+                <div>
+                  <div class="font-display font-bold text-base text-white">${c._totalScore}</div>
+                  <div class="text-[10px] text-slate-400 uppercase">Очков</div>
+                </div>
+                <div>
+                  <div class="font-display font-bold text-base text-purple-300">${c._members.length}</div>
+                  <div class="text-[10px] text-slate-400 uppercase">Игроков</div>
+                </div>
+              </div>
+
+              ${c._members.length > 0 ? `
+                <div class="space-y-1">
+                  <div class="text-[10px] uppercase tracking-wider text-slate-400">Актуальный состав:</div>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${c._members.map(m => `<span class="px-2 py-0.5 rounded bg-white/5 border theme-border text-[11px] text-slate-200">${escapeHtml(m.nickname)}</span>`).join('')}
+                  </div>
+                </div>
+              ` : `<div class="text-[11px] text-slate-500">Пока нет привязанных участников</div>`}
+            </div>
+          </div>
+        `).join('');
+      }
+    };
+
+    // 14. РЕГИСТРАЦИЯ ИГРОКА НА ТУРНИР (С НОРМАЛИЗАЦИЕЙ ПОЛЕЙ И СОЗДАНИЕМ ПРОФИЛЯ В ЗАЛЕ ПОЧЁТА)
     window.openRegistrationModal = (preselectTournamentId = null) => {
       syncTournamentSelectors();
+      syncClanSelectors();
       resetRegistrationForm();
       if (preselectTournamentId) {
         document.getElementById('reg-tournament-select').value = preselectTournamentId;
@@ -2056,7 +2629,35 @@
       document.getElementById('reg-nickname').value = '';
       document.getElementById('reg-gameid').value = '';
       document.getElementById('reg-contact').value = '';
+      document.getElementById('reg-clan-select').value = '';
     };
+
+    async function upsertHallPlayerProfile({ nickname, gameId, clanId }) {
+      const cleanGameId = normalizeGameId(gameId);
+      const docKey = makePlayerDocKey(cleanGameId);
+      if (!docKey) return;
+      const existing = allHallPlayers.find(hp => hp.id === docKey || normalizeGameId(hp.gameId).toLowerCase() === cleanGameId.toLowerCase());
+      const ref = doc(db, 'artifacts', appId, 'public', 'data', 'hall_players', existing ? existing.id : docKey);
+
+      const payload = {
+        nickname: nickname.trim(),
+        gameId: cleanGameId,
+        updatedAt: Date.now()
+      };
+      if (clanId !== undefined && clanId !== '') {
+        payload.clanId = clanId;
+      } else if (!existing) {
+        payload.clanId = '';
+      }
+      if (!existing) {
+        payload.tournamentsPlayed = 0;
+        payload.wins = 0;
+        payload.top3 = 0;
+        payload.totalPoints = 0;
+        payload.achievements = {};
+      }
+      await setDoc(ref, payload, { merge: true });
+    }
 
     window.handleTournamentRegister = async (e) => {
       e.preventDefault();
@@ -2064,22 +2665,33 @@
 
       const tournamentId = document.getElementById('reg-tournament-select').value;
       const nickname = document.getElementById('reg-nickname').value.trim();
-      const gameId = document.getElementById('reg-gameid').value.trim();
-      const contact = document.getElementById('reg-contact').value.trim();
+      const gameId = normalizeGameId(document.getElementById('reg-gameid').value);
+      const contact = normalizeTelegramHandle(document.getElementById('reg-contact').value);
+      const clanId = document.getElementById('reg-clan-select').value || '';
 
       if (!tournamentId) return showToast("Нет доступного турнира для регистрации", "error");
+      if (!contact || contact.length < 3) {
+        return showToast("Укажите корректный Telegram @username (минимум 2 символа)", "error");
+      }
 
       const tourney = allTournaments.find(t => t.id === tournamentId);
+      if (!tourney || tourney.status !== 'open') {
+        return showToast("Регистрация на этот турнир закрыта!", "error");
+      }
+
       const currentCount = allParticipants.filter(p => p.tournamentId === tournamentId).length;
-      if (tourney && currentCount >= tourney.maxSlots) {
+      if (currentCount >= tourney.maxSlots) {
         return showToast("Все слоты на этот турнир уже заняты!", "error");
       }
 
       const duplicate = allParticipants.some(p =>
-        p.tournamentId === tournamentId && p.gameId.toLowerCase() === gameId.toLowerCase()
+        p.tournamentId === tournamentId && (
+          normalizeGameId(p.gameId).toLowerCase() === gameId.toLowerCase() ||
+          normalizeTelegramHandle(p.contact) === contact
+        )
       );
       if (duplicate) {
-        return showToast("Игрок с таким Game ID уже зарегистрирован в этом турнире!", "error");
+        return showToast("Игрок с таким Game ID или Telegram уже зарегистрирован в этом турнире!", "error");
       }
 
       const btn = document.getElementById('reg-submit-btn');
@@ -2094,6 +2706,8 @@
           nickname,
           gameId,
           contact,
+          tgUsername: contact,
+          clanId,
           confirmed: false,
           lobby: 'Ожидает',
           historyNote: 'Заявка подана',
@@ -2102,9 +2716,11 @@
           createdAt: Date.now()
         });
 
+        await upsertHallPlayerProfile({ nickname, gameId, clanId });
+
         document.getElementById('reg-form').classList.add('hidden');
         document.getElementById('reg-success-box').classList.remove('hidden');
-        document.getElementById('reg-success-text').textContent = `Игрок ${nickname} (ID: ${gameId}) успешно добавлен в общий список ожидания.`;
+        document.getElementById('reg-success-text').textContent = `Игрок ${nickname} (ID: ${gameId}, TG: ${contact}) добавлен в лист ожидания.`;
 
         const cleanBot = (streamConfig.botUsername || '').replace(/^@/, '').trim();
         const tgBox = document.getElementById('reg-tg-action');
@@ -2134,7 +2750,7 @@
       }
     };
 
-    // 13. МОДАЛЬНОЕ ОКНО ПРОФИЛЯ И ПРАВА ОРГАНИЗАТОРА
+    // 15. МОДАЛЬНОЕ ОКНО ПРОФИЛЯ И ПРАВА ОРГАНИЗАТОРА
     window.openAuthModal = () => {
       updateAuthUI();
       document.getElementById('auth-modal').classList.remove('hidden');
@@ -2178,15 +2794,19 @@
       }
     };
 
-    // 14. АДМИН-ПАНЕЛЬ: УПРАВЛЕНИЕ СЕТКОЙ, АРХИВАЦИЯ ЛОББИ И ПРОДВИЖЕНИЕ ТОП-4
+    // 16. АДМИН-ПАНЕЛЬ: ПОДДЕРЖКА ВСЕХ ПОДВКЛАДОК
     window.switchAdminSubtab = (subName) => {
-      ['participants', 'tournaments', 'stream'].forEach(name => {
+      ['participants', 'tournaments', 'hall', 'stream'].forEach(name => {
         document.getElementById(`admin-panel-${name}`).classList.toggle('hidden', name !== subName);
         const btn = document.getElementById(`admin-sub-${name}`);
         btn.className = name === subName
           ? 'px-3.5 py-2 rounded-lg text-xs font-semibold theme-accent-bg text-white cursor-pointer'
           : 'px-3.5 py-2 rounded-lg text-xs font-semibold theme-surface text-slate-300 cursor-pointer';
       });
+      if (subName === 'hall') {
+        renderAdminClansList();
+        renderAdminHallPlayers();
+      }
     };
 
     window.setAdminLobbyFilter = (val) => {
@@ -2229,9 +2849,7 @@
         list = list.filter(p => p._resolved.lobby === 'Ожидает');
       } else if (window.adminFilterLobby !== 'all') {
         const targetStage = stages.find(s => s.id === window.adminFilterLobby);
-        if (targetStage) {
-          list = list.filter(p => targetStage.lobbies.includes(p._resolved.lobby));
-        }
+        if (targetStage) list = list.filter(p => targetStage.lobbies.includes(p._resolved.lobby));
       }
 
       list.sort((a, b) => {
@@ -2299,7 +2917,6 @@
       }).join('');
     };
 
-    // АВТО-РАССАДКА ИЗ ЛИСТА ОЖИДАНИЯ
     window.adminAutoSeedWaiting = async () => {
       if (!isCurrentUserAdmin()) return;
       const tourney = allTournaments.find(t => t.id === window.adminSelectedTournamentId);
@@ -2353,7 +2970,6 @@
       }
     };
 
-    // СОХРАНЕНИЕ СЛЕПКА ИСТОРИИ ЛОББИ ПЕРЕД ПЕРЕВОДОМ ТОП-4
     async function saveLobbyHistorySnapshot(tId, lobbyName, sortedPlayers) {
       if (!sortedPlayers || sortedPlayers.length === 0) return;
       const archiveId = getArchiveDocId(tId, lobbyName);
@@ -2372,7 +2988,6 @@
       });
     }
 
-    // ПРОДВИЖЕНИЕ ТОП-4 ИЗ ОДНОГО КОНКРЕТНОГО ЛОББИ (ПРЯМО ИЗ СЕТКИ)
     window.adminAdvanceSingleLobby = async (lobbyName) => {
       if (!isCurrentUserAdmin()) return;
       const tId = window.adminSelectedTournamentId;
@@ -2426,14 +3041,13 @@
           });
         }
 
-        showToast(`Топ-4 из «${lobbyName}» перешли в «${targetLobby}» (очки сброшены в 0, история сохранена)!`);
+        showToast(`Топ-4 из «${lobbyName}» перешли в «${targetLobby}»!`);
       } catch (err) {
         console.error(err);
         showToast("Ошибка при переводе Топ-4", "error");
       }
     };
 
-    // МАССОВОЕ ПРОДВИЖЕНИЕ ТОП-4 ВСЕГО ТЕКУЩЕГО ЭТАПА
     window.adminAdvanceTop4 = async () => {
       if (!isCurrentUserAdmin()) return;
       const tId = window.adminSelectedTournamentId;
@@ -2453,10 +3067,7 @@
       let sourceStageIndex = -1;
       for (let i = stages.length - 2; i >= 0; i--) {
         const hasPlayers = tPlayers.some(p => stages[i].lobbies.includes(p._resolved.lobby));
-        if (hasPlayers) {
-          sourceStageIndex = i;
-          break;
-        }
+        if (hasPlayers) { sourceStageIndex = i; break; }
       }
 
       if (sourceStageIndex === -1) {
@@ -2467,9 +3078,7 @@
       const sourceStage = stages[sourceStageIndex];
       for (const lb of sourceStage.lobbies) {
         const hasInLobby = tPlayers.some(p => p._resolved.lobby === lb);
-        if (hasInLobby) {
-          await window.adminAdvanceSingleLobby(lb);
-        }
+        if (hasInLobby) await window.adminAdvanceSingleLobby(lb);
       }
     };
 
@@ -2479,52 +3088,41 @@
         const ref = doc(db, 'artifacts', appId, 'public', 'data', 'participants', participantId);
         await updateDoc(ref, { confirmed: newState });
         showToast(newState ? "Участие игрока подтверждено" : "Статус подтверждения снят", "info");
-      } catch (err) {
-        console.error(err);
-      }
+      } catch (err) { console.error(err); }
     };
 
-   window.adminUpdateLobby = async (participantId, newLobby) => {
-  if (!isCurrentUserAdmin()) return;
-  try {
-    const ref = doc(db, 'artifacts', appId, 'public', 'data', 'participants', participantId);
-    await updateDoc(ref, { lobby: newLobby });
-    showToast(`Игрок переведен в: ${newLobby}`, "info");
+    window.adminUpdateLobby = async (participantId, newLobby) => {
+      if (!isCurrentUserAdmin()) return;
+      try {
+        const ref = doc(db, 'artifacts', appId, 'public', 'data', 'participants', participantId);
+        await updateDoc(ref, { lobby: newLobby });
+        showToast(`Игрок переведен в: ${newLobby}`, "info");
 
-    const player = allParticipants.find((p) => p.id === participantId);
-    if (player && player.tgChatId && newLobby && newLobby !== "Ожидает" && !newLobby.startsWith("Выбыл")) {
-      const tourney = (typeof allTournaments !== "undefined" ? allTournaments : []).find(
-        (t) => t.id === player.tournamentId
-      );
-      fetch("/.netlify/functions/telegram-bot", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          action: "notify_lobby",
-          chatId: player.tgChatId,
-          nickname: player.nickname,
-          lobby: newLobby,
-          tournamentTitle: tourney ? tourney.title : "Турнир Voicebringer",
-        }),
-      }).catch((e) => console.error("TG notify error:", e));
-    }
-  } catch (err) {
-    console.error(err);
-  }
-};
+        const player = allParticipants.find((p) => p.id === participantId);
+        if (player && player.tgChatId && newLobby && newLobby !== "Ожидает" && !newLobby.startsWith("Выбыл")) {
+          const tourney = allTournaments.find((t) => t.id === player.tournamentId);
+          fetch("/.netlify/functions/telegram-bot", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "notify_lobby",
+              chatId: player.tgChatId,
+              nickname: player.nickname,
+              lobby: newLobby,
+              tournamentTitle: tourney ? tourney.title : "Турнир Voicebringer",
+            }),
+          }).catch((e) => console.error("TG notify error:", e));
+        }
+      } catch (err) { console.error(err); }
+    };
 
     window.adminAddMatchPoints = async (participantId, currentPts, currentMatches, addPts) => {
       if (!isCurrentUserAdmin()) return;
       try {
         const ref = doc(db, 'artifacts', appId, 'public', 'data', 'participants', participantId);
-        await updateDoc(ref, {
-          points: currentPts + addPts,
-          matches: currentMatches + 1
-        });
+        await updateDoc(ref, { points: currentPts + addPts, matches: currentMatches + 1 });
         showToast(`Начислено +${addPts} pts`);
-      } catch (err) {
-        console.error(err);
-      }
+      } catch (err) { console.error(err); }
     };
 
     window.adminResetPoints = async (participantId) => {
@@ -2533,9 +3131,7 @@
         const ref = doc(db, 'artifacts', appId, 'public', 'data', 'participants', participantId);
         await updateDoc(ref, { points: 0, matches: 0 });
         showToast("Очки игрока обнулены", "info");
-      } catch (err) {
-        console.error(err);
-      }
+      } catch (err) { console.error(err); }
     };
 
     window.adminDeleteParticipant = async (participantId) => {
@@ -2544,9 +3140,7 @@
         const ref = doc(db, 'artifacts', appId, 'public', 'data', 'participants', participantId);
         await deleteDoc(ref);
         showToast("Участник удален из турнира", "info");
-      } catch (err) {
-        console.error(err);
-      }
+      } catch (err) { console.error(err); }
     };
 
     window.adminClearAllParticipants = async () => {
@@ -2555,8 +3149,7 @@
       const list = allParticipants.filter(p => p.tournamentId === tId);
       try {
         for (const p of list) {
-          const ref = doc(db, 'artifacts', appId, 'public', 'data', 'participants', p.id);
-          await deleteDoc(ref);
+          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'participants', p.id));
         }
         for (const archKey of Object.keys(lobbyArchives)) {
           if (archKey.startsWith(`${tId}__`)) {
@@ -2567,6 +3160,95 @@
       } catch (err) {
         console.error(err);
         showToast("Ошибка при очистке списка", "error");
+      }
+    };
+
+    // ЗАВЕРШЕНИЕ ТУРНИРА С АВТО-НАЧИСЛЕНИЕМ В ЗАЛ ПОЧЁТА И ИВЕНТОВОЙ АЧИВКОЙ
+    window.adminFinalizeTournamentToHall = async (tId) => {
+      if (!isCurrentUserAdmin()) return;
+      const tourney = allTournaments.find(t => t.id === tId);
+      if (!tourney) return;
+
+      const stages = buildTournamentStructure(tourney.maxSlots);
+      const tPlayers = allParticipants
+        .filter(p => p.tournamentId === tId)
+        .map(p => ({ ...p, _resolved: resolvePlayerLobbyAndRank(p, stages) }))
+        .sort((a, b) => {
+          if (b._resolved.rank !== a._resolved.rank) return b._resolved.rank - a._resolved.rank;
+          return (b.points || 0) - (a.points || 0);
+        });
+
+      const podium = tPlayers.slice(0, 3).map(p => ({
+        nickname: p.nickname,
+        gameId: p.gameId,
+        points: p.points || 0
+      }));
+
+      const eventAchKey = `event_${tId.slice(0, 12)}`;
+
+      try {
+        for (let idx = 0; idx < tPlayers.length; idx++) {
+          const p = tPlayers[idx];
+          const cleanGameId = normalizeGameId(p.gameId);
+          const docKey = makePlayerDocKey(cleanGameId);
+          if (!docKey) continue;
+
+          const existing = allHallPlayers.find(hp => hp.id === docKey || normalizeGameId(hp.gameId).toLowerCase() === cleanGameId.toLowerCase());
+          const targetId = existing ? existing.id : docKey;
+          const prevAchs = existing?.achievements ? { ...existing.achievements } : {};
+
+          // Ивентовая ачивка за участие в конкретном турнире
+          prevAchs[eventAchKey] = {
+            title: tourney.title,
+            desc: `Участник турнира «${tourney.title}» (${tourney.date})`,
+            count: 1
+          };
+
+          if (idx === 0) {
+            prevAchs.champion = (Number(prevAchs.champion) || 0) + 1;
+          }
+          if (idx < 3) {
+            prevAchs.podium_top3 = (Number(prevAchs.podium_top3) || 0) + 1;
+          }
+
+          const hpRef = doc(db, 'artifacts', appId, 'public', 'data', 'hall_players', targetId);
+          await setDoc(hpRef, {
+            nickname: p.nickname,
+            gameId: cleanGameId,
+            clanId: existing?.clanId || p.clanId || '',
+            tournamentsPlayed: (Number(existing?.tournamentsPlayed) || 0) + 1,
+            wins: (Number(existing?.wins) || 0) + (idx === 0 ? 1 : 0),
+            top3: (Number(existing?.top3) || 0) + (idx < 3 ? 1 : 0),
+            totalPoints: (Number(existing?.totalPoints) || 0) + (Number(p.points) || 0),
+            achievements: prevAchs,
+            updatedAt: Date.now()
+          }, { merge: true });
+        }
+
+        // Прибавляем победу клану чемпиона, если у 1-го места есть клан
+        if (tPlayers[0]) {
+          const winnerHall = allHallPlayers.find(hp => normalizeGameId(hp.gameId).toLowerCase() === normalizeGameId(tPlayers[0].gameId).toLowerCase());
+          const winnerClanId = winnerHall?.clanId || tPlayers[0].clanId;
+          if (winnerClanId) {
+            const clanObj = getClanById(winnerClanId);
+            if (clanObj) {
+              await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'clans', clanObj.id), {
+                wins: (Number(clanObj.wins) || 0) + 1
+              });
+            }
+          }
+        }
+
+        await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'tournaments', tId), {
+          status: 'finished',
+          podium,
+          finishedAt: Date.now()
+        });
+
+        showToast(`Турнир «${tourney.title}» завершён! Итоги и ачивки внесены в Зал почёта.`);
+      } catch (err) {
+        console.error(err);
+        showToast("Ошибка при фиксации итогов турнира", "error");
       }
     };
 
@@ -2620,12 +3302,17 @@
               <div class="font-semibold text-sm text-white">${escapeHtml(t.title)}</div>
               <div class="text-xs text-slate-400">${escapeHtml(t.date)} • ${t.maxSlots || 32} мест (${stages.length} этап.) • Приз: ${escapeHtml(t.prize)}</div>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <select onchange="adminUpdateTournamentStatus('${t.id}', this.value)" class="px-2.5 py-1.5 rounded-lg bg-[#110C21] border theme-border text-xs text-white">
                 <option value="open" ${t.status === 'open' ? 'selected' : ''}>Открыта рег.</option>
                 <option value="live" ${t.status === 'live' ? 'selected' : ''}>LIVE</option>
                 <option value="finished" ${t.status === 'finished' ? 'selected' : ''}>Завершен</option>
               </select>
+              ${t.status !== 'finished' ? `
+                <button type="button" onclick="adminFinalizeTournamentToHall('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-300 text-xs font-semibold cursor-pointer" title="Завершить турнир, выдать ивентовую ачивку и записать места в Зал почёта">
+                  <i class="fa-solid fa-medal mr-1"></i>Завершить в Зал
+                </button>
+              ` : ''}
               <button onclick="adminDeleteTournament('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 text-xs cursor-pointer" title="Удалить турнир">
                 <i class="fa-solid fa-trash"></i>
               </button>
@@ -2641,21 +3328,275 @@
         const ref = doc(db, 'artifacts', appId, 'public', 'data', 'tournaments', tId);
         await updateDoc(ref, { status: newStatus });
         showToast("Статус турнира обновлен", "info");
-      } catch (err) {
-        console.error(err);
-      }
+      } catch (err) { console.error(err); }
     };
 
     window.adminDeleteTournament = async (tId) => {
       if (!isCurrentUserAdmin()) return;
       try {
-        const ref = doc(db, 'artifacts', appId, 'public', 'data', 'tournaments', tId);
-        await deleteDoc(ref);
+        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'tournaments', tId));
         showToast("Турнир удален", "info");
+      } catch (err) { console.error(err); }
+    };
+
+    // УПРАВЛЕНИЕ ЗАЛОМ ПОЧЁТА, АЧИВКАМИ И КЛАНАМИ В АДМИНКЕ
+    window.handleSaveTerminatorId = async (e) => {
+      e.preventDefault();
+      if (!isCurrentUserAdmin()) return;
+      const terminatorGameId = normalizeGameId(document.getElementById('admin-terminator-gameid').value);
+      try {
+        const settingsDoc = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'config');
+        await setDoc(settingsDoc, { terminatorGameId }, { merge: true });
+        showToast(terminatorGameId ? `ID для «Пожилого терминатора» установлен: ${terminatorGameId}` : "ID секретной ачивки очищен");
       } catch (err) {
         console.error(err);
+        showToast("Ошибка при сохранении ID", "error");
       }
     };
+
+    window.resetClanForm = () => {
+      document.getElementById('edit-clan-id').value = '';
+      document.getElementById('clan-name').value = '';
+      document.getElementById('clan-tag').value = '';
+      document.getElementById('clan-bonus-points').value = '0';
+      document.getElementById('clan-wins').value = '0';
+      document.getElementById('clan-desc').value = '';
+      document.getElementById('clan-form-title').textContent = 'Создать / Редактировать клан';
+    };
+
+    window.editClanInForm = (clanId) => {
+      const c = getClanById(clanId);
+      if (!c) return;
+      document.getElementById('edit-clan-id').value = c.id;
+      document.getElementById('clan-name').value = c.name || '';
+      document.getElementById('clan-tag').value = c.tag || '';
+      document.getElementById('clan-bonus-points').value = c.bonusPoints || 0;
+      document.getElementById('clan-wins').value = c.wins || 0;
+      document.getElementById('clan-desc').value = c.desc || '';
+      document.getElementById('clan-form-title').textContent = `Редактирование: [${c.tag}] ${c.name}`;
+    };
+
+    window.handleSaveClan = async (e) => {
+      e.preventDefault();
+      if (!isCurrentUserAdmin()) return;
+      const editId = document.getElementById('edit-clan-id').value.trim();
+      const name = document.getElementById('clan-name').value.trim();
+      const tag = document.getElementById('clan-tag').value.trim().toUpperCase();
+      const bonusPoints = parseInt(document.getElementById('clan-bonus-points').value, 10) || 0;
+      const wins = parseInt(document.getElementById('clan-wins').value, 10) || 0;
+      const desc = document.getElementById('clan-desc').value.trim();
+
+      try {
+        const clansCol = collection(db, 'artifacts', appId, 'public', 'data', 'clans');
+        if (editId) {
+          await setDoc(doc(clansCol, editId), { name, tag, bonusPoints, wins, desc, updatedAt: Date.now() }, { merge: true });
+          showToast(`Клан [${tag}] ${name} обновлён!`);
+        } else {
+          await addDoc(clansCol, { name, tag, bonusPoints, wins, desc, createdAt: Date.now() });
+          showToast(`Клан [${tag}] ${name} создан!`);
+        }
+        resetClanForm();
+      } catch (err) {
+        console.error(err);
+        showToast("Ошибка при сохранении клана", "error");
+      }
+    };
+
+    window.adminDeleteClan = async (clanId) => {
+      if (!isCurrentUserAdmin()) return;
+      try {
+        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'clans', clanId));
+        showToast("Клан удалён", "info");
+      } catch (err) { console.error(err); }
+    };
+
+    function renderAdminClansList() {
+      const box = document.getElementById('admin-clans-list');
+      if (!box) return;
+      if (allClans.length === 0) {
+        box.innerHTML = `<div class="text-xs text-slate-500">Кланы пока не добавлены.</div>`;
+        return;
+      }
+      box.innerHTML = allClans.map(c => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#080512] border theme-border text-xs">
+          <div>
+            <span class="font-mono text-amber-300 font-bold">[${escapeHtml(c.tag)}]</span>
+            <span class="text-white font-semibold ml-1">${escapeHtml(c.name)}</span>
+            <div class="text-[11px] text-slate-400">Побед: ${c.wins || 0} • Бонус очков: ${c.bonusPoints || 0}</div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="editClanInForm('${c.id}')" class="px-2 py-1 rounded bg-white/5 hover:bg-white/15 text-slate-200 cursor-pointer" title="Редактировать"><i class="fa-solid fa-pen"></i></button>
+            <button type="button" onclick="adminDeleteClan('${c.id}')" class="px-2 py-1 rounded bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 cursor-pointer" title="Удалить"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.syncParticipantsToHall = async () => {
+      if (!isCurrentUserAdmin()) return;
+      let synced = 0;
+      try {
+        for (const p of allParticipants) {
+          await upsertHallPlayerProfile({ nickname: p.nickname, gameId: p.gameId, clanId: p.clanId });
+          synced++;
+        }
+        showToast(`Синхронизировано записей: ${synced}`);
+      } catch (err) {
+        console.error(err);
+        showToast("Ошибка синхронизации профилей", "error");
+      }
+    };
+
+    window.handleAddHallPlayer = async (e) => {
+      e.preventDefault();
+      if (!isCurrentUserAdmin()) return;
+      const nickname = document.getElementById('hall-add-nick').value.trim();
+      const gameId = normalizeGameId(document.getElementById('hall-add-gameid').value);
+      const clanId = document.getElementById('hall-add-clan').value || '';
+      if (!nickname || !gameId) return;
+
+      try {
+        await upsertHallPlayerProfile({ nickname, gameId, clanId });
+        e.target.reset();
+        showToast(`Профиль ${nickname} добавлен в Зал почёта!`);
+      } catch (err) {
+        console.error(err);
+        showToast("Ошибка при добавлении профиля", "error");
+      }
+    };
+
+    window.adminChangeHallPlayerClan = async (playerDocId, newClanId) => {
+      if (!isCurrentUserAdmin()) return;
+      try {
+        await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'hall_players', playerDocId), {
+          clanId: newClanId || ''
+        });
+        showToast("Клан игрока обновлён", "info");
+      } catch (err) { console.error(err); }
+    };
+
+    window.adminAdjustAchievement = async (playerDocId, achKey, delta) => {
+      if (!isCurrentUserAdmin()) return;
+      const hp = allHallPlayers.find(x => x.id === playerDocId);
+      if (!hp) return;
+
+      const nextAchs = { ...(hp.achievements || {}) };
+      const currentVal = nextAchs[achKey];
+      const curCount = typeof currentVal === 'object' ? (currentVal.count || 0) : Number(currentVal || 0);
+      const nextCount = Math.max(0, curCount + delta);
+
+      if (nextCount === 0) {
+        delete nextAchs[achKey];
+      } else if (typeof currentVal === 'object') {
+        nextAchs[achKey] = { ...currentVal, count: nextCount };
+      } else {
+        nextAchs[achKey] = nextCount;
+      }
+
+      try {
+        await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'hall_players', playerDocId), {
+          achievements: nextAchs
+        });
+        showToast(delta > 0 ? "Ачивка / счётчик добавлен!" : "Счётчик уменьшен", "info");
+      } catch (err) { console.error(err); }
+    };
+
+    window.adminGrantCustomAchievement = async (playerDocId) => {
+      if (!isCurrentUserAdmin()) return;
+      const sel = document.getElementById(`ach-select-${playerDocId}`);
+      if (!sel || !sel.value) return;
+      await window.adminAdjustAchievement(playerDocId, sel.value, 1);
+    };
+
+    window.adminDeleteHallPlayer = async (playerDocId) => {
+      if (!isCurrentUserAdmin()) return;
+      try {
+        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'hall_players', playerDocId));
+        showToast("Профиль удалён из Зала почёта", "info");
+      } catch (err) { console.error(err); }
+    };
+
+    function renderAdminHallPlayers() {
+      const box = document.getElementById('admin-hall-players-list');
+      if (!box) return;
+
+      const query = (document.getElementById('admin-hall-search')?.value || '').toLowerCase().trim();
+      let list = [...allHallPlayers];
+      if (query) {
+        list = list.filter(p =>
+          (p.nickname || '').toLowerCase().includes(query) ||
+          (p.gameId || '').toLowerCase().includes(query)
+        );
+      }
+
+      if (list.length === 0) {
+        box.innerHTML = `<div class="text-xs text-slate-400 py-6 text-center">Профили не найдены. Нажмите «Подтянуть из заявок» или добавьте вручную.</div>`;
+        return;
+      }
+
+      const catalogOptions = Object.values(ACHIEVEMENT_CATALOG)
+        .filter(a => !a.secret)
+        .map(a => `<option value="${a.id}">${escapeHtml(a.title)}</option>`)
+        .join('');
+
+      const clanOptionsBase = `<option value="">Без клана</option>` + allClans
+        .map(c => `<option value="${c.id}">[${escapeHtml(c.tag)}] ${escapeHtml(c.name)}</option>`)
+        .join('');
+
+      box.innerHTML = list.map(p => {
+        const achs = buildPlayerAchievementsList(p);
+        const clanSelectHtml = `<option value="">Без клана</option>` + allClans
+          .map(c => `<option value="${c.id}" ${p.clanId === c.id ? 'selected' : ''}>[${escapeHtml(c.tag)}] ${escapeHtml(c.name)}</option>`)
+          .join('');
+
+        return `
+          <div class="p-3.5 rounded-xl bg-[#080512] border theme-border space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="font-semibold text-sm text-white">${escapeHtml(p.nickname)}</span>
+                <span class="text-[11px] font-mono text-slate-400 ml-2">ID: ${escapeHtml(p.gameId)}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <select onchange="adminChangeHallPlayerClan('${p.id}', this.value)" class="px-2 py-1 rounded bg-[#110C21] border theme-border text-[11px] text-white" title="Клан игрока">
+                  ${clanSelectHtml}
+                </select>
+                <button type="button" onclick="adminDeleteHallPlayer('${p.id}')" class="px-2 py-1 rounded bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 text-xs cursor-pointer" title="Удалить профиль">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Активные ачивки игрока с кнопками +/- -->
+            <div class="flex flex-wrap gap-1.5">
+              ${achs.length === 0
+                ? `<span class="text-[11px] text-slate-500">Нет ачивок</span>`
+                : achs.map(a => `
+                  <div class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-[#110C21] border ${a.secret ? 'border-amber-500/50 text-amber-300' : 'theme-border text-slate-200'} text-[11px]">
+                    ${renderAchievementSvg(a.key)}
+                    <span>${escapeHtml(a.title)}</span>
+                    ${a.count > 1 ? `<strong class="text-amber-400">×${a.count}</strong>` : ''}
+                    ${!a.secret ? `
+                      <button type="button" onclick="adminAdjustAchievement('${p.id}', '${a.key}', 1)" class="px-1 rounded bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30 cursor-pointer font-bold" title="+1">+</button>
+                      <button type="button" onclick="adminAdjustAchievement('${p.id}', '${a.key}', -1)" class="px-1 rounded bg-rose-500/20 text-rose-400 hover:bg-rose-500/30 cursor-pointer font-bold" title="-1">−</button>
+                    ` : ''}
+                  </div>
+                `).join('')
+              }
+            </div>
+
+            <!-- Выдача новой ачивки -->
+            <div class="flex items-center gap-2 pt-1 border-t border-purple-400/10">
+              <select id="ach-select-${p.id}" class="flex-1 px-2.5 py-1 rounded-lg bg-[#110C21] border theme-border text-[11px] text-white">
+                ${catalogOptions}
+              </select>
+              <button type="button" onclick="adminGrantCustomAchievement('${p.id}')" class="px-3 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-300 text-[11px] font-semibold cursor-pointer">
+                + Выдать ачивку
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
 
     window.handleSaveStreamConfig = async (e) => {
       e.preventDefault();
@@ -2691,7 +3632,7 @@
       }
     };
 
-    // 15. ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ И ЖИВОЙ ТАЙМЕР
+    // 17. ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ И ЖИВОЙ ТАЙМЕР
     function escapeHtml(str) {
       return String(str || '')
         .replace(/&/g, '&amp;')

@@ -7,7 +7,7 @@
   <!-- Фирменная иконка (Favicon) в стиле Exorcist -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23A855F7'/%3E%3Cstop offset='100%25' stop-color='%23F59E0B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23120D24' stroke='url(%23g)' stroke-width='4'/%3E%3Cpath d='M22 46h20v4H22zm2-6h16l-2-12 5-5-4-7-5 2-4-4-4 4-5-2-4 7 5 5-2 12z' fill='%23FBBF24'/%3E%3C/svg%3E" />
   <!-- Tailwind CSS -->
-  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=UAxs7CpmTld_kMABiU9Q9rFbPUMHaV6VPWymw7TqHdH4MCXqVx_QjyAvfY7k9UD7byJ0nMcu-RgsuXhV6Nmj8RTDInnOFUFQCi7iBX4SEVLoyLf3FPpk0hrV8sL0Ap2TG7LhpEClNTRA5i24h-Z4vbRtIPIkmUyvP-OiNL-kYU31KDDFO6BWGG3iWrt0-wR6_300KLFLTneihE1FxtTKn9DFTUiWXfVWagY45vRx7TkD8QdGtsQHjfJpp-vsQHLLZMqs999-Zuo6mQ_CvVKvf-VoeW0Hord-LElapAPoRAIGPL-3Pd8tbR4VrLvltzY5" charset="UTF-8"></script><script src="https://cdn.tailwindcss.com"></script>
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=jHiHc0RIPAvHgFl48JtjLFsvEdepj9MvI2NEF6dhTmFt0Ch5H8RMrpPbp3d-xYGNwY_s3TDQtwsVNsIKeY-yR6hOOZplLb37qJBZ47aqReFb3_V-tBGnmAm_x6LstCcXC_HcU7qLjeebNPTjculvY4fWz8_-Js2kZXPTvNWYDj8yCrmoMxiU-pzSxZXqOpJlKbQTmOG2wpdR68G9C-WQjhg7PFoN6AtKSZnzpMqe8ND5luteM87kmfuM29yGU9NywwzVG63czXvhHW4W8GBhcvMzeQ0xWWgXDlCum5UjLLquu_kqDCtxtQ7vTNunjZrtPumW0j6LXMW1IMan9mvl6g" charset="UTF-8"></script><script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter & Rajdhani -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -216,6 +216,34 @@
       background: linear-gradient(135deg, rgba(120, 53, 15, 0.38), rgba(88, 28, 135, 0.38), rgba(15, 10, 30, 0.96)) !important;
       box-shadow: 0 0 18px rgba(245, 158, 11, 0.22);
     }
+  
+    /* OBS Overlay Mode (?obs=1) & Shared Profile Highlight */
+    body.obs-mode {
+      background: transparent !important;
+      background-image: none !important;
+    }
+    body.obs-mode header,
+    body.obs-mode footer,
+    body.obs-mode #toast,
+    body.obs-mode .fixed.inset-0.pointer-events-none {
+      display: none !important;
+    }
+    body.obs-mode main {
+      max-width: 960px !important;
+      padding: 16px !important;
+    }
+    .obs-overlay-panel {
+      background: rgba(13, 9, 26, 0.92);
+      border: 1.5px solid rgba(251, 191, 36, 0.55);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+    }
+    .shared-player-highlight {
+      border-color: #FBBF24 !important;
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.45), 0 0 28px rgba(147, 51, 234, 0.35) !important;
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-[#9333EA] selection:text-white relative">
@@ -302,6 +330,22 @@
 
   <!-- ОСНОВНОЙ КОНТЕНТ -->
   <main class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== 0. РЕЖИМ ОВЕРЛЕЯ ДЛЯ OBS (?obs=1) ==================== -->
+    <section id="view-obs" class="tab-panel space-y-4">
+      <div class="obs-overlay-panel space-y-3">
+        <div class="flex items-center justify-between gap-3 border-b theme-border pb-3">
+          <div>
+            <div class="font-display font-bold text-xl text-white uppercase" id="obs-title">VOICEBRINGER // MCGG</div>
+            <div class="text-xs text-amber-300/85" id="obs-meta">Загрузка оверлея...</div>
+          </div>
+          <span id="obs-badge" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-purple-500/20 text-purple-200 border border-purple-400/40">OBS LIVE</span>
+        </div>
+        <div id="obs-players-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2"></div>
+      </div>
+    </section>
+
+
 
     <!-- ==================== 1. ВКЛАДКА: ОБЗОР ==================== -->
     <section id="view-overview" class="tab-panel active space-y-6">
@@ -661,6 +705,13 @@
         </div>
 
         <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="adminExportJsonBackup()" class="px-3 py-2 rounded-lg text-xs font-semibold theme-surface text-emerald-300 border border-emerald-500/35 hover:bg-emerald-500/10 cursor-pointer" title="Скачать резервную копию базы в JSON">
+            <i class="fa-solid fa-download mr-1"></i>Бэкап JSON
+          </button>
+          <button type="button" onclick="document.getElementById('admin-import-json-input').click()" class="px-3 py-2 rounded-lg text-xs font-semibold theme-surface text-sky-300 border border-sky-500/35 hover:bg-sky-500/10 cursor-pointer" title="Восстановить данные из JSON-файла">
+            <i class="fa-solid fa-upload mr-1"></i>Импорт JSON
+          </button>
+          <input type="file" id="admin-import-json-input" accept="application/json" class="hidden" onchange="adminImportJsonBackup(event)" />
           <button onclick="switchAdminSubtab('participants')" id="admin-sub-participants" class="px-3.5 py-2 rounded-lg text-xs font-semibold theme-accent-bg text-white cursor-pointer">
             Участники и сетка
           </button>
@@ -691,6 +742,15 @@
           <div class="flex flex-wrap items-center gap-2">
             <button type="button" onclick="selectTournamentAndGoBracket(adminSelectedTournamentId)" class="px-3.5 py-2 rounded-lg bg-purple-500/20 hover:bg-purple-500/30 border border-purple-400/50 text-white text-xs font-semibold cursor-pointer flex items-center gap-1.5">
               <i class="fa-solid fa-diagram-project text-amber-400"></i> Открыть сетку
+            </button>
+            <button type="button" onclick="adminSpawnTestBots(1)" class="px-3 py-2 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/40 text-sky-300 text-xs font-semibold cursor-pointer flex items-center gap-1.5" title="Создать 1 тестового бота-участника с уникальным ID">
+              <i class="fa-solid fa-robot"></i> +1 бот
+            </button>
+            <button type="button" onclick="adminSpawnTestBots(16)" class="px-3 py-2 rounded-lg bg-purple-500/20 hover:bg-purple-500/30 border border-purple-400/45 text-purple-200 text-xs font-semibold cursor-pointer flex items-center gap-1.5" title="Быстро создать 16 ботов-заглушек для теста сетки и лобби">
+              <i class="fa-solid fa-users-gear"></i> +16 ботов
+            </button>
+            <button type="button" onclick="adminRemoveTestBots()" class="px-3 py-2 rounded-lg bg-slate-500/15 hover:bg-slate-500/25 border border-slate-400/35 text-slate-300 text-xs font-semibold cursor-pointer flex items-center gap-1.5" title="Удалить всех тестовых ботов из выбранного турнира">
+              <i class="fa-solid fa-user-xmark"></i> Убрать ботов
             </button>
             <button type="button" onclick="adminAutoSeedWaiting()" class="px-3.5 py-2 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-300 text-xs font-semibold cursor-pointer flex items-center gap-1.5">
               <i class="fa-solid fa-shuffle"></i> Авто-рассадка
@@ -847,7 +907,38 @@
               </button>
             </form>
 
-            <!-- Список существующих кланов -->
+
+            <!-- Конструктор кастомных ачивок -->
+            <form onsubmit="handleCreateCustomAchievement(event)" class="theme-surface rounded-2xl p-5 space-y-3 border-purple-400/35">
+              <div class="flex items-center gap-2 text-purple-200 font-semibold text-sm">
+                <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i>
+                <span>Конструктор кастомных ачивок</span>
+              </div>
+              <p class="text-xs text-slate-400">Создайте уникальную награду для игроков, комментаторов или стаффа — она сразу появится в списке выдачи ачивок.</p>
+              <input type="text" id="custom-ach-title" required placeholder="Название ачивки (например: Голос Арены)" class="w-full px-3 py-2 rounded-lg bg-[#080512] border theme-border text-xs text-white" />
+              <input type="text" id="custom-ach-desc" required placeholder="Описание награды" class="w-full px-3 py-2 rounded-lg bg-[#080512] border theme-border text-xs text-white" />
+              <div class="grid grid-cols-2 gap-2">
+                <select id="custom-ach-color" class="px-3 py-2 rounded-lg bg-[#080512] border theme-border text-xs text-white">
+                  <option value="#F59E0B">Золотой / Янтарный</option>
+                  <option value="#A855F7">Фиолетовый</option>
+                  <option value="#38BDF8">Голубой</option>
+                  <option value="#EF4444">Красный</option>
+                  <option value="#34D399">Изумрудный</option>
+                </select>
+                <select id="custom-ach-icon" class="px-3 py-2 rounded-lg bg-[#080512] border theme-border text-xs text-white">
+                  <option value="trophy">Кубок</option>
+                  <option value="flame">Пламя</option>
+                  <option value="shield">Щит</option>
+                  <option value="star">Звезда</option>
+                </select>
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl font-bold text-xs theme-accent-bg text-white cursor-pointer">
+                + Создать ачивку
+              </button>
+              <div id="admin-custom-achs-list" class="space-y-1.5 pt-1"></div>
+            </form>
+
+                        <!-- Список существующих кланов -->
             <div class="theme-surface rounded-2xl p-5 space-y-3">
               <h4 class="font-semibold text-sm text-white">Созданные кланы</h4>
               <div id="admin-clans-list" class="space-y-2"></div>
@@ -1121,6 +1212,20 @@
           <button type="submit" data-mode="register" onclick="window._authMode='register'" class="flex-1 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-slate-200 text-xs font-semibold cursor-pointer">Создать аккаунт</button>
         </div>
       </form>
+    </div>
+  </div>
+
+    <!-- ==================== МОДАЛЬНОЕ ОКНО: ПРЕДПРОСМОТР АЧИВКИ ==================== -->
+  <div id="ach-preview-modal" onclick="if(event.target===this) closeAchPreviewModal()" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="theme-surface rounded-2xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl border-amber-400/40 relative">
+      <button onclick="closeAchPreviewModal()" class="absolute top-3 right-3 text-slate-400 hover:text-white p-1.5 cursor-pointer">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+      <div id="ach-preview-icon" class="w-20 h-20 mx-auto rounded-2xl bg-[#080512] border border-amber-400/40 flex items-center justify-center p-3"></div>
+      <div class="space-y-1">
+        <h3 id="ach-preview-title" class="font-display font-bold text-xl text-white uppercase"></h3>
+        <p id="ach-preview-desc" class="text-xs text-slate-300 leading-relaxed"></p>
+      </div>
     </div>
   </div>
 
@@ -1654,6 +1759,13 @@
       const archivesCol = collection(db, 'artifacts', appId, 'public', 'data', 'lobby_archives');
       const hallPlayersCol = collection(db, 'artifacts', appId, 'public', 'data', 'hall_players');
       const clansCol = collection(db, 'artifacts', appId, 'public', 'data', 'clans');
+      const customAchDoc = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'custom_achievements');
+      onSnapshot(customAchDoc, (snap) => {
+        customAchievementsMap = snap.exists() ? (snap.data().items || {}) : {};
+        renderCustomAchievementsAdmin();
+        renderHallOfFame();
+        renderAdminHallPlayers();
+      }, (err) => console.error("Custom achievements listener error:", err));
       const settingsDoc = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'config');
 
       onSnapshot(settingsDoc, (snap) => {
@@ -1764,6 +1876,7 @@
 
     // 9. ОБНОВЛЕНИЕ ВСЕХ ПРЕДСТАВЛЕНИЙ UI
     function renderAllViews() {
+      renderObsOverlayIfActive();
       renderHeroSection();
       renderOverviewTopPlayers();
       renderTournamentsGrid();
@@ -1977,7 +2090,7 @@
           : '';
 
         return `
-          <div class="theme-surface rounded-2xl p-5 flex flex-col justify-between space-y-4 hover:border-amber-400/35 transition">
+          <div id="hall-card-${escapeHtml(normalizeGameId(p.gameId).toLowerCase())}" class="theme-surface rounded-2xl p-5 flex flex-col justify-between space-y-4 hover:border-amber-400/35 transition ${sharedPlayerQuery && normalizeGameId(p.gameId).toLowerCase() === sharedPlayerQuery ? 'shared-player-highlight' : ''}">
             <div class="space-y-3">
               <div class="flex items-center justify-between gap-2">
                 <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold border ${st.cls}">${st.label}</span>
@@ -2504,7 +2617,7 @@
           const achsHtml = p._achs.length === 0
             ? `<span class="text-xs text-slate-500">Ачивки пока не получены</span>`
             : p._achs.map(a => `
-              <div class="ach-pill ${a.secret ? 'ach-secret-terminator' : ''}" title="${escapeHtml(a.desc)}">
+              <div onclick="openAchPreviewModal('${escapeHtml(a.key)}')" class="ach-pill cursor-pointer ${a.secret ? 'ach-secret-terminator' : ''}" title="${escapeHtml(a.desc)}">
                 ${renderAchievementSvg(a.key)}
                 <span class="text-xs font-semibold ${a.secret ? 'text-amber-300' : 'text-slate-100'}">${escapeHtml(a.title)}</span>
                 ${a.count > 1 ? `<span class="px-1.5 py-0.2 rounded-md bg-amber-500/25 border border-amber-400/50 text-[10px] font-bold text-amber-300">×${a.count}</span>` : ''}
@@ -2520,7 +2633,12 @@
                       ${clanBadge}
                       <h3 class="font-display font-bold text-xl text-white tracking-wide">${escapeHtml(p.nickname)}</h3>
                     </div>
-                    <div class="text-xs text-slate-400 font-mono mt-0.5">Game ID: ${escapeHtml(p.gameId)}</div>
+                    <div class="text-xs text-slate-400 font-mono mt-0.5 flex items-center gap-2 flex-wrap">
+                      <span>Game ID: ${escapeHtml(p.gameId)}</span>
+                      <button type="button" onclick="copyPlayerShareLink('${escapeHtml(p.gameId)}')" class="px-2 py-0.5 rounded bg-white/5 hover:bg-purple-500/20 border theme-border text-[10px] text-purple-200 cursor-pointer" title="Скопировать прямую ссылку на игрока">
+                        <i class="fa-solid fa-link mr-1"></i>Ссылка
+                      </button>
+                    </div>
                   </div>
                   <div class="text-right shrink-0">
                     <div class="font-display font-bold text-lg text-amber-400">${p.totalPoints || 0} pts</div>
@@ -3673,6 +3791,327 @@
       renderStreamPlayer();
     }
 
+
+    // --- ДОПОЛНИТЕЛЬНЫЕ ФИЧИ: КАСТОМНЫЕ АЧИВКИ, OBS (?obs=1), ПРЯМЫЕ ССЫЛКИ (?player=), БОТЫ И JSON-БЭКАП ---
+    const urlParams = new URLSearchParams(window.location.search);
+    const isObsOverlayMode = urlParams.get('obs') === '1';
+    const obsTournamentFilterId = urlParams.get('tournament') || '';
+    const sharedPlayerQuery = (urlParams.get('player') || '').trim().toLowerCase();
+    let customAchievementsMap = {};
+    let didFocusSharedPlayer = false;
+
+    const CUSTOM_SVG_PRESETS = {
+      trophy: (c) => `<svg viewBox="0 0 24 24" class="w-full h-full" fill="none"><path d="M7 4h10v5a5 5 0 0 1-10 0V4z" fill="${c}" stroke="#FDE68A" stroke-width="1.5"/><path d="M12 14v4M8.5 20h7" stroke="#F8FAFC" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+      flame: (c) => `<svg viewBox="0 0 24 24" class="w-full h-full" fill="none"><path d="M12 2.5c1.5 3.5 5 5.2 5 9.5a5 5 0 0 1-10 0c0-1.8.8-3.4 2-4.6-.2 1.6.8 2.6 1.8 2.6-.5-2.6.2-5.2 1.2-7.5z" fill="${c}" stroke="#FDE047" stroke-width="1.3"/></svg>`,
+      shield: (c) => `<svg viewBox="0 0 24 24" class="w-full h-full" fill="none"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z" fill="${c}" stroke="#F8FAFC" stroke-width="1.5"/></svg>`,
+      star: (c) => `<svg viewBox="0 0 24 24" class="w-full h-full" fill="none"><polygon points="12,2.5 15,8.5 21.5,9.3 16.8,14 18,20.5 12,17.3 6,20.5 7.2,14 2.5,9.3 9,8.5" fill="${c}" stroke="#FEF08A" stroke-width="1.3"/></svg>`
+    };
+
+    function getAchievementMeta(achKey, rawVal) {
+      if (ACHIEVEMENT_CATALOG[achKey]) {
+        return ACHIEVEMENT_CATALOG[achKey];
+      }
+      if (customAchievementsMap[achKey]) {
+        const ca = customAchievementsMap[achKey];
+        const fn = CUSTOM_SVG_PRESETS[ca.icon] || CUSTOM_SVG_PRESETS.trophy;
+        return { id: achKey, title: ca.title, desc: ca.desc, svg: fn(ca.color || '#A855F7') };
+      }
+      if (typeof rawVal === 'object' && rawVal && rawVal.title) {
+        return {
+          id: achKey,
+          title: rawVal.title,
+          desc: rawVal.desc || 'Памятная турнирная награда',
+          svg: CUSTOM_SVG_PRESETS.trophy('#A855F7')
+        };
+      }
+      return {
+        id: achKey,
+        title: achKey,
+        desc: 'Памятная турнирная награда',
+        svg: CUSTOM_SVG_PRESETS.trophy('#A855F7')
+      };
+    }
+
+    window.openAchPreviewModal = (achKey) => {
+      const meta = getAchievementMeta(achKey);
+      document.getElementById('ach-preview-icon').innerHTML = meta.svg;
+      document.getElementById('ach-preview-title').textContent = meta.title;
+      document.getElementById('ach-preview-desc').textContent = meta.desc;
+      document.getElementById('ach-preview-modal').classList.remove('hidden');
+    };
+
+    window.closeAchPreviewModal = () => {
+      document.getElementById('ach-preview-modal').classList.add('hidden');
+    };
+
+    window.copyPlayerShareLink = (gameId) => {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('obs');
+      url.searchParams.set('player', normalizeGameId(gameId));
+      navigator.clipboard?.writeText(url.toString()).then(() => {
+        showToast("Ссылка на профиль игрока скопирована!");
+      }).catch(() => {
+        showToast(url.toString(), "info");
+      });
+    };
+
+    function renderObsOverlayIfActive() {
+      if (!isObsOverlayMode) return;
+      document.body.classList.add('obs-mode');
+      document.querySelectorAll('.tab-panel').forEach(el => el.classList.remove('active'));
+      const obsSec = document.getElementById('view-obs');
+      if (obsSec) obsSec.classList.add('active');
+
+      const tourney =
+        allTournaments.find(t => t.id === obsTournamentFilterId) ||
+        allTournaments.find(t => t.status === 'live') ||
+        allTournaments.find(t => t.status === 'open') ||
+        allTournaments[0];
+
+      const titleEl = document.getElementById('obs-title');
+      const metaEl = document.getElementById('obs-meta');
+      const gridEl = document.getElementById('obs-players-grid');
+      if (!titleEl || !metaEl || !gridEl) return;
+
+      if (!tourney) {
+        titleEl.textContent = "VOICEBRINGER // MCGG";
+        metaEl.textContent = "Нет активных турниров";
+        gridEl.innerHTML = "";
+        return;
+      }
+
+      const players = allParticipants
+        .filter(p => p.tournamentId === tourney.id)
+        .sort((a, b) => (b.points || 0) - (a.points || 0));
+
+      titleEl.textContent = tourney.title;
+      metaEl.textContent = `${tourney.date || ''} • Участников: ${players.length}/${tourney.maxSlots || 32}`;
+      gridEl.innerHTML = players.length
+        ? players.map((p, idx) => `
+            <div class="px-3 py-2 rounded-lg bg-[#150E2B] border border-purple-400/25 flex items-center justify-between text-xs">
+              <span class="font-semibold text-white truncate"><strong class="text-amber-400 mr-1">#${idx + 1}</strong>${escapeHtml(p.nickname)}</span>
+              <span class="font-mono text-amber-300 font-bold ml-2">${p.points || 0} pts</span>
+            </div>
+          `).join('')
+        : `<div class="col-span-full text-xs text-slate-400">Список участников пуст</div>`;
+    }
+
+    // Генератор тестовых ботов-заглушек только для администратора
+    const BOT_NICK_PREFIXES = ['Shadow', 'Void', 'Iron', 'Crimson', 'Frost', 'Hex', 'Ash', 'Night', 'Rift', 'Vex', 'Dusk', 'Arcane', 'Steel', 'Grim', 'Nova', 'Kuro'];
+    const BOT_NICK_SUFFIXES = ['Fox', 'Blade', 'fang', 'Walker', 'Seeker', 'Core', 'Spark', 'Shade', 'Knight', 'Wolf', 'drake', 'Logic', 'Pulse', 'Raven', 'Storm', 'Shard'];
+
+    window.adminSpawnTestBots = async (count = 16) => {
+      if (!isCurrentUserAdmin()) return showToast("Доступно только администратору", "error");
+      const tId = window.adminSelectedTournamentId;
+      const tourney = allTournaments.find(t => t.id === tId);
+      if (!tourney) return showToast("Выберите турнир", "error");
+
+      const existingInTourney = allParticipants.filter(p => p.tournamentId === tId);
+      const maxSlots = tourney.maxSlots || 32;
+      const freeSlots = Math.max(0, maxSlots - existingInTourney.length);
+
+      if (freeSlots === 0) {
+        return showToast(`В турнире уже заняты все ${maxSlots} слотов!`, "error");
+      }
+
+      const actualCount = Math.min(count, freeSlots);
+      const usedIds = new Set(allParticipants.map(p => normalizeGameId(p.gameId).toLowerCase()));
+      const usedContacts = new Set(allParticipants.map(p => normalizeTelegramHandle(p.contact)));
+
+      let numericSeed = 910000100 + Math.floor(Math.random() * 800000);
+      const participantsCol = collection(db, 'artifacts', appId, 'public', 'data', 'participants');
+
+      try {
+        for (let i = 0; i < actualCount; i++) {
+          let candidateId = '';
+          let candidateNorm = '';
+          do {
+            numericSeed += 1;
+            const serverCode = 4000 + ((numericSeed + i * 17) % 900);
+            candidateId = `${numericSeed} (${serverCode})`;
+            candidateNorm = normalizeGameId(candidateId).toLowerCase();
+          } while (usedIds.has(candidateNorm));
+          usedIds.add(candidateNorm);
+
+          let candidateTg = '';
+          let tgSuffix = numericSeed;
+          do {
+            tgSuffix += 1;
+            candidateTg = `@bot_mcgg_${tgSuffix}`;
+          } while (usedContacts.has(candidateTg));
+          usedContacts.add(candidateTg);
+
+          const p1 = BOT_NICK_PREFIXES[(numericSeed + i) % BOT_NICK_PREFIXES.length];
+          const p2 = BOT_NICK_SUFFIXES[(numericSeed * 3 + i * 7) % BOT_NICK_SUFFIXES.length];
+          const botNick = `${p1}${p2}_${(numericSeed % 99) + 1}`;
+
+          await addDoc(participantsCol, {
+            tournamentId: tId,
+            userId: currentUser.uid,
+            nickname: botNick,
+            gameId: candidateId,
+            contact: candidateTg,
+            tgUsername: candidateTg,
+            clanId: '',
+            confirmed: true,
+            isBot: true,
+            lobby: 'Ожидает',
+            historyNote: 'Тестовый бот (лист ожидания)',
+            points: 0,
+            matches: 0,
+            createdAt: Date.now() + i
+          });
+        }
+        showToast(`Создано тестовых ботов: ${actualCount} (уникальные ID проверены)`);
+      } catch (err) {
+        console.error(err);
+        showToast("Ошибка при создании ботов", "error");
+      }
+    };
+
+    window.adminRemoveTestBots = async () => {
+      if (!isCurrentUserAdmin()) return showToast("Доступно только администратору", "error");
+      const tId = window.adminSelectedTournamentId;
+      const bots = allParticipants.filter(p => p.tournamentId === tId && p.isBot);
+      if (bots.length === 0) {
+        return showToast("Тестовых ботов в этом турнире нет", "info");
+      }
+      try {
+        for (const b of bots) {
+          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'participants', b.id));
+        }
+        showToast(`Удалено тестовых ботов: ${bots.length}`);
+      } catch (err) {
+        console.error(err);
+        showToast("Ошибка при удалении ботов", "error");
+      }
+    };
+
+    // Конструктор кастомных ачивок
+    window.handleCreateCustomAchievement = async (e) => {
+      e.preventDefault();
+      if (!isCurrentUserAdmin()) return showToast("Доступно только администратору", "error");
+      const title = document.getElementById('custom-ach-title').value.trim();
+      const desc = document.getElementById('custom-ach-desc').value.trim();
+      const color = document.getElementById('custom-ach-color').value;
+      const icon = document.getElementById('custom-ach-icon').value;
+      if (!title || !desc) return;
+
+      const key = `custom_${Date.now()}`;
+      customAchievementsMap = { ...customAchievementsMap, [key]: { title, desc, color, icon } };
+      try {
+        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'custom_achievements'), {
+          items: customAchievementsMap
+        }, { merge: true });
+        e.target.reset();
+        renderCustomAchievementsAdmin();
+        renderAdminHallPlayers();
+        showToast(`Кастомная ачивка «${title}» создана!`);
+      } catch (err) {
+        console.error(err);
+        showToast("Ошибка сохранения ачивки", "error");
+      }
+    };
+
+    function renderCustomAchievementsAdmin() {
+      const box = document.getElementById('admin-custom-achs-list');
+      if (!box) return;
+      const entries = Object.entries(customAchievementsMap);
+      if (entries.length === 0) {
+        box.innerHTML = `<div class="text-[11px] text-slate-500">Кастомных ачивок пока нет.</div>`;
+        return;
+      }
+      box.innerHTML = entries.map(([k, v]) => `
+        <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-[#080512] border theme-border text-[11px]">
+          <span class="font-semibold text-white truncate">${escapeHtml(v.title)}</span>
+          <button type="button" onclick="adminDeleteCustomAchievement('${k}')" class="text-rose-400 hover:text-rose-300 cursor-pointer ml-2" title="Удалить ачивку"><i class="fa-solid fa-trash"></i></button>
+        </div>
+      `).join('');
+    }
+
+    window.adminDeleteCustomAchievement = async (key) => {
+      if (!isCurrentUserAdmin()) return;
+      const next = { ...customAchievementsMap };
+      delete next[key];
+      customAchievementsMap = next;
+      await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'custom_achievements'), { items: next });
+      renderCustomAchievementsAdmin();
+      renderAdminHallPlayers();
+      showToast("Кастомная ачивка удалена", "info");
+    };
+
+    // JSON Бэкап и Импорт
+    window.adminExportJsonBackup = () => {
+      if (!isCurrentUserAdmin()) return showToast("Доступно только администратору", "error");
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        appId,
+        streamConfig,
+        customAchievements: customAchievementsMap,
+        tournaments: allTournaments,
+        participants: allParticipants,
+        hallPlayers: allHallPlayers,
+        clans: allClans,
+        archives: lobbyArchives
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `voicebringer-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("JSON-бэкап скачан!");
+    };
+
+    window.adminImportJsonBackup = async (event) => {
+      const file = event.target.files?.[0];
+      event.target.value = '';
+      if (!file || !isCurrentUserAdmin()) return;
+      try {
+        const data = JSON.parse(await file.text());
+        for (const t of (data.tournaments || [])) {
+          if (!t.id) continue;
+          const { id, ...rest } = t;
+          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'tournaments', id), rest, { merge: true });
+        }
+        for (const p of (data.participants || [])) {
+          if (!p.id) continue;
+          const { id, ...rest } = p;
+          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'participants', id), rest, { merge: true });
+        }
+        for (const hp of (data.hallPlayers || [])) {
+          if (!hp.id) continue;
+          const { id, ...rest } = hp;
+          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'hall_players', id), rest, { merge: true });
+        }
+        for (const c of (data.clans || [])) {
+          if (!c.id) continue;
+          const { id, ...rest } = c;
+          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'clans', id), rest, { merge: true });
+        }
+        if (data.customAchievements && typeof data.customAchievements === 'object') {
+          customAchievementsMap = data.customAchievements;
+          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'custom_achievements'), { items: data.customAchievements }, { merge: true });
+        }
+        showToast("Данные из JSON успешно импортированы!");
+      } catch (err) {
+        console.error(err);
+        showToast("Ошибка чтения JSON-файла", "error");
+      }
+    };
+
+    if (sharedPlayerQuery) {
+      setTimeout(() => {
+        if (!didFocusSharedPlayer) {
+          didFocusSharedPlayer = true;
+          switchView('hall');
+          const targetEl = document.getElementById('hall-card-' + sharedPlayerQuery);
+          if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }, 450);
+    }
+    renderObsOverlayIfActive();
     startCountdown();
     initAuth();
   </script>

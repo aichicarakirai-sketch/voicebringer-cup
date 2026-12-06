@@ -7,7 +7,7 @@
   <!-- Фирменная иконка (Favicon) в стиле Exorcist -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23A855F7'/%3E%3Cstop offset='100%25' stop-color='%23F59E0B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23120D24' stroke='url(%23g)' stroke-width='4'/%3E%3Cpath d='M22 46h20v4H22zm2-6h16l-2-12 5-5-4-7-5 2-4-4-4 4-5-2-4 7 5 5-2 12z' fill='%23FBBF24'/%3E%3C/svg%3E" />
   <!-- Tailwind CSS -->
-  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=jHiHc0RIPAvHgFl48JtjLFsvEdepj9MvI2NEF6dhTmFt0Ch5H8RMrpPbp3d-xYGNwY_s3TDQtwsVNsIKeY-yR6hOOZplLb37qJBZ47aqReFb3_V-tBGnmAm_x6LstCcXC_HcU7qLjeebNPTjculvY4fWz8_-Js2kZXPTvNWYDj8yCrmoMxiU-pzSxZXqOpJlKbQTmOG2wpdR68G9C-WQjhg7PFoN6AtKSZnzpMqe8ND5luteM87kmfuM29yGU9NywwzVG63czXvhHW4W8GBhcvMzeQ0xWWgXDlCum5UjLLquu_kqDCtxtQ7vTNunjZrtPumW0j6LXMW1IMan9mvl6g" charset="UTF-8"></script><script src="https://cdn.tailwindcss.com"></script>
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=CPMD7xFYA7eoiJ0icheddwZokReUoawoTV6JR4agonxy-Bjea5eNLLTL49K0ctwRN5LuDMxsMJGDKEz-EL02p4RP3i50WwUPX6s-093nYgAOQoEkO2r4OYOBmqoyXJoqfHRz1p0f6ztR7L06NjgWbOpyUZ-CwzLDWGrCNhpRvGKDJtNswywV4912n-BQ6zi0D_CoV8Lq9jso_mBaCRnMmQGumOrqtXZl16iUxAniEnkP2xQBOQIsi0OWRqM7by7r8LKIoftlpFxaRbYnIQXN5dlgNOjL8gvLlcb2yTHFqc2W_4_amOAnqghWZqBS7yQPfM3sx_A41ttiXWR29opQRQ" charset="UTF-8"></script><script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter & Rajdhani -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -532,6 +532,9 @@
         <div class="flex flex-wrap items-center gap-2">
           <select id="bracket-tournament-select" onchange="selectedStageFilter='all'; renderBracketView()" class="px-3.5 py-2 rounded-xl theme-surface border text-sm text-white focus:outline-none focus:border-amber-400">
           </select>
+          <button type="button" onclick="downloadTournamentSnapshotImage(document.getElementById('bracket-tournament-select').value, 'bracket')" class="px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-300 text-xs font-semibold cursor-pointer flex items-center gap-1.5" title="Скачать картинку сетки для OBS">
+            <i class="fa-solid fa-camera"></i> Картинка сетки
+          </button>
         </div>
       </div>
 
@@ -543,8 +546,8 @@
           <button type="button" onclick="adminAutoSeedWaiting()" class="px-3 py-1.5 rounded-lg bg-purple-500/20 hover:bg-purple-500/30 border border-purple-400/40 text-purple-200 text-xs font-semibold cursor-pointer">
             <i class="fa-solid fa-shuffle mr-1"></i>Авто-рассадка из ожидания
           </button>
-          <button type="button" onclick="adminAdvanceTop4()" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-400 text-xs font-semibold cursor-pointer">
-            <i class="fa-solid fa-angles-right mr-1"></i>Продвинуть Топ-4 дальше
+          <button type="button" onclick="adminRemoveTestBots()" class="px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-300 text-xs font-semibold cursor-pointer">
+            <i class="fa-solid fa-user-xmark mr-1"></i>Убрать ботов
           </button>
         </div>
       </div>
@@ -731,35 +734,39 @@
       <div id="admin-panel-participants" class="space-y-4">
         <div class="theme-surface rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div class="space-y-1">
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
               <span class="text-xs font-semibold text-white">Выбранный турнир:</span>
               <select id="admin-tournament-select" onchange="adminFilterLobby='all'; renderAdminParticipants()" class="px-3 py-1.5 rounded-lg bg-[#080512] border theme-border text-xs text-white focus:outline-none focus:border-amber-400">
               </select>
+              <span id="admin-diag-badge" class="text-[11px] font-mono px-2 py-0.5 rounded bg-[#080512] border theme-border text-emerald-300">Admin: OK</span>
             </div>
             <p id="admin-structure-hint" class="text-[11px] text-slate-400">Автоматическая сетка рассчитывается по 8 игроков на лобби.</p>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
+            <!-- Этап и сетка -->
             <button type="button" onclick="selectTournamentAndGoBracket(adminSelectedTournamentId)" class="px-3.5 py-2 rounded-lg bg-purple-500/20 hover:bg-purple-500/30 border border-purple-400/50 text-white text-xs font-semibold cursor-pointer flex items-center gap-1.5">
-              <i class="fa-solid fa-diagram-project text-amber-400"></i> Открыть сетку
-            </button>
-            <button type="button" onclick="adminSpawnTestBots(1)" class="px-3 py-2 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/40 text-sky-300 text-xs font-semibold cursor-pointer flex items-center gap-1.5" title="Создать 1 тестового бота-участника с уникальным ID">
-              <i class="fa-solid fa-robot"></i> +1 бот
-            </button>
-            <button type="button" onclick="adminSpawnTestBots(16)" class="px-3 py-2 rounded-lg bg-purple-500/20 hover:bg-purple-500/30 border border-purple-400/45 text-purple-200 text-xs font-semibold cursor-pointer flex items-center gap-1.5" title="Быстро создать 16 ботов-заглушек для теста сетки и лобби">
-              <i class="fa-solid fa-users-gear"></i> +16 ботов
-            </button>
-            <button type="button" onclick="adminRemoveTestBots()" class="px-3 py-2 rounded-lg bg-slate-500/15 hover:bg-slate-500/25 border border-slate-400/35 text-slate-300 text-xs font-semibold cursor-pointer flex items-center gap-1.5" title="Удалить всех тестовых ботов из выбранного турнира">
-              <i class="fa-solid fa-user-xmark"></i> Убрать ботов
+              <i class="fa-solid fa-diagram-project text-amber-400"></i> Сетка
             </button>
             <button type="button" onclick="adminAutoSeedWaiting()" class="px-3.5 py-2 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-300 text-xs font-semibold cursor-pointer flex items-center gap-1.5">
-              <i class="fa-solid fa-shuffle"></i> Авто-рассадка
+              <i class="fa-solid fa-shuffle"></i> Рассадить
             </button>
             <button type="button" onclick="adminAdvanceTop4()" class="px-3.5 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-400 text-xs font-semibold cursor-pointer flex items-center gap-1.5">
               <i class="fa-solid fa-angles-up"></i> Топ-4 дальше
             </button>
-            <button type="button" onclick="adminClearAllParticipants()" class="px-3 py-2 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-400 text-xs font-semibold cursor-pointer flex items-center gap-1.5" title="Удалить всех участников выбранного турнира">
-              <i class="fa-solid fa-broom"></i> Очистить
+            <!-- Тестовые боты -->
+            <button type="button" onclick="adminSpawnTestBots(1)" class="px-3 py-2 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/40 text-sky-300 text-xs font-semibold cursor-pointer flex items-center gap-1.5" title="Добавить 1 тестового бота">
+              <i class="fa-solid fa-robot"></i> +1 бот
+            </button>
+            <button type="button" onclick="adminSpawnTestBots(16)" class="px-3 py-2 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/40 text-sky-300 text-xs font-semibold cursor-pointer flex items-center gap-1.5" title="Добавить 16 тестовых ботов">
+              <i class="fa-solid fa-users-gear"></i> +16 ботов
+            </button>
+            <button type="button" onclick="adminRemoveTestBots()" class="px-3 py-2 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 text-xs font-semibold cursor-pointer flex items-center gap-1.5" title="Удалить всех тестовых ботов">
+              <i class="fa-solid fa-user-xmark"></i> Удалить ботов
+            </button>
+            <!-- Полная очистка турнира -->
+            <button type="button" onclick="adminClearAllParticipants()" class="px-3 py-2 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-400 text-xs font-semibold cursor-pointer flex items-center gap-1.5" title="Удалить всех участников и архивы выбранного турнира">
+              <i class="fa-solid fa-broom"></i> Очистить всех
             </button>
           </div>
         </div>
@@ -1339,6 +1346,13 @@
 
     // 3. СОСТОЯНИЕ ПРИЛОЖЕНИЯ
     const CACHE_KEY = `vb_mcgg_cache_v2_${appId}`;
+    const urlParams = new URLSearchParams(window.location.search);
+    const isObsOverlayMode = urlParams.get('obs') === '1';
+    const obsTournamentFilterId = urlParams.get('tournament') || '';
+    const sharedPlayerQuery = (urlParams.get('player') || '').trim().toLowerCase();
+    let customAchievementsMap = {};
+    const pendingScoreLocks = {};
+    let didFocusSharedPlayer = false;
     let cachedState = {};
     try {
       cachedState = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}');
@@ -1597,6 +1611,10 @@
       return stages;
     }
 
+    function isPlayerReadyForLobby(p) {
+      return Boolean(p && (p.confirmed || p.tgStatus === 'main' || p.tgStatus === 'reserve'));
+    }
+
     function resolvePlayerLobbyAndRank(player, stages) {
       let lobby = player.lobby || 'Ожидает';
       if (lobby === 'Лобби A' && stages[0] && stages[0].lobbies[0]) lobby = stages[0].lobbies[0];
@@ -1619,13 +1637,33 @@
     }
 
     // 5. ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК
-    window.switchView = (viewName) => {
+    const VIEW_STORAGE_KEY = `vb_mcgg_view_${appId}`;
+    window.switchView = (viewName, saveToStorage = true) => {
+      if (!viewName) return;
+      if (viewName === 'admin' && !isCurrentUserAdmin()) {
+        viewName = 'overview';
+      }
       document.querySelectorAll('.tab-panel').forEach(el => el.classList.remove('active'));
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.view === viewName);
       });
       const target = document.getElementById(`view-${viewName}`);
       if (target) target.classList.add('active');
+      if (viewName === 'admin') {
+        try {
+          syncTournamentSelectors();
+          renderAdminParticipants();
+        } catch (_) {}
+      }
+      if (saveToStorage && !isObsOverlayMode) {
+        try { sessionStorage.setItem(VIEW_STORAGE_KEY, viewName); } catch (_) {}
+        try { localStorage.setItem(VIEW_STORAGE_KEY, viewName); } catch (_) {}
+        try {
+          if (window.location.protocol !== 'file:' && window.history && window.history.replaceState) {
+            window.history.replaceState(null, '', '#' + viewName);
+          }
+        } catch (_) {}
+      }
     };
 
     window.toggleMobileMenu = () => {
@@ -1704,6 +1742,11 @@
         mobAdmin.classList.remove('hidden');
         if (bracketAdminBadge) bracketAdminBadge.classList.remove('hidden');
         if (bracketAdminToolbar) bracketAdminToolbar.classList.remove('hidden');
+        try {
+          if (!isObsOverlayMode && !sharedPlayerQuery && localStorage.getItem(VIEW_STORAGE_KEY) === 'admin') {
+            window.switchView('admin', false);
+          }
+        } catch (_) {}
       } else {
         modalRole.textContent = 'Участник / Зритель';
         modalRole.className = 'font-semibold text-emerald-400';
@@ -1823,7 +1866,15 @@
       }, (err) => console.error("Tournaments listener error:", err));
 
       onSnapshot(participantsCol, (snap) => {
-        allParticipants = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        const nowTs = Date.now();
+        allParticipants = snap.docs.map(d => {
+          const raw = { id: d.id, ...d.data() };
+          const lock = pendingScoreLocks[raw.id];
+          if (lock && lock.until > nowTs) {
+            return { ...raw, points: lock.points, matches: lock.matches };
+          }
+          return raw;
+        });
         persistLocalCache();
         renderAllViews();
       }, (err) => console.error("Participants listener error:", err));
@@ -2090,7 +2141,7 @@
           : '';
 
         return `
-          <div id="hall-card-${escapeHtml(normalizeGameId(p.gameId).toLowerCase())}" class="theme-surface rounded-2xl p-5 flex flex-col justify-between space-y-4 hover:border-amber-400/35 transition ${sharedPlayerQuery && normalizeGameId(p.gameId).toLowerCase() === sharedPlayerQuery ? 'shared-player-highlight' : ''}">
+          <div id="tournament-card-${escapeHtml(t.id)}" class="theme-surface rounded-2xl p-5 flex flex-col justify-between space-y-4 hover:border-amber-400/35 transition">
             <div class="space-y-3">
               <div class="flex items-center justify-between gap-2">
                 <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold border ${st.cls}">${st.label}</span>
@@ -2257,7 +2308,7 @@
       const tabItems = [
         { key: 'all', label: 'Вся блок-схема' },
         ...stages.map(s => ({ key: s.id, label: `${s.title} (${s.lobbies.length})` })),
-        { key: 'waiting', label: `Лист ожидания (${players.filter(p => p._resolved.lobby === 'Ожидает').length})` }
+        { key: 'waiting', label: `Лист ожидания (${players.filter(p => p._resolved.lobby === 'Ожидает' && isPlayerReadyForLobby(p)).length})` }
       ];
 
       tabsBar.innerHTML = tabItems.map(item => `
@@ -2280,23 +2331,22 @@
               .filter(p => p._resolved.lobby === lobbyName)
               .sort((a, b) => (b.points || 0) - (a.points || 0));
 
-            const archiveKey = getArchiveDocId(tId, lobbyName);
-            const archiveData = lobbyArchives[archiveKey];
-            const isArchivedView = liveGroupPlayers.length === 0 && archiveData && Array.isArray(archiveData.standings) && archiveData.standings.length > 0;
-            const displayRows = isArchivedView ? archiveData.standings : liveGroupPlayers;
+            const displayRows = liveGroupPlayers;
 
             return `
-              <div class="relative rounded-2xl border p-4 space-y-3 transition ${isFinalStage ? 'border-amber-400/55 bg-gradient-to-b from-amber-500/[0.10] to-[#110C21] shadow-lg shadow-amber-500/10' : isArchivedView ? 'border-emerald-500/30 bg-[#110C21]/85' : 'theme-surface'} ${hasNextStage ? 'bracket-connector-right' : ''}">
+              <div class="relative rounded-2xl border p-4 space-y-3 transition ${isFinalStage ? 'border-amber-400/55 bg-gradient-to-b from-amber-500/[0.10] to-[#110C21] shadow-lg shadow-amber-500/10' : 'theme-surface'} ${hasNextStage ? 'bracket-connector-right' : ''}">
                 <div class="flex items-center justify-between gap-2 border-b theme-border pb-2.5">
                   <div class="flex items-center gap-2 min-w-0">
-                    <i class="fa-solid ${isFinalStage ? 'fa-crown text-amber-400' : isArchivedView ? 'fa-box-archive text-emerald-400' : 'fa-fire text-orange-400'}"></i>
+                    <i class="fa-solid ${isFinalStage ? 'fa-crown text-amber-400' : 'fa-fire text-orange-400'}"></i>
                     <h4 class="font-display font-bold text-lg uppercase truncate ${isFinalStage ? 'text-amber-300' : 'text-white'}">${escapeHtml(lobbyName)}</h4>
                   </div>
                   <div class="flex items-center gap-1.5 shrink-0">
-                    ${isArchivedView
-                      ? `<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Итоги сохранены</span>`
-                      : `<span class="text-[11px] px-2 py-0.5 rounded bg-[#080512] text-purple-200 font-medium">${liveGroupPlayers.length}/8</span>`
-                    }
+                    ${isAdmin && liveGroupPlayers.length > 0 ? `
+                      <button type="button" onclick="adminResetLobbyPoints('${escapeHtml(lobbyName)}')" class="px-2 py-0.5 rounded text-[10px] font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-400/35 cursor-pointer" title="Обнулить очки всех игроков в этом лобби">
+                        Обнулить очки
+                      </button>
+                    ` : ''}
+                    <span class="text-[11px] px-2 py-0.5 rounded bg-[#080512] text-purple-200 font-medium">${liveGroupPlayers.length}/8</span>
                   </div>
                 </div>
 
@@ -2324,7 +2374,7 @@
                             </div>
                           </div>
 
-                          ${isAdmin && !isArchivedView ? `
+                          ${isAdmin ? `
                             <div class="pt-1.5 border-t border-purple-400/10 flex items-center justify-between gap-1">
                               <div class="flex flex-wrap items-center gap-1">
                                 ${[8, 7, 6, 5, 4, 3, 2, 1].map(pts => `
@@ -2334,8 +2384,10 @@
                                 `).join('')}
                               </div>
                               <div class="flex items-center gap-1">
+                                <button type="button" onclick="adminAdjustMatchPoints('${p.id}', ${p.points || 0}, ${p.matches || 0}, -1)" class="px-1.5 h-5 rounded bg-amber-500/15 hover:bg-amber-500/25 text-[10px] text-amber-300 font-bold cursor-pointer" title="Отнять 1 очко">−1</button>
                                 <button type="button" onclick="adminResetPoints('${p.id}')" class="px-1.5 h-5 rounded bg-white/5 hover:bg-white/15 text-[10px] text-slate-300 cursor-pointer" title="Обнулить очки">0</button>
-                                <button type="button" onclick="adminUpdateLobby('${p.id}', 'Ожидает')" class="px-1.5 h-5 rounded bg-rose-500/10 hover:bg-rose-500/20 text-[10px] text-rose-400 cursor-pointer" title="Вернуть в лист ожидания">↩</button>
+                                <button type="button" onclick="adminUpdateLobby('${p.id}', 'Ожидает')" class="px-1.5 h-5 rounded bg-orange-500/15 hover:bg-orange-500/25 border border-orange-400/30 text-[10px] text-orange-300 font-semibold cursor-pointer" title="Выкинуть из лобби в лист ожидания">Выкинуть</button>
+                                <button type="button" onclick="adminDeleteParticipant('${p.id}')" class="px-1.5 h-5 rounded bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-[10px] text-rose-400 cursor-pointer" title="Удалить игрока из турнира"><i class="fa-solid fa-trash"></i></button>
                               </div>
                             </div>
                           ` : ''}
@@ -2399,7 +2451,7 @@
 
       if (window.selectedStageFilter === 'all' || window.selectedStageFilter === 'waiting') {
         const waitingPlayers = players
-          .filter(p => p._resolved.lobby === 'Ожидает')
+          .filter(p => p._resolved.lobby === 'Ожидает' && isPlayerReadyForLobby(p))
           .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
 
         const firstStageLobbies = stages[0] ? stages[0].lobbies : ['Финал'];
@@ -2418,7 +2470,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-[480px] overflow-y-auto pr-1">
               ${waitingPlayers.length === 0
-                ? `<div class="col-span-full text-xs text-slate-500 py-6 text-center">Все поданные заявки уже распределены по лобби</div>`
+                ? `<div class="col-span-full text-xs text-slate-500 py-6 text-center">Нет подтверждённых заявок в листе ожидания (неподтверждённые заявки отображаются только в Админке до подтверждения)</div>`
                 : waitingPlayers.map((p, i) => `
                   <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[#080512] border theme-border">
                     <div class="flex items-center gap-2.5 min-w-0">
@@ -2430,10 +2482,11 @@
                     </div>
                     <div class="flex items-center gap-1.5 shrink-0">
                       ${isAdmin ? `
-                        <select onchange="adminUpdateLobby('${p.id}', this.value)" class="px-2 py-1 rounded-lg bg-[#110C21] border theme-border text-[11px] text-white max-w-[130px]" title="Назначить в лобби">
+                        <select onchange="adminUpdateLobby('${p.id}', this.value)" class="px-2 py-1 rounded-lg bg-[#110C21] border theme-border text-[11px] text-white max-w-[125px]" title="Назначить в лобби">
                           <option value="Ожидает">В лобби...</option>
                           ${firstStageLobbies.map(lb => `<option value="${escapeHtml(lb)}">${escapeHtml(lb)}</option>`).join('')}
                         </select>
+                        <button type="button" onclick="adminDeleteParticipant('${p.id}')" class="px-2 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-[11px] text-rose-400 cursor-pointer" title="Удалить заявку/бота"><i class="fa-solid fa-trash"></i></button>
                       ` : (p.confirmed
                         ? '<span class="px-2 py-0.5 rounded text-[10px] bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Подтвержден</span>'
                         : '<span class="px-2 py-0.5 rounded text-[10px] bg-amber-500/10 text-amber-400 border border-amber-500/20">Заявка</span>'
@@ -2635,7 +2688,7 @@
                     </div>
                     <div class="text-xs text-slate-400 font-mono mt-0.5 flex items-center gap-2 flex-wrap">
                       <span>Game ID: ${escapeHtml(p.gameId)}</span>
-                      <button type="button" onclick="copyPlayerShareLink('${escapeHtml(p.gameId)}')" class="px-2 py-0.5 rounded bg-white/5 hover:bg-purple-500/20 border theme-border text-[10px] text-purple-200 cursor-pointer" title="Скопировать прямую ссылку на игрока">
+                      <button type="button" data-share-gameid="${escapeHtml(p.gameId)}" class="share-player-btn px-2 py-0.5 rounded bg-white/5 hover:bg-purple-500/20 border theme-border text-[10px] text-purple-200 cursor-pointer" title="Скопировать прямую ссылку на игрока">
                         <i class="fa-solid fa-link mr-1"></i>Ссылка
                       </button>
                     </div>
@@ -2798,9 +2851,12 @@
       }
 
       const currentCount = allParticipants.filter(p => p.tournamentId === tournamentId).length;
-      if (currentCount >= tourney.maxSlots) {
-        return showToast("Все слоты на этот турнир уже заняты!", "error");
+      const maxMainSlots = Number(tourney.maxSlots) || 32;
+      const maxTotalWithReserve = maxMainSlots + 16;
+      if (currentCount >= maxTotalWithReserve) {
+        return showToast(`Лимит основного состава и резерва (${maxTotalWithReserve} мест) исчерпан!`, "error");
       }
+      const isReserveSlot = currentCount >= maxMainSlots;
 
       const duplicate = allParticipants.some(p =>
         p.tournamentId === tournamentId && (
@@ -2827,8 +2883,9 @@
           tgUsername: contact,
           clanId,
           confirmed: false,
+          isReserve: isReserveSlot,
           lobby: 'Ожидает',
-          historyNote: 'Заявка подана',
+          historyNote: isReserveSlot ? 'Резерв (лист ожидания)' : 'Заявка подана',
           points: 0,
           matches: 0,
           createdAt: Date.now()
@@ -2838,7 +2895,9 @@
 
         document.getElementById('reg-form').classList.add('hidden');
         document.getElementById('reg-success-box').classList.remove('hidden');
-        document.getElementById('reg-success-text').textContent = `Игрок ${nickname} (ID: ${gameId}, TG: ${contact}) добавлен в лист ожидания.`;
+        document.getElementById('reg-success-text').textContent = isReserveSlot
+          ? `Игрок ${nickname} (ID: ${gameId}, TG: ${contact}) записан в РЕЗЕРВ (лист ожидания) на случай неявки.`
+          : `Игрок ${nickname} (ID: ${gameId}, TG: ${contact}) добавлен в лист ожидания.`;
 
         const cleanBot = (streamConfig.botUsername || '').replace(/^@/, '').trim();
         const tgBox = document.getElementById('reg-tg-action');
@@ -2940,13 +2999,21 @@
       const countBadge = document.getElementById('admin-count-badge');
       if (!sel) return;
 
-      window.adminSelectedTournamentId = sel.value;
-      const tourney = allTournaments.find(t => t.id === window.adminSelectedTournamentId);
+      if (!sel.value && allTournaments.length > 0) {
+        sel.value = window.adminSelectedTournamentId || allTournaments[0].id;
+      }
+      window.adminSelectedTournamentId = sel.value || (allTournaments[0] && allTournaments[0].id) || '';
+      const tourney = allTournaments.find(t => t.id === window.adminSelectedTournamentId) || allTournaments[0];
+      if (tourney && sel.value !== tourney.id) {
+        sel.value = tourney.id;
+        window.adminSelectedTournamentId = tourney.id;
+      }
       const maxSlots = tourney ? (tourney.maxSlots || 32) : 32;
       const stages = buildTournamentStructure(maxSlots);
       const allAllowedLobbies = ['Ожидает', ...stages.flatMap(s => s.lobbies)];
 
-      hintEl.textContent = `Лимит турнира: ${maxSlots} мест → Сетка: ${stages.map(s => `${s.title} (${s.lobbies.length} лобби)`).join(' → ')}`;
+      const unconfirmedWaitingCount = allParticipants.filter(p => p.tournamentId === window.adminSelectedTournamentId && (p.lobby || 'Ожидает') === 'Ожидает' && !isPlayerReadyForLobby(p)).length;
+      hintEl.textContent = `Лимит турнира: ${maxSlots} мест • Неподтверждённых в админке: ${unconfirmedWaitingCount} → Сетка: ${stages.map(s => `${s.title} (${s.lobbies.length} лобби)`).join(' → ')}`;
 
       const filterButtons = [
         { key: 'all', label: 'Все игроки' },
@@ -2977,6 +3044,17 @@
       });
 
       countBadge.textContent = `Показано: ${list.length}`;
+      const diagEl = document.getElementById('admin-diag-badge');
+      if (diagEl) {
+        const uidShort = currentUser ? currentUser.uid.slice(0, 8) : 'none';
+        const admShort = adminUid ? adminUid.slice(0, 8) : 'none';
+        diagEl.textContent = isCurrentUserAdmin()
+          ? `Admin OK (${uidShort})`
+          : `UID ${uidShort} != Admin ${admShort}`;
+        diagEl.className = isCurrentUserAdmin()
+          ? 'text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-300'
+          : 'text-[11px] font-mono px-2 py-0.5 rounded bg-rose-500/10 border border-rose-500/30 text-rose-300';
+      }
 
       if (list.length === 0) {
         tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400">В выбранном фильтре игроков нет</td></tr>`;
@@ -3006,7 +3084,7 @@
             </td>
             <td class="py-3 px-4">
               <select onchange="adminUpdateLobby('${p.id}', this.value)" class="px-2.5 py-1.5 rounded-lg bg-[#080512] border theme-border text-xs text-white max-w-[170px]">
-                ${allAllowedLobbies.map(lb => `<option value="${escapeHtml(lb)}" ${currentLobby === lb ? 'selected' : ''}>${escapeHtml(lb)}</option>`).join('')}
+                ${(allAllowedLobbies.includes(currentLobby) ? allAllowedLobbies : [currentLobby, ...allAllowedLobbies]).map(lb => `<option value="${escapeHtml(lb)}" ${currentLobby === lb ? 'selected' : ''}>${escapeHtml(lb)}</option>`).join('')}
               </select>
             </td>
             <td class="py-3 px-4">
@@ -3020,6 +3098,9 @@
                     +${pts}
                   </button>
                 `).join('')}
+                <button onclick="adminAdjustMatchPoints('${p.id}', ${p.points || 0}, ${p.matches || 0}, -1)" class="w-6 h-6 rounded bg-amber-500/15 hover:bg-amber-500/30 border border-amber-400/35 text-amber-300 font-bold cursor-pointer transition" title="Отнять 1 очко">
+                  −1
+                </button>
               </div>
             </td>
             <td class="py-3 px-4 text-right space-x-1">
@@ -3049,8 +3130,11 @@
         .map(p => ({ ...p, _resolved: resolvePlayerLobbyAndRank(p, stages) }));
 
       const waiting = tPlayers
-        .filter(p => p._resolved.lobby === 'Ожидает')
+        .filter(p => p._resolved.lobby === 'Ожидает' && isPlayerReadyForLobby(p))
         .sort((a, b) => {
+          const aRes = a.isReserve ? 1 : 0;
+          const bRes = b.isReserve ? 1 : 0;
+          if (aRes !== bRes) return aRes - bRes;
           if ((b.confirmed ? 1 : 0) !== (a.confirmed ? 1 : 0)) {
             return (b.confirmed ? 1 : 0) - (a.confirmed ? 1 : 0);
           }
@@ -3069,18 +3153,28 @@
 
       let assignedCount = 0;
       try {
+        const updates = [];
+        const localUpdatesMap = {};
         for (const p of waiting) {
           const targetLobby = firstStage.lobbies.find(lb => occupancy[lb] < 8);
           if (!targetLobby) break;
 
           occupancy[targetLobby]++;
           assignedCount++;
-          const ref = doc(db, 'artifacts', appId, 'public', 'data', 'participants', p.id);
-          await updateDoc(ref, {
+          const patch = {
             lobby: targetLobby,
             historyNote: `${firstStage.title}`
-          });
+          };
+          localUpdatesMap[p.id] = patch;
+          const ref = doc(db, 'artifacts', appId, 'public', 'data', 'participants', p.id);
+          updates.push(updateDoc(ref, patch));
         }
+        await Promise.all(updates);
+        allParticipants = allParticipants.map(item =>
+          localUpdatesMap[item.id] ? { ...item, ...localUpdatesMap[item.id] } : item
+        );
+        persistLocalCache();
+        renderAllViews();
         showToast(`Распределено по лобби: ${assignedCount} чел.`);
       } catch (err) {
         console.error(err);
@@ -3106,11 +3200,38 @@
       });
     }
 
-    window.adminAdvanceSingleLobby = async (lobbyName) => {
-      if (!isCurrentUserAdmin()) return;
-      const tId = window.adminSelectedTournamentId;
+    window.adminResetLobbyPoints = async (lobbyName) => {
+      if (!isCurrentUserAdmin()) return showToast("Доступно только администратору", "error");
+      const tId = document.getElementById('bracket-tournament-select')?.value || document.getElementById('admin-tournament-select')?.value || window.adminSelectedTournamentId;
       const tourney = allTournaments.find(t => t.id === tId);
       if (!tourney) return;
+      const stages = buildTournamentStructure(tourney.maxSlots);
+      const targetPlayers = allParticipants
+        .filter(p => p.tournamentId === tId)
+        .map(p => ({ ...p, _resolved: resolvePlayerLobbyAndRank(p, stages) }))
+        .filter(p => p._resolved.lobby === lobbyName);
+
+      if (targetPlayers.length === 0) return showToast("В лобби нет игроков", "info");
+      try {
+        await Promise.all(targetPlayers.map(p =>
+          updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'participants', p.id), {
+            points: 0,
+            matches: 0
+          })
+        ));
+        showToast(`Очки в «${lobbyName}» обнулены`, "info");
+      } catch (err) {
+        console.error(err);
+        showToast("Ошибка обнуления очков лобби: " + err.message, "error");
+      }
+    };
+
+    window.adminAdvanceSingleLobby = async (lobbyName) => {
+      if (!isCurrentUserAdmin()) return showToast("Доступно только администратору", "error");
+      const tId = document.getElementById('bracket-tournament-select')?.value || document.getElementById('admin-tournament-select')?.value || window.adminSelectedTournamentId;
+      window.adminSelectedTournamentId = tId;
+      const tourney = allTournaments.find(t => t.id === tId);
+      if (!tourney) return showToast("Турнир не найден", "error");
 
       const stages = buildTournamentStructure(tourney.maxSlots);
       const sourceStageIndex = stages.findIndex(s => s.lobbies.includes(lobbyName));
@@ -3129,48 +3250,83 @@
         .filter(p => p.tournamentId === tId)
         .map(p => ({ ...p, _resolved: resolvePlayerLobbyAndRank(p, stages) }));
 
+      // Игроки, которые сейчас находятся в этом лобби (включая тех, кого вернули для пересчёта)
       const lobbyPlayers = tPlayers
         .filter(p => p._resolved.lobby === lobbyName)
         .sort((a, b) => (b.points || 0) - (a.points || 0));
 
-      if (lobbyPlayers.length === 0) return;
+      // Игроки, которые уже были продвинуты из этого конкретного лобби в targetLobby ранее
+      const previouslyAdvancedFromHere = tPlayers.filter(p =>
+        p._resolved.lobby === targetLobby && p.advancedFromLobby === lobbyName
+      );
 
-      const qualifiers = lobbyPlayers.slice(0, 4);
-      const eliminated = lobbyPlayers.slice(4);
+      // Объединяем пул кандидатов из этого лобби и тех, кто пришёл из него в targetLobby
+      const combinedPoolMap = new Map();
+      [...lobbyPlayers, ...previouslyAdvancedFromHere].forEach(p => {
+        if (!combinedPoolMap.has(p.id)) combinedPoolMap.set(p.id, p);
+      });
+
+      const rankedPool = Array.from(combinedPoolMap.values()).sort((a, b) => {
+        const ptsA = a._resolved.lobby === lobbyName ? (a.points || 0) : (a.lastQualifyPoints || 0);
+        const ptsB = b._resolved.lobby === lobbyName ? (b.points || 0) : (b.lastQualifyPoints || 0);
+        return ptsB - ptsA;
+      });
+
+      if (rankedPool.length === 0) return;
+
+      const qualifiers = rankedPool.slice(0, 4);
+      const qualifierIds = new Set(qualifiers.map(q => q.id));
+      const notQualifiersFromHere = rankedPool.filter(p => !qualifierIds.has(p.id));
 
       try {
-        await saveLobbyHistorySnapshot(tId, lobbyName, lobbyPlayers);
-
+        const ops = [];
         for (const p of qualifiers) {
-          const ref = doc(db, 'artifacts', appId, 'public', 'data', 'participants', p.id);
-          await updateDoc(ref, {
-            lobby: targetLobby,
-            points: 0,
-            matches: 0,
-            historyNote: `${lobbyName}: ${p.points || 0} pts → ${targetLobby}`
-          });
+          const ptsForNote = p._resolved.lobby === lobbyName ? (p.points || 0) : (p.lastQualifyPoints || 0);
+          if (p._resolved.lobby !== targetLobby) {
+            ops.push(updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'participants', p.id), {
+              lobby: targetLobby,
+              advancedFromLobby: lobbyName,
+              lastQualifyPoints: ptsForNote,
+              points: 0,
+              matches: 0,
+              historyNote: `${lobbyName}: ${ptsForNote} pts → ${targetLobby}`
+            }));
+          } else {
+            ops.push(updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'participants', p.id), {
+              advancedFromLobby: lobbyName,
+              lastQualifyPoints: ptsForNote,
+              historyNote: `${lobbyName}: ${ptsForNote} pts → ${targetLobby}`
+            }));
+          }
         }
 
-        for (const p of eliminated) {
-          const ref = doc(db, 'artifacts', appId, 'public', 'data', 'participants', p.id);
-          await updateDoc(ref, {
-            lobby: `Выбыл (${lobbyName})`,
-            historyNote: `${lobbyName}: ${p.points || 0} pts (выбыл)`
-          });
+        for (const p of notQualifiersFromHere) {
+          if (p._resolved.lobby === targetLobby) {
+            ops.push(updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'participants', p.id), {
+              lobby: lobbyName,
+              advancedFromLobby: '',
+              points: p.lastQualifyPoints || 0,
+              matches: p.matches || 0,
+              historyNote: `Возвращён в ${lobbyName} после пересчёта Топ-4`
+            }));
+          }
         }
 
-        showToast(`Топ-4 из «${lobbyName}» перешли в «${targetLobby}»!`);
+        await Promise.all(ops);
+        showToast(`Топ-4 из «${lobbyName}» обновлены в «${targetLobby}»!`);
       } catch (err) {
         console.error(err);
-        showToast("Ошибка при переводе Топ-4", "error");
+        showToast("Ошибка при переводе Топ-4: " + err.message, "error");
       }
     };
 
     window.adminAdvanceTop4 = async () => {
-      if (!isCurrentUserAdmin()) return;
-      const tId = window.adminSelectedTournamentId;
+      if (!isCurrentUserAdmin()) return showToast("Доступно только администратору", "error");
+      const selEl = document.getElementById('admin-tournament-select');
+      const tId = (selEl && selEl.value) || window.adminSelectedTournamentId || (allTournaments[0] && allTournaments[0].id) || '';
+      window.adminSelectedTournamentId = tId;
       const tourney = allTournaments.find(t => t.id === tId);
-      if (!tourney) return;
+      if (!tourney) return showToast("Выберите турнир", "error");
 
       const stages = buildTournamentStructure(tourney.maxSlots);
       if (stages.length <= 1) {
@@ -3209,11 +3365,32 @@
       } catch (err) { console.error(err); }
     };
 
+    window.adminUnlockLobbyArchive = async (lobbyName) => {
+      if (!isCurrentUserAdmin()) return showToast("Доступно только администратору", "error");
+      const tId = document.getElementById('bracket-tournament-select')?.value || window.adminSelectedTournamentId;
+      if (!tId) return;
+      try {
+        const archiveId = getArchiveDocId(tId, lobbyName);
+        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'lobby_archives', archiveId));
+        showToast(`Итоги лобби «${lobbyName}» сброшены — можно редактировать заново`, "info");
+      } catch (err) {
+        console.error(err);
+        showToast("Ошибка при сбросе итогов лобби: " + err.message, "error");
+      }
+    };
+
     window.adminUpdateLobby = async (participantId, newLobby) => {
-      if (!isCurrentUserAdmin()) return;
+      if (!isCurrentUserAdmin()) return showToast("Доступно только администратору", "error");
       try {
         const ref = doc(db, 'artifacts', appId, 'public', 'data', 'participants', participantId);
-        await updateDoc(ref, { lobby: newLobby });
+        const updateData = { lobby: newLobby };
+        if (newLobby === 'Ожидает') {
+          updateData.historyNote = 'В листе ожидания';
+        }
+        await updateDoc(ref, updateData);
+        allParticipants = allParticipants.map(item => item.id === participantId ? { ...item, ...updateData } : item);
+        persistLocalCache();
+        renderAllViews();
         showToast(`Игрок переведен в: ${newLobby}`, "info");
 
         const player = allParticipants.find((p) => p.id === participantId);
@@ -3231,53 +3408,99 @@
             }),
           }).catch((e) => console.error("TG notify error:", e));
         }
-      } catch (err) { console.error(err); }
+      } catch (err) {
+        console.error(err);
+        showToast("Ошибка перевода игрока: " + err.message, "error");
+      }
     };
 
+
+
+    function applyScoreOptimisticAndSync(participantId, nextPts, nextMatches, toastText, toastType = "success") {
+      pendingScoreLocks[participantId] = {
+        points: nextPts,
+        matches: nextMatches,
+        until: Date.now() + 3000
+      };
+      allParticipants = allParticipants.map(item =>
+        item.id === participantId ? { ...item, points: nextPts, matches: nextMatches } : item
+      );
+      persistLocalCache();
+      renderAllViews();
+      if (toastText) showToast(toastText, toastType);
+
+      const ref = doc(db, 'artifacts', appId, 'public', 'data', 'participants', participantId);
+      return updateDoc(ref, { points: nextPts, matches: nextMatches }).then(() => {
+        delete pendingScoreLocks[participantId];
+      }).catch((err) => {
+        console.error(err);
+        delete pendingScoreLocks[participantId];
+        showToast("Ошибка сохранения очков в базе: " + err.message, "error");
+      });
+    }
+
     window.adminAddMatchPoints = async (participantId, currentPts, currentMatches, addPts) => {
-      if (!isCurrentUserAdmin()) return;
-      try {
-        const ref = doc(db, 'artifacts', appId, 'public', 'data', 'participants', participantId);
-        await updateDoc(ref, { points: currentPts + addPts, matches: currentMatches + 1 });
-        showToast(`Начислено +${addPts} pts`);
-      } catch (err) { console.error(err); }
+      if (!isCurrentUserAdmin()) return showToast("Доступно только администратору", "error");
+      const target = allParticipants.find(p => p.id === participantId);
+      const basePts = target ? (Number(target.points) || 0) : (Number(currentPts) || 0);
+      const baseMatches = target ? (Number(target.matches) || 0) : (Number(currentMatches) || 0);
+      const nextPts = Math.max(0, basePts + addPts);
+      const nextMatches = Math.max(0, baseMatches + 1);
+      await applyScoreOptimisticAndSync(participantId, nextPts, nextMatches, `Начислено +${addPts} pts`, "success");
+    };
+
+    window.adminAdjustMatchPoints = async (participantId, currentPts, currentMatches, deltaPts) => {
+      if (!isCurrentUserAdmin()) return showToast("Доступно только администратору", "error");
+      const target = allParticipants.find(p => p.id === participantId);
+      const basePts = target ? (Number(target.points) || 0) : (Number(currentPts) || 0);
+      const baseMatches = target ? (Number(target.matches) || 0) : (Number(currentMatches) || 0);
+      const nextPts = Math.max(0, basePts + deltaPts);
+      const nextMatches = deltaPts < 0 ? Math.max(0, baseMatches - 1) : baseMatches + 1;
+      await applyScoreOptimisticAndSync(
+        participantId,
+        nextPts,
+        nextMatches,
+        deltaPts < 0 ? `Снято ${Math.abs(deltaPts)} pt` : `Добавлено +${deltaPts} pts`,
+        "info"
+      );
     };
 
     window.adminResetPoints = async (participantId) => {
-      if (!isCurrentUserAdmin()) return;
-      try {
-        const ref = doc(db, 'artifacts', appId, 'public', 'data', 'participants', participantId);
-        await updateDoc(ref, { points: 0, matches: 0 });
-        showToast("Очки игрока обнулены", "info");
-      } catch (err) { console.error(err); }
+      if (!isCurrentUserAdmin()) return showToast("Доступно только администратору", "error");
+      await applyScoreOptimisticAndSync(participantId, 0, 0, "Очки игрока обнулены", "info");
     };
 
     window.adminDeleteParticipant = async (participantId) => {
-      if (!isCurrentUserAdmin()) return;
+      if (!isCurrentUserAdmin()) return showToast("Доступно только администратору", "error");
       try {
         const ref = doc(db, 'artifacts', appId, 'public', 'data', 'participants', participantId);
         await deleteDoc(ref);
+        allParticipants = allParticipants.filter(item => item.id !== participantId);
+        persistLocalCache();
+        renderAllViews();
         showToast("Участник удален из турнира", "info");
-      } catch (err) { console.error(err); }
+      } catch (err) {
+        console.error(err);
+        showToast("Ошибка удаления участника: " + err.message, "error");
+      }
     };
 
     window.adminClearAllParticipants = async () => {
-      if (!isCurrentUserAdmin()) return;
-      const tId = window.adminSelectedTournamentId;
+      if (!isCurrentUserAdmin()) return showToast("Доступно только администратору", "error");
+      const tId = document.getElementById('admin-tournament-select')?.value || window.adminSelectedTournamentId;
       const list = allParticipants.filter(p => p.tournamentId === tId);
       try {
-        for (const p of list) {
-          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'participants', p.id));
-        }
-        for (const archKey of Object.keys(lobbyArchives)) {
-          if (archKey.startsWith(`${tId}__`)) {
-            await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'lobby_archives', archKey));
-          }
-        }
-        showToast(`Очищено участников и архивов турнира: ${list.length}`);
+        await Promise.all(list.map(p =>
+          deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'participants', p.id))
+        ));
+        const archKeys = Object.keys(lobbyArchives).filter(k => k.startsWith(`${tId}__`));
+        await Promise.all(archKeys.map(archKey =>
+          deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'lobby_archives', archKey))
+        ));
+        showToast(`Очищено участников турнира: ${list.length}`);
       } catch (err) {
         console.error(err);
-        showToast("Ошибка при очистке списка", "error");
+        showToast("Ошибка при очистке списка: " + err.message, "error");
       }
     };
 
@@ -3363,7 +3586,7 @@
           finishedAt: Date.now()
         });
 
-        showToast(`Турнир «${tourney.title}» завершён! Итоги и ачивки внесены в Зал почёта.`);
+        showToast(`Турнир «${tourney.title}» завершён! Итоги внесены в Зал — можно скачать картинку PNG для OBS.`);
       } catch (err) {
         console.error(err);
         showToast("Ошибка при фиксации итогов турнира", "error");
@@ -3426,9 +3649,15 @@
                 <option value="live" ${t.status === 'live' ? 'selected' : ''}>LIVE</option>
                 <option value="finished" ${t.status === 'finished' ? 'selected' : ''}>Завершен</option>
               </select>
+              <button type="button" onclick="downloadTournamentSnapshotImage('${t.id}', 'bracket')" class="px-2.5 py-1.5 rounded-lg bg-purple-500/20 hover:bg-purple-500/30 border border-purple-400/40 text-purple-200 text-xs font-semibold cursor-pointer" title="Скачать компактную картинку сетки и лобби в стиле Voicebringer для OBS">
+                <i class="fa-solid fa-image mr-1"></i>Сетка PNG
+              </button>
+              <button type="button" onclick="downloadTournamentSnapshotImage('${t.id}', 'final')" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-300 text-xs font-semibold cursor-pointer" title="Скачать картинку итоговых мест и очков для OBS">
+                <i class="fa-solid fa-trophy mr-1"></i>Итоги PNG
+              </button>
               ${t.status !== 'finished' ? `
-                <button type="button" onclick="adminFinalizeTournamentToHall('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-300 text-xs font-semibold cursor-pointer" title="Завершить турнир, выдать ивентовую ачивку и записать места в Зал почёта">
-                  <i class="fa-solid fa-medal mr-1"></i>Завершить в Зал
+                <button type="button" onclick="adminFinalizeTournamentToHall('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-300 text-xs font-semibold cursor-pointer" title="Подтвердить завершение турнира, выдать ачивки и записать места в Зал почёта">
+                  <i class="fa-solid fa-medal mr-1"></i>Завершить турнир
                 </button>
               ` : ''}
               <button onclick="adminDeleteTournament('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 text-xs cursor-pointer" title="Удалить турнир">
@@ -3793,12 +4022,6 @@
 
 
     // --- ДОПОЛНИТЕЛЬНЫЕ ФИЧИ: КАСТОМНЫЕ АЧИВКИ, OBS (?obs=1), ПРЯМЫЕ ССЫЛКИ (?player=), БОТЫ И JSON-БЭКАП ---
-    const urlParams = new URLSearchParams(window.location.search);
-    const isObsOverlayMode = urlParams.get('obs') === '1';
-    const obsTournamentFilterId = urlParams.get('tournament') || '';
-    const sharedPlayerQuery = (urlParams.get('player') || '').trim().toLowerCase();
-    let customAchievementsMap = {};
-    let didFocusSharedPlayer = false;
 
     const CUSTOM_SVG_PRESETS = {
       trophy: (c) => `<svg viewBox="0 0 24 24" class="w-full h-full" fill="none"><path d="M7 4h10v5a5 5 0 0 1-10 0V4z" fill="${c}" stroke="#FDE68A" stroke-width="1.5"/><path d="M12 14v4M8.5 20h7" stroke="#F8FAFC" stroke-width="1.8" stroke-linecap="round"/></svg>`,
@@ -3844,16 +4067,55 @@
       document.getElementById('ach-preview-modal').classList.add('hidden');
     };
 
-    window.copyPlayerShareLink = (gameId) => {
+    function fallbackCopyText(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return Boolean(ok);
+      } catch (_) {
+        return false;
+      }
+    }
+
+    window.copyPlayerShareLink = async (gameId) => {
+      const cleanId = normalizeGameId(gameId);
       const url = new URL(window.location.href);
       url.searchParams.delete('obs');
-      url.searchParams.set('player', normalizeGameId(gameId));
-      navigator.clipboard?.writeText(url.toString()).then(() => {
+      if (cleanId) url.searchParams.set('player', cleanId);
+      const fullUrl = url.toString();
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          await navigator.clipboard.writeText(fullUrl);
+          showToast("Ссылка на профиль игрока скопирована!");
+          return;
+        } catch (_) {}
+      }
+
+      if (fallbackCopyText(fullUrl)) {
         showToast("Ссылка на профиль игрока скопирована!");
-      }).catch(() => {
-        showToast(url.toString(), "info");
-      });
+      } else {
+        window.prompt("Скопируйте ссылку на профиль игрока:", fullUrl);
+      }
     };
+
+    document.addEventListener('click', (ev) => {
+      const btn = ev.target.closest('.share-player-btn');
+      if (btn) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        const gid = btn.getAttribute('data-share-gameid') || '';
+        window.copyPlayerShareLink(gid);
+      }
+    });
 
     function renderObsOverlayIfActive() {
       if (!isObsOverlayMode) return;
@@ -3901,20 +4163,24 @@
     const BOT_NICK_SUFFIXES = ['Fox', 'Blade', 'fang', 'Walker', 'Seeker', 'Core', 'Spark', 'Shade', 'Knight', 'Wolf', 'drake', 'Logic', 'Pulse', 'Raven', 'Storm', 'Shard'];
 
     window.adminSpawnTestBots = async (count = 16) => {
-      if (!isCurrentUserAdmin()) return showToast("Доступно только администратору", "error");
-      const tId = window.adminSelectedTournamentId;
+      if (!currentUser) return showToast("Нет подключения к Firebase", "error");
+      if (!isCurrentUserAdmin()) return showToast("Доступно только администратору (проверьте роль в Профиле)", "error");
+      const selEl = document.getElementById('admin-tournament-select');
+      const tId = (selEl && selEl.value) || window.adminSelectedTournamentId || (allTournaments[0] && allTournaments[0].id) || '';
+      window.adminSelectedTournamentId = tId;
       const tourney = allTournaments.find(t => t.id === tId);
-      if (!tourney) return showToast("Выберите турнир", "error");
+      if (!tourney) return showToast("Сначала создайте или выберите турнир", "error");
 
       const existingInTourney = allParticipants.filter(p => p.tournamentId === tId);
-      const maxSlots = tourney.maxSlots || 32;
-      const freeSlots = Math.max(0, maxSlots - existingInTourney.length);
+      const maxMainSlots = Number(tourney.maxSlots) || 32;
+      const maxTotalWithReserve = maxMainSlots + 16;
+      const freeCapacity = Math.max(0, maxTotalWithReserve - existingInTourney.length);
 
-      if (freeSlots === 0) {
-        return showToast(`В турнире уже заняты все ${maxSlots} слотов!`, "error");
+      if (freeCapacity === 0) {
+        return showToast(`Достигнут лимит турнира с резервом (${maxTotalWithReserve} мест)!`, "error");
       }
 
-      const actualCount = Math.min(count, freeSlots);
+      const actualCount = Math.min(count, freeCapacity);
       const usedIds = new Set(allParticipants.map(p => normalizeGameId(p.gameId).toLowerCase()));
       const usedContacts = new Set(allParticipants.map(p => normalizeTelegramHandle(p.contact)));
 
@@ -3922,6 +4188,7 @@
       const participantsCol = collection(db, 'artifacts', appId, 'public', 'data', 'participants');
 
       try {
+        const createdEntries = [];
         for (let i = 0; i < actualCount; i++) {
           let candidateId = '';
           let candidateNorm = '';
@@ -3945,7 +4212,8 @@
           const p2 = BOT_NICK_SUFFIXES[(numericSeed * 3 + i * 7) % BOT_NICK_SUFFIXES.length];
           const botNick = `${p1}${p2}_${(numericSeed % 99) + 1}`;
 
-          await addDoc(participantsCol, {
+          const botIsReserve = (existingInTourney.length + i) >= maxMainSlots;
+          createdEntries.push({
             tournamentId: tId,
             userId: currentUser.uid,
             nickname: botNick,
@@ -3955,26 +4223,44 @@
             clanId: '',
             confirmed: true,
             isBot: true,
+            isReserve: botIsReserve,
             lobby: 'Ожидает',
-            historyNote: 'Тестовый бот (лист ожидания)',
+            historyNote: botIsReserve ? 'Тестовый бот (резерв)' : 'Тестовый бот (лист ожидания)',
             points: 0,
             matches: 0,
             createdAt: Date.now() + i
           });
         }
+        const refs = await Promise.all(createdEntries.map(entry => addDoc(participantsCol, entry)));
+        refs.forEach((r, idx) => {
+          const fullObj = { id: r.id, ...createdEntries[idx] };
+          if (!allParticipants.some(x => x.id === fullObj.id)) {
+            allParticipants.push(fullObj);
+          }
+        });
+        persistLocalCache();
+        renderAllViews();
         showToast(`Создано тестовых ботов: ${actualCount} (уникальные ID проверены)`);
       } catch (err) {
         console.error(err);
-        showToast("Ошибка при создании ботов", "error");
+        showToast("Ошибка при создании ботов: " + err.message, "error");
       }
     };
 
     window.adminRemoveTestBots = async () => {
-      if (!isCurrentUserAdmin()) return showToast("Доступно только администратору", "error");
-      const tId = window.adminSelectedTournamentId;
-      const bots = allParticipants.filter(p => p.tournamentId === tId && p.isBot);
+      if (!currentUser) return showToast("Нет подключения к Firebase", "error");
+      if (!isCurrentUserAdmin()) return showToast("Доступно только администратору (проверьте роль в Профиле)", "error");
+      const selEl = document.getElementById('admin-tournament-select');
+      const tId = (selEl && selEl.value) || window.adminSelectedTournamentId || (allTournaments[0] && allTournaments[0].id) || '';
+      window.adminSelectedTournamentId = tId;
+      let bots = allParticipants.filter(p => p.tournamentId === tId && p.isBot);
       if (bots.length === 0) {
-        return showToast("Тестовых ботов в этом турнире нет", "info");
+        const anyBots = allParticipants.filter(p => p.isBot || String(p.contact || '').startsWith('@bot_mcgg_'));
+        if (anyBots.length > 0) {
+          bots = anyBots;
+        } else {
+          return showToast("Тестовых ботов в базе нет", "info");
+        }
       }
       try {
         for (const b of bots) {
@@ -4111,7 +4397,268 @@
         }
       }, 450);
     }
+
+    // --- ГЕНЕРАТОР КОМПАКТНОЙ КАРТИНКИ СЕТКИ / ИТОГОВ В СТИЛЕ VOICEBRINGER ДЛЯ OBS ---
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.arcTo(x + w, y, x + w, y + h, radius);
+      ctx.arcTo(x + w, y + h, x, y + h, radius);
+      ctx.arcTo(x, y + h, x, y, radius);
+      ctx.arcTo(x, y, x + w, y, radius);
+      ctx.closePath();
+    }
+
+    window.downloadTournamentSnapshotImage = (tId, mode = 'bracket') => {
+      const targetId = tId || window.adminSelectedTournamentId || (allTournaments[0] && allTournaments[0].id);
+      const tourney = allTournaments.find(t => t.id === targetId);
+      if (!tourney) {
+        return showToast("Выберите турнир для создания картинки", "error");
+      }
+
+      const stages = buildTournamentStructure(tourney.maxSlots || 32);
+      const players = allParticipants
+        .filter(p => p.tournamentId === tourney.id)
+        .map(p => ({ ...p, _resolved: resolvePlayerLobbyAndRank(p, stages) }));
+
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+
+      if (mode === 'final') {
+        const ranked = [...players].sort((a, b) => {
+          if (b._resolved.rank !== a._resolved.rank) return b._resolved.rank - a._resolved.rank;
+          return (b.points || 0) - (a.points || 0);
+        });
+        const rows = ranked.slice(0, 16);
+        const width = 1280;
+        const height = Math.max(640, 230 + Math.ceil(rows.length / 2) * 58 + 70);
+        canvas.width = width;
+        canvas.height = height;
+
+        const bgGrad = ctx.createLinearGradient(0, 0, width, height);
+        bgGrad.addColorStop(0, '#090616');
+        bgGrad.addColorStop(0.5, '#140C2B');
+        bgGrad.addColorStop(1, '#070510');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, width, height);
+
+        const glow = ctx.createRadialGradient(width * 0.78, 120, 20, width * 0.78, 120, 420);
+        glow.addColorStop(0, 'rgba(245, 158, 11, 0.22)');
+        glow.addColorStop(0.5, 'rgba(147, 51, 234, 0.16)');
+        glow.addColorStop(1, 'rgba(7, 5, 16, 0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, width, height);
+
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.45)';
+        ctx.lineWidth = 2;
+        drawRoundRect(ctx, 24, 24, width - 48, height - 48, 20);
+        ctx.stroke();
+
+        ctx.fillStyle = '#FBBF24';
+        ctx.font = 'bold 14px Inter, sans-serif';
+        ctx.fillText('VOICEBRINGER // MCGG • ИТОГОВАЯ ТАБЛИЦА', 52, 62);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 34px Rajdhani, Inter, sans-serif';
+        ctx.fillText(String(tourney.title || 'ТУРНИР').toUpperCase(), 52, 102);
+
+        ctx.fillStyle = '#A79EC2';
+        ctx.font = '14px Inter, sans-serif';
+        ctx.fillText(`${tourney.date || ''}  •  Приз: ${tourney.prize || '—'}  •  Участников: ${players.length}`, 52, 130);
+
+        const colW = 568;
+        const rowH = 48;
+        const startY = 160;
+        rows.forEach((p, idx) => {
+          const col = idx % 2;
+          const row = Math.floor(idx / 2);
+          const x = 52 + col * (colW + 40);
+          const y = startY + row * (rowH + 10);
+
+          ctx.fillStyle = idx < 3 ? 'rgba(245, 158, 11, 0.10)' : 'rgba(17, 12, 33, 0.92)';
+          ctx.strokeStyle = idx === 0 ? 'rgba(251, 191, 36, 0.65)' : 'rgba(192, 132, 252, 0.22)';
+          ctx.lineWidth = 1.5;
+          drawRoundRect(ctx, x, y, colW, rowH, 12);
+          ctx.fill();
+          ctx.stroke();
+
+          const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
+          ctx.fillStyle = idx < 3 ? '#FBBF24' : '#94A3B8';
+          ctx.font = 'bold 15px Inter, sans-serif';
+          ctx.fillText(medal, x + 16, y + 29);
+
+          ctx.fillStyle = '#F8FAFC';
+          ctx.font = 'bold 16px Inter, sans-serif';
+          const nickTxt = String(p.nickname || '');
+          ctx.fillText(nickTxt.length > 22 ? nickTxt.slice(0, 22) + '…' : nickTxt, x + 58, y + 29);
+
+          ctx.fillStyle = '#C084FC';
+          ctx.font = '12px Inter, sans-serif';
+          ctx.fillText(String(p._resolved.lobby || ''), x + 285, y + 29);
+
+          ctx.fillStyle = '#FBBF24';
+          ctx.font = 'bold 16px Inter, sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText(`${p.points || 0} pts`, x + colW - 16, y + 29);
+          ctx.textAlign = 'left';
+        });
+
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '12px Inter, sans-serif';
+        ctx.fillText('Готово для вставки в OBS • VOICEBRINGER EXORCIST SERIES', 52, height - 38);
+      } else {
+        // Компактная блок-схема сетки и лобби
+        const activeStages = stages.filter(st =>
+          st.lobbies.some(lb => players.some(p => p._resolved.lobby === lb))
+        );
+        const drawStages = activeStages.length > 0 ? activeStages : stages;
+        const maxLobbiesInCol = Math.max(1, ...drawStages.map(s => s.lobbies.length));
+        const colW = 340;
+        const colGap = 36;
+        const width = Math.max(960, 96 + drawStages.length * colW + Math.max(0, drawStages.length - 1) * colGap);
+        const lobbyBoxH = 236;
+        const height = Math.max(560, 175 + maxLobbiesInCol * (lobbyBoxH + 18) + 56);
+        canvas.width = width;
+        canvas.height = height;
+
+        const bgGrad = ctx.createLinearGradient(0, 0, width, height);
+        bgGrad.addColorStop(0, '#090616');
+        bgGrad.addColorStop(0.5, '#130B29');
+        bgGrad.addColorStop(1, '#070510');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, width, height);
+
+        ctx.strokeStyle = 'rgba(192, 132, 252, 0.35)';
+        ctx.lineWidth = 2;
+        drawRoundRect(ctx, 20, 20, width - 40, height - 40, 20);
+        ctx.stroke();
+
+        ctx.fillStyle = '#FBBF24';
+        ctx.font = 'bold 13px Inter, sans-serif';
+        ctx.fillText('VOICEBRINGER // MCGG • КОМПАКТНАЯ СЕТКА ЛОББИ', 46, 54);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 30px Rajdhani, Inter, sans-serif';
+        ctx.fillText(String(tourney.title || 'ТУРНИР').toUpperCase(), 46, 88);
+
+        ctx.fillStyle = '#A79EC2';
+        ctx.font = '13px Inter, sans-serif';
+        ctx.fillText(`${tourney.date || ''} • Этапов: ${drawStages.length} • Топ-4 из лобби проходят дальше`, 46, 114);
+
+        drawStages.forEach((st, sIdx) => {
+          const x = 48 + sIdx * (colW + colGap);
+          ctx.fillStyle = 'rgba(147, 51, 234, 0.16)';
+          ctx.strokeStyle = 'rgba(251, 191, 36, 0.35)';
+          ctx.lineWidth = 1.2;
+          drawRoundRect(ctx, x, 134, colW, 34, 8);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = st.title === 'Финал' ? '#FBBF24' : '#F8FAFC';
+          ctx.font = 'bold 14px Inter, sans-serif';
+          ctx.fillText(`${st.title} (${st.lobbies.length})`, x + 14, 156);
+
+          st.lobbies.forEach((lbName, lIdx) => {
+            const y = 180 + lIdx * (lobbyBoxH + 18);
+            ctx.fillStyle = 'rgba(17, 12, 33, 0.94)';
+            ctx.strokeStyle = 'rgba(192, 132, 252, 0.25)';
+            ctx.lineWidth = 1.5;
+            drawRoundRect(ctx, x, y, colW, lobbyBoxH, 14);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#FBBF24';
+            ctx.font = 'bold 14px Inter, sans-serif';
+            ctx.fillText(lbName, x + 14, y + 26);
+
+            const lbPlayers = players
+              .filter(p => p._resolved.lobby === lbName)
+              .sort((a, b) => (b.points || 0) - (a.points || 0))
+              .slice(0, 8);
+
+            if (lbPlayers.length === 0) {
+              ctx.fillStyle = '#64748B';
+              ctx.font = '12px Inter, sans-serif';
+              ctx.fillText('Ожидает игроков', x + 14, y + 60);
+            } else {
+              lbPlayers.forEach((p, pIdx) => {
+                const py = y + 48 + pIdx * 22;
+                ctx.fillStyle = pIdx < 4 ? '#FBBF24' : '#64748B';
+                ctx.font = 'bold 12px Inter, sans-serif';
+                ctx.fillText(`#${pIdx + 1}`, x + 14, py);
+
+                ctx.fillStyle = '#F8FAFC';
+                ctx.font = '12px Inter, sans-serif';
+                const nTxt = String(p.nickname || '');
+                ctx.fillText(nTxt.length > 20 ? nTxt.slice(0, 20) + '…' : nTxt, x + 42, py);
+
+                ctx.fillStyle = pIdx < 4 ? '#FBBF24' : '#CBD5E1';
+                ctx.font = 'bold 12px Inter, sans-serif';
+                ctx.textAlign = 'right';
+                ctx.fillText(`${p.points || 0} pts`, x + colW - 14, py);
+                ctx.textAlign = 'left';
+              });
+            }
+
+            if (sIdx < drawStages.length - 1) {
+              const midY = y + lobbyBoxH / 2;
+              ctx.strokeStyle = 'rgba(251, 191, 36, 0.65)';
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              ctx.moveTo(x + colW, midY);
+              ctx.lineTo(x + colW + colGap, midY);
+              ctx.stroke();
+            }
+          });
+        });
+
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '12px Inter, sans-serif';
+        ctx.fillText('Сетка для быстрого анонса / вставки в OBS • VOICEBRINGER MCGG', 46, height - 28);
+      }
+
+      try {
+        const dataUrl = canvas.toDataURL('image/png');
+        const link = document.createElement('a');
+        const safeTitle = String(tourney.title || 'tournament').toLowerCase().replace(/[^a-z0-9а-яё_-]+/gi, '_');
+        link.download = `voicebringer-${mode}-${safeTitle}.png`;
+        link.href = dataUrl;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast(mode === 'final' ? "Картинка итогов PNG скачана!" : "Компактная картинка сетки PNG скачана!");
+      } catch (err) {
+        console.error(err);
+        showToast("Не удалось сохранить PNG: " + err.message, "error");
+      }
+    };
+
+    function getPersistedView() {
+      try {
+        const hashView = (window.location.hash || '').replace(/^#/, '').trim();
+        if (hashView) return hashView;
+      } catch (_) {}
+      try {
+        const ssView = sessionStorage.getItem(VIEW_STORAGE_KEY);
+        if (ssView) return ssView;
+      } catch (_) {}
+      try {
+        const lsView = localStorage.getItem(VIEW_STORAGE_KEY);
+        if (lsView) return lsView;
+      } catch (_) {}
+      return '';
+    }
+
+    function applySavedInitialView() {
+      if (isObsOverlayMode || sharedPlayerQuery) return;
+      const savedView = getPersistedView();
+      if (savedView && document.getElementById(`view-${savedView}`)) {
+        window.switchView(savedView, false);
+      }
+    }
     renderObsOverlayIfActive();
+    applySavedInitialView();
     startCountdown();
     initAuth();
   </script>
